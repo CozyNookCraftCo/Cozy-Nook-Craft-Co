@@ -1599,9 +1599,10 @@
     <h3 id="newsletterTitle">A little hello, and 15% off.</h3>
     <p class="nl-offer">Get 15% off your first order</p>
     <p>Join by text for shop updates, sales and new items. No more than 4 texts a month, just warm hellos.</p>
-    <form id="newsletterForm" name="text-club" method="POST" data-netlify="true" netlify-honeypot="bot-field">
-      <input type="hidden" name="form-name" value="text-club">
+    <form id="newsletterForm" name="cozy-text-club" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="cozy-text-club">
       <div style="display:none"><label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label></div>
+      <input type="text" id="newsletterFirstName" name="first-name" placeholder="First name (optional)" aria-label="First name (optional)" autocomplete="given-name" maxlength="40">
       <input type="tel" id="newsletterPhone" name="phone" placeholder="Your mobile number" aria-label="Your mobile number" autocomplete="tel" inputmode="tel" required>
       <label class="nl-consent"><input type="checkbox" id="newsletterSmsConsent" name="sms-consent" value="yes" required><span>Yes, text me shop updates, sales and new items from Cozy Nook Craft Co. Up to 4 msgs/month. Msg &amp; data rates may apply. Reply STOP to opt out anytime. Consent isn't required to buy.</span></label>
       <button type="submit" class="btn solid">Get My 15% Off</button>
@@ -3193,6 +3194,7 @@
 
   form.addEventListener('submit', function(e){
     e.preventDefault();
+    var firstName = document.getElementById('newsletterFirstName').value.trim();
     var phone = document.getElementById('newsletterPhone').value.trim();
     var smsOk = document.getElementById('newsletterSmsConsent').checked;
     var digits = phone.replace(/\D/g, '');
@@ -3209,7 +3211,7 @@
 
     function mailtoFallback(){
       var subject = encodeURIComponent('Cozy Text Club Signup');
-      var body = encodeURIComponent('Please add me to the Cozy Nook Craft Co. text list (I agree to up to 4 texts a month).\nMobile: ' + phone);
+      var body = encodeURIComponent('Please add me to the Cozy Nook Craft Co. text list (I agree to up to 4 texts a month).\n' + (firstName ? 'Name: ' + firstName + '\n' : '') + 'Mobile: ' + phone);
       window.location.href = 'mailto:CozyNookCraftCo@yahoo.com?subject=' + subject + '&body=' + body;
       showCode("Thanks! Hit send in your email app to confirm.");
     }
@@ -3220,7 +3222,7 @@
       fetch('/api/text-club', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ phone: phone, consent: smsOk }),
+        body: JSON.stringify({ phone: phone, firstName: firstName, consent: smsOk }),
         keepalive: true
       }).catch(function(){});
     } catch(e){ /* ignore */ }

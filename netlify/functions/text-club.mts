@@ -16,7 +16,8 @@ export function toE164(raw: unknown): string | null {
   return null;
 }
 
-const FIND = `query($q:String!){ customers(first:1, query:$q){ nodes{ id tags } } }`;
+const FIND = `query($q:String!){ customers(first:1, query:$q){ nodes{ id tags firstName } } }`;
+const UPDATE = `mutation($input:CustomerInput!){ customerUpdate(input:$input){ customer{ id } userErrors{ field message } } }`;
 const CREATE = `mutation($input:CustomerInput!){ customerCreate(input:$input){ customer{ id } userErrors{ field message } } }`;
 const CONSENT = `mutation($input:CustomerSmsMarketingConsentUpdateInput!){ customerSmsMarketingConsentUpdate(input:$input){ customer{ id } userErrors{ field message } } }`;
 const TAGS = `mutation($id:ID!,$tags:[String!]!){ tagsAdd(id:$id, tags:$tags){ userErrors{ field message } } }`;
@@ -26,6 +27,7 @@ export default async (req: Request) => {
   try { body = await req.json(); } catch { return json({ error: "Bad request" }, 400); }
   const phone = toE164(body?.phone);
   if (!phone) return json({ error: "Please enter a 10-digit US mobile number." }, 400);
+  const firstName = String(body?.firstName ?? "").replace(/[<>]/g, "").trim().slice(0, 40);
   if (body?.consent !== true) return json({ error: "Please check the box so we can text you." }, 400);
 
   const consent = {
@@ -42,10 +44,11 @@ export default async (req: Request) => {
       const errs = r?.customerSmsMarketingConsentUpdate?.userErrors ?? [];
       if (errs.length) throw new Error(errs.map((e: any) => e.message).join("; "));
       if (!existing.tags?.includes(TAG)) await gql(TAGS, { id: existing.id, tags: [TAG] });
+      if (firstName && !existing.firstName) await gql(UPDATE, { input: { id: existing.id, firstName } });
       return json({ ok: true, existing: true });
     }
     const r = await gql(CREATE, {
-      input: { phone, smsMarketingConsent: consent, tags: [TAG], note: "Joined the Cozy Text Club from the website pop-up." },
+      input: { phone, ...(firstName ? { firstName } : {}), smsMarketingConsent: consent, tags: [TAG], note: "Joined the Cozy Text Club from the website pop-up." },
     });
     const errs = r?.customerCreate?.userErrors ?? [];
     if (errs.length) throw new Error(errs.map((e: any) => e.message).join("; "));
