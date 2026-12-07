@@ -180,6 +180,17 @@ async function shopifyToken(): Promise<string> {
 const shopDomain = () => env("SHOPIFY_STORE_DOMAIN") || "cozy-nook-craft-co-2.myshopify.com";
 
 async function gql(query: string, variables: Record<string, unknown>) {
+  try { return await gqlOnce(query, variables); }
+  catch (e) {
+    // A cached token can predate newly approved permissions (e.g. write_customers):
+    // on "access denied", drop the cached token, get a fresh one, and try once more.
+    if (!/access denied|ACCESS_DENIED/i.test(String((e as Error)?.message)) || env("SHOPIFY_ADMIN_TOKEN")) throw e;
+    memToken = null; await store().delete("meta/shopify-token");
+    return await gqlOnce(query, variables);
+  }
+}
+
+async function gqlOnce(query: string, variables: Record<string, unknown>) {
   const res = await fetch(`https://${shopDomain()}/admin/api/${API_VERSION}/graphql.json`, {
     method: "POST",
     headers: { "Content-Type": "application/json", "X-Shopify-Access-Token": await shopifyToken() },
