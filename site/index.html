@@ -3214,7 +3214,18 @@
       showCode("Thanks! Hit send in your email app to confirm.");
     }
 
-    // Netlify Forms sends the address straight to the shop; fall back to a
+    // Add the number to Shopify (subscribed to texts, tagged "Cozy Text Club").
+    // Runs alongside the Netlify Forms save below, which is the backup record.
+    try {
+      fetch('/api/text-club', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ phone: phone, consent: smsOk }),
+        keepalive: true
+      }).catch(function(){});
+    } catch(e){ /* ignore */ }
+
+    // Netlify Forms sends the number straight to the shop; fall back to a
     // pre-filled email if the submission doesn't go through.
     fetch('/', {
       method: 'POST',

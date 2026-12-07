@@ -261,4 +261,4 @@ export function safeEqual(a: string, b: string) {
   for (let i = 0; i < Math.max(ea.length, eb.length); i++) diff |= (ea[i] ?? 0) ^ (eb[i] ?? 0);
   return diff === 0;
 }
-export { env };
+export { env, gql };
