@@ -1672,6 +1672,15 @@
   <script>
   var COZY_PROMOS = [
     {
+      icon:  '🩷',
+      title: 'Tonight only: Pick A Genre, Not A Cover is just $20!',
+      text:  '(reg. $35)',
+      note:  'Sale ends at midnight.',
+      link:  'index.html#pickGenreCard',
+      start: '2026-12-08T00:00:00-08:00',
+      end:   '2026-12-09T00:00:00-08:00'
+    },
+    {
       icon:  '🖤',
       title: 'Black Friday Weekend: 20% off EVERYTHING',
       text:  'through Sunday!',
@@ -2127,7 +2136,7 @@
           <div class="shopify-slot" onclick="event.stopPropagation()"><div data-shopify-product="9522835849454"></div></div>
         </div>
       </div>
-      <div class="card" data-shopify data-options='[{"label":"Standard","price":"$35.00"}]'>
+      <div class="card" id="pickGenreCard" data-shopify data-options='[{"label":"Standard","price":"$35.00"}]'>
         <div class="card-stamp"><div class="card-img"><div class="stamp-photo">
           <img src="blind-date-christmas-reading-season.jpg" alt="Blind date with a book wrapped in red plaid paper with a big red and green tulle bow, peppermint candies, holiday stickers and a Christmas Reading Season Loading tag" loading="lazy" decoding="async">
         </div></div></div>
@@ -2140,6 +2149,7 @@
           <div class="shopify-slot" onclick="event.stopPropagation()"><div data-shopify-product="9148697084142"></div></div>
         </div>
       </div>
+      <script>(function(){if(Date.now()>=Date.parse('2026-12-09T00:00:00-08:00'))return;var c=document.getElementById('pickGenreCard');if(!c)return;c.setAttribute('data-options','[{"label":"Standard","price":"$20.00"}]');var pr=c.querySelector('.card-body .price');if(pr)pr.innerHTML='<s style="opacity:.6">$35.00</s> <strong style="color:var(--rose-deep)">$20.00 tonight only!</strong>';})();</script>
       <div class="card" data-no-popup data-shopify data-options='[{"label":"Animals","price":"$35.00"},{"label":"Fantasy","price":"$35.00"},{"label":"Food &amp; drinks","price":"$35.00"},{"label":"Fairy","price":"$35.00"},{"label":"Flora","price":"$35.00"},{"label":"Holidays","price":"$35.00"},{"label":"Movies &amp; TV","price":"$35.00"},{"label":"Landscape","price":"$35.00"},{"label":"Other","price":"$35.00"}]' id="blind-date-with-a-puzzle">
         <div class="card-stamp"><div class="card-img"><div class="stamp-photo">
           <img src="blind-date-with-a-puzzle.jpg" alt="Blind Date with a Puzzle: a kraft-paper wrapped puzzle tied with twine and a heart tag, decorated with pastel puzzle pieces, beside books, a candle and a mug of cocoa" loading="lazy" decoding="async">
