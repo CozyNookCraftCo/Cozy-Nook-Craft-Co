@@ -1510,7 +1510,7 @@
           <span class="cat">For Your Kindle</span>
           <h3>Kindle Inserts</h3>
           <p class="desc">Bookish inserts to slip into your clear Kindle case.<br>1 insert $6 &middot; 3 inserts $15<br>1 custom $7.50 &middot; 3 custom $20</p>
-          <p class="desc">Tell us your designs, or your custom idea, in the note in your cart. No note? We&rsquo;ll pick a cozy surprise! <a href="#insert-designs">See all the designs</a></p>
+          <p class="desc"><strong>After checkout, please fill out the short <a href="kindle-insert-form.html" onclick="event.stopPropagation()">Kindle Insert Form</a></strong> to pick your designs or share your custom idea. <a href="#insert-designs">See all the designs</a></p>
           <p class="price">From $6.00</p>
           <div class="shopify-slot" onclick="event.stopPropagation()"><div data-shopify-product="9749167898862"></div></div>
         </div>
@@ -1523,7 +1523,7 @@
           <span class="cat">For Your Books</span>
           <h3>Acrylic Bookmarks</h3>
           <p class="desc">Clear acrylic bookmarks with bookish designs, each finished with a soft ribbon tie.<br>1 bookmark $6 &middot; 3 bookmarks $15</p>
-          <p class="desc">Tell us your designs in the note in your cart. No note? We&rsquo;ll pick a cozy surprise! <a href="#bookmark-designs">See the designs</a></p>
+          <p class="desc"><strong>After checkout, please fill out the short <a href="bookmark-form.html" onclick="event.stopPropagation()">Bookmark Form</a></strong> to pick your designs. <a href="#bookmark-designs">See the designs</a></p>
           <p class="price">From $6.00</p>
           <div class="shopify-slot" onclick="event.stopPropagation()"><div data-shopify-product="9749171208430"></div></div>
         </div>
@@ -1534,6 +1534,7 @@
       .ll-designs{margin-top:72px; scroll-margin-top:140px; text-align:center;}
       .ll-designs h2{margin:0 0 8px;}
       .ll-designs > p{margin:0 0 28px; color:var(--ink-soft);}
+      .ll-designs > p a{color:var(--rose-deep); text-decoration:underline;}
       .ll-grid{display:grid; grid-template-columns:repeat(5,1fr); gap:20px;}
       .ll-grid.ll-wide{grid-template-columns:repeat(3,1fr);}
       .ll-grid figure{margin:0;}
@@ -1544,7 +1545,7 @@
     </style>
     <div class="ll-designs" id="insert-designs">
       <h2>Kindle Insert Designs</h2>
-      <p>Write your favorites in the note in your cart.</p>
+      <p>After checkout, pick your favorites on the <a href="kindle-insert-form.html">Kindle Insert Form</a>.</p>
       <div class="ll-grid">
       <figure><img src="kindle-insert-reading-oclock.jpg" alt="Quiet Now, It&#x27;s Reading O&#x27;Clock Kindle insert" width="450" height="600" loading="lazy" decoding="async"><figcaption>Quiet Now, It&#x27;s Reading O&#x27;Clock</figcaption></figure>
       <figure><img src="kindle-insert-bookish-baddie.jpg" alt="Bookish Baddie Kindle insert" width="450" height="600" loading="lazy" decoding="async"><figcaption>Bookish Baddie</figcaption></figure>
@@ -1565,7 +1566,7 @@
     </div>
     <div class="ll-designs" id="bookmark-designs">
       <h2>Acrylic Bookmark Designs</h2>
-      <p>Write your favorites in the note in your cart.</p>
+      <p>After checkout, pick your favorites on the <a href="bookmark-form.html">Bookmark Form</a>.</p>
       <div class="ll-grid ll-wide">
       <figure><img src="acrylic-bookmarks-1.jpg" alt="Acrylic bookmarks: Eat Sleep Read, Oops I Fell in Love Again, cats and bookshelves, Book Girl Era, and more" loading="lazy" decoding="async"><figcaption>Eat Sleep Read &middot; Oops I Fell in Love Again &middot; Library Cats &middot; Book Girl Era &middot; Cozy Bookshelves &middot; If My Book Is Open</figcaption></figure>
       <figure><img src="acrylic-bookmarks-2.jpg" alt="Acrylic bookmarks: Books and Coffee, Sleep is Good Books are Better, Just One More Chapter, So Many Books So Little Time, and more" loading="lazy" decoding="async"><figcaption>A Good Book Has No Ending &middot; Wild About Books &middot; Books and Coffee &middot; Sleep Is Good, Books Are Better &middot; Just One More Chapter &middot; So Many Books, So Little Time</figcaption></figure>
@@ -2317,8 +2318,7 @@
             },
             cart: {
               popup: false,
-              contents: {note: true},
-              text: {total: 'Subtotal', button: 'Checkout', noteDescription: 'Which designs would you like? Tell us here, or leave blank for a surprise:'},
+              text: {total: 'Subtotal', button: 'Checkout'},
               styles: {button: pinkButton}
             },
             toggle: {
