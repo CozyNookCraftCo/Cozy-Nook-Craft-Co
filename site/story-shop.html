@@ -1531,14 +1531,17 @@
           <div class="shopify-slot" onclick="event.stopPropagation()"><p class="shopify-label">8 oz Bag</p><div data-shopify-product="9522835685614"></div></div>
         </div>
       </div>
-      <div class="card" data-no-popup data-shopify data-options='[{"label":"Book Lovers Box","price":"$125.00","qty":true},{"label":"Serenity and Self-Care Bundle","price":"$145.00","qty":true}]'>
+      <div class="card" id="cozy-bookish-bundles" data-sale-from="2027-01-24T00:00:00-08:00" data-sale-until="2027-02-08T00:00:00-08:00" data-no-popup data-shopify data-options='[{"label":"Book Lovers Box","price":"$125.00","qty":true},{"label":"Serenity and Self-Care Bundle","price":"$145.00","qty":true}]' data-sale-options='[{"label":"Book Lovers Box","price":"$106.25","qty":true},{"label":"Serenity and Self-Care Bundle","price":"$123.25","qty":true}]'>
         <div class="card-stamp"><div class="card-img"><div class="stamp-photo">
           <img src="cozy-bookish-bundle-gift-box.jpg" alt="Gift box filled with a notebook, reading list pad, sticker sheet, candle, cocoa, cozy socks, glass jar, and snacks, tied with a pink flower and heart" loading="lazy" decoding="async">
         </div></div></div>
         <div class="card-body">
+          <span class="promo-tag sale-on">15% OFF &middot; JAN 24 &ndash; FEB 7</span>
           <h3>Cozy Bookish Bundles</h3>
           <p class="desc">Image shown is for visual purposes only. Please see the <a href="https://docs.google.com/spreadsheets/d/11KQ7-OzWR0rbvwtdMOeZl92N2kxANRchWQ6gmuvSqAQ/edit?usp=sharing" target="_blank" rel="noopener" onclick="event.stopPropagation()">Bundle Sheet</a> for what's included in each bundle.</p>
-          <p class="price">$125.00 – $145.00</p>
+          <p class="desc sale-on">15% off is applied automatically at checkout through Feb 7. A sweet Valentine&rsquo;s gift for your favorite book lover!</p>
+          <p class="price sale-off">$125.00 – $145.00</p>
+          <p class="price sale-on"><s>$125.00 – $145.00</s><span class="sale-now">$106.25 – $123.25</span></p>
           <div class="shopify-slot" onclick="event.stopPropagation()"><p class="shopify-label">Small</p><div data-shopify-product="9522835947758"></div><p class="shopify-label">Large</p><div data-shopify-product="9522835980526"></div></div>
         </div>
       </div>
@@ -1721,7 +1724,8 @@
   var now = Date.now();
   document.querySelectorAll('[data-sale-until]').forEach(function(card){
     var end = Date.parse(card.getAttribute('data-sale-until'));
-    if (!isNaN(end) && now < end) {
+    var start = Date.parse(card.getAttribute('data-sale-from') || '');
+    if (!isNaN(end) && now < end && (isNaN(start) || now >= start)) {
       card.classList.add('on-sale');
       var s = card.getAttribute('data-sale-options');
       if (s) card.setAttribute('data-options', s);
