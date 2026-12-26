@@ -658,6 +658,7 @@
         <label><input type="radio" name="size" value="Petite ($45)" required><span>Petite ($45), 1 book</span></label>
         <label><input type="radio" name="size" value="Full Bloom ($75)" required><span>Full Bloom ($75), 2 books</span></label>
       </div></fieldset>
+      <div class="bf-field"><label class="bf-l" for="ppDrinks">Which drinks would you like? <span class="bf-opt">(required)</span></label><p class="bf-hint" id="ppDrinksH">Choose tea, cocoa or a mix.<br><strong>Petite:</strong> choose 1 drink.<br><strong>Full Bloom:</strong> choose 2 drinks for each book, 4 in all. For example: &ldquo;Book 1: 1 tea and 1 cocoa. Book 2: 2 teas.&rdquo;</p><textarea id="ppDrinks" name="drinks" aria-describedby="ppDrinksH" maxlength="300" required></textarea></div>
       <div id="ppBooks" hidden>
       <div class="pp-book" id="ppBook1" data-n="1">
         <h2 class="pp-h">Your book</h2>
@@ -673,9 +674,7 @@
           <div class="bf-field"><label class="bf-l" for="ppTitle1">Your book</label><p class="bf-hint" id="ppTitleH1">Title and author</p><input type="text" id="ppTitle1" name="book-1-title" aria-describedby="ppTitleH1" maxlength="200"></div>
           <div class="bf-field"><label class="bf-l" for="ppSecond1">Second choice <span class="bf-opt">(optional)</span></label><p class="bf-hint" id="ppSecondH1">In case your first choice has already sold.</p><input type="text" id="ppSecond1" name="book-1-second-choice" aria-describedby="ppSecondH1" maxlength="200"></div>
         </div>
-        <div data-part="one"><fieldset class="bf-field"><legend>Tea or cocoa?</legend><div class="bf-sizes"><label><input type="radio" name="drink" value="Tea"><span>Tea</span></label><label><input type="radio" name="drink" value="Cocoa"><span>Cocoa</span></label></div></fieldset></div>
-        <div data-part="two" hidden><fieldset class="bf-field"><legend>Pick your 2 drinks for this book</legend><div class="bf-sizes"><label><input type="radio" name="book-1-drinks" value="2 teas"><span>2 teas</span></label><label><input type="radio" name="book-1-drinks" value="2 cocoas"><span>2 cocoas</span></label><label><input type="radio" name="book-1-drinks" value="1 tea and 1 cocoa"><span>1 tea and 1 cocoa</span></label></div></fieldset></div>
-      </div>
+              </div>
       <div class="pp-book" id="ppBook2" data-n="2" hidden>
         <h2 class="pp-h">Your second book</h2>
         <fieldset class="bf-field"><legend>How would you like to choose?</legend><div class="bf-sizes"><label><input type="radio" name="book-2-choice" value="Surprise me by genre"><span>Surprise me by genre</span></label><label><input type="radio" name="book-2-choice" value="I picked a book from the list"><span>I picked a book from the list</span></label></div></fieldset>
@@ -690,8 +689,7 @@
           <div class="bf-field"><label class="bf-l" for="ppTitle2">Your book</label><p class="bf-hint" id="ppTitleH2">Title and author</p><input type="text" id="ppTitle2" name="book-2-title" aria-describedby="ppTitleH2" maxlength="200"></div>
           <div class="bf-field"><label class="bf-l" for="ppSecond2">Second choice <span class="bf-opt">(optional)</span></label><p class="bf-hint" id="ppSecondH2">In case your first choice has already sold.</p><input type="text" id="ppSecond2" name="book-2-second-choice" aria-describedby="ppSecondH2" maxlength="200"></div>
         </div>
-        <fieldset class="bf-field"><legend>Pick your 2 drinks for this book</legend><div class="bf-sizes"><label><input type="radio" name="book-2-drinks" value="2 teas"><span>2 teas</span></label><label><input type="radio" name="book-2-drinks" value="2 cocoas"><span>2 cocoas</span></label><label><input type="radio" name="book-2-drinks" value="1 tea and 1 cocoa"><span>1 tea and 1 cocoa</span></label></div></fieldset>
-      </div>
+              </div>
       </div>
       <div class="bf-field"><label class="bf-l" for="ppAvoid">Any books or topics we should skip? <span class="bf-opt">(optional)</span></label><p class="bf-hint" id="ppAvoidH">Books you&rsquo;ve already read, authors, or topics you&rsquo;d rather avoid.</p><textarea id="ppAvoid" name="please-skip" aria-describedby="ppAvoidH" maxlength="600"></textarea></div>
       <div class="bf-field"><label class="bf-l" for="ppAllergy">Any food allergies? <span class="bf-opt">(optional)</span></label><p class="bf-hint" id="ppAllergyH">Your bouquet comes with candy and tea or cocoa.</p><input type="text" id="ppAllergy" name="food-allergies" aria-describedby="ppAllergyH" maxlength="200"></div>
@@ -720,8 +718,8 @@
       /* read the answers before switching anything off */
       var c=val(p+'choice'), g=c==='Surprise me by genre', o=val(p+'genre')==='Something else';
       part(box,on);
-      need(p+'choice'); need(p+'genre'); need(p+'drinks');
-      part(q('genre'),on&&g); part(q('list'),on&&!!c&&!g); part(q('other'),on&&g&&o); if(n===1){ need('drink'); part(q('one'),on&&!full); part(q('two'),on&&full); }
+      need(p+'choice'); need(p+'genre');
+      part(q('genre'),on&&g); part(q('list'),on&&!!c&&!g); part(q('other'),on&&g&&o);
       $('ppTitle'+n).required=true; $('ppOther'+n).required=true;
     });
     $('ppBook1').querySelector('.pp-h').textContent=full?'Your first book':'Your book';
