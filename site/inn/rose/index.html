@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Rose Suite</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.ico">
+<script src="/inn/guest.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&family=Petit+Formal+Script&family=Sorts+Mill+Goudy&display=swap">
+<style>
+:root{--ink:#5b1e36;--rose:#b23a63;--blush:#fbdde4;--petal:#f4aebf;--cream:#fff8f4;--gold:#c9973f;--k:pointer}
+*{box-sizing:border-box;min-width:0;cursor:var(--k)}
+body{margin:0;background:var(--blush);color:var(--ink);color-scheme:light;font:500 16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Petit Formal Script",cursive;font-weight:400;line-height:1.15;margin:0}
+p{margin:0}
+button{font:700 16px/1.2 Nunito,system-ui,sans-serif;color:var(--ink);min-height:44px;border-radius:24px;border:2px solid var(--gold);background:var(--cream);padding:8px 20px}
+button.main{background:var(--rose);color:#fff;border-color:var(--rose)}
+:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="preload" as="image" href="room.jpg">
+</head>
+<body>
+<style>
+header{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between;padding:14px max(3vw,16px);background:var(--cream);border-bottom:3px solid var(--gold)}
+h1{font-size:clamp(32px,5vw,46px)}
+header div:last-child{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+</style>
+<header>
+  <div><h1>The Rose Suite</h1><p>Room 101 at the Cozy Nook Inn. Ten letters are waiting here.</p></div>
+  <div><button id="music" aria-pressed="false">Music: off</button><button class="main" id="clue">Ask for a clue</button></div>
+</header>
+
+<style>
+#view{overflow-x:auto;background:#f9cfd9}
+#room{display:block;width:100%;min-width:760px;max-height:80vh;margin:auto}
+.o{outline:none}
+.o:focus-visible .hit{stroke:#fff;stroke-width:3}
+.o image{pointer-events:none;opacity:0;transition:opacity .8s}.hit{fill:transparent}.eh,.read .eh{pointer-events:none}.open .eh{pointer-events:all}
+.open .pe,.read .po{opacity:1}.read .pe{opacity:0}
+.o .breath{opacity:1;transform-box:fill-box;transform-origin:50% 90%;animation:br 3.4s ease-in-out infinite alternate}@keyframes br{to{transform:scale(1.006,1.022)}}
+.gw{opacity:0;pointer-events:none;mix-blend-mode:screen}
+.b2{animation-delay:-1.1s!important}.b3{animation-delay:-2.100s!important}
+#night,#glow{transition:opacity .6s;pointer-events:none}
+#night{opacity:0}.dim #night{opacity:1}.dim #lights{opacity:.9}#night{mix-blend-mode:multiply}.dim #glow{opacity:0}
+.petal{animation:fall var(--t) linear var(--d) infinite;pointer-events:none}
+@keyframes fall{0%{transform:translate(0,-40px) rotate(0)}25%{transform:translate(45px,135px) rotate(100deg)}50%{transform:translate(5px,310px) rotate(190deg)}75%{transform:translate(60px,485px) rotate(290deg)}100%{transform:translate(20px,660px) rotate(400deg)}}
+.tw{animation:tw 3s ease-in-out infinite alternate}@keyframes tw{to{opacity:.25}}
+.steam{animation:st 3s ease-in-out infinite}@keyframes st{0%{transform:translateY(6px);opacity:0}40%{opacity:1}100%{transform:translateY(-10px);opacity:0}}
+.nap{transform-origin:330px 590px;animation:nap 3.5s ease-in-out infinite alternate}@keyframes nap{to{transform:scaleY(1.045)}}
+.sway{transform-origin:180px 395px;animation:sway 5s ease-in-out infinite alternate}@keyframes sway{from{transform:rotate(-1.5deg)}to{transform:rotate(1.5deg)}}
+#glow{animation:gw 4s ease-in-out infinite alternate}@keyframes gw{to{opacity:.16}}
+.hint .gw{animation:pulse 1s ease-in-out 4}
+@keyframes pulse{50%{opacity:.95}}
+#say{background:var(--rose);color:#fff;padding:14px max(3vw,16px);min-height:54px;text-align:center;font-weight:700;font-size:17px}
+</style>
+<main id="view" tabindex="-1">
+<svg id="room" viewBox="0 0 1000 620" role="group" aria-label="The Rose Suite bedroom">
+<defs><linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f6dc9a"/><stop offset="1" stop-color="#c08a35"/></linearGradient><radialGradient id="gl"><stop stop-color="#ffe2ae" stop-opacity=".95"/><stop offset="1" stop-color="#ffd08a" stop-opacity="0"/></radialGradient><radialGradient id="hint"><stop stop-color="#fff0c4" stop-opacity=".95"/><stop offset=".55" stop-color="#ffdf94" stop-opacity=".5"/><stop offset="1" stop-color="#ffdf94" stop-opacity="0"/></radialGradient><linearGradient id="pt" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7b3c2"/><stop offset="1" stop-color="#c94f72"/></linearGradient><filter id="soft"><feGaussianBlur stdDeviation="2.2"/></filter><symbol id="env" viewBox="0 0 64 44"><rect x="1.5" y="1.5" width="61" height="41" rx="4" fill="#fff8f4" stroke="#c9973f" stroke-width="2.5"/><path d="M3 4l29 22L61 4M3 41l21-20M61 41L40 21" fill="none" stroke="#c9973f" stroke-width="2"/><circle cx="32" cy="25" r="9" fill="#b23a63"/><path d="M32 30c-8-6-3-10 0-6 3-4 8 0 0 6z" fill="#f6dc9a"/></symbol></defs>
+<image href="room.jpg" width="1000" height="620"/>
+<g class="o" data-k="window" role="button" tabindex="0" aria-label="Curtains"><image class="pe" href="window_e.webp" x="39.5" y="85.0" width="331.0" height="431.5" preserveAspectRatio="none"/><image class="po" href="window_o.webp" x="39.5" y="85.0" width="331.0" height="431.5" preserveAspectRatio="none"/><ellipse class="gw" cx="204.9" cy="304.1" rx="225.7" ry="289.8" fill="url(#hint)"/><rect class="hit" x="68.6" y="103.1" width="272.6" height="402.0" rx="8"/><rect class="hit eh" x="192.7" y="309.8" width="49.4" height="37.1" rx="5"/></g>
+<g class="o" data-k="pic" role="button" tabindex="0" aria-label="Gold picture frame"><image class="pe" href="pic_e.webp" x="416.0" y="107.0" width="188.0" height="152.0" preserveAspectRatio="none"/><image class="po" href="pic_o.webp" x="416.0" y="107.0" width="188.0" height="152.0" preserveAspectRatio="none"/><ellipse class="gw" cx="503.2" cy="171.9" rx="95.4" ry="70.7" fill="url(#hint)"/><rect class="hit" x="448.4" y="127.4" width="109.7" height="89.0" rx="8"/><rect class="hit eh" x="529.7" y="196.7" width="48.6" height="42.7" rx="5"/></g>
+<g class="o" data-k="clock" role="button" tabindex="0" aria-label="Wall clock"><ellipse class="gw" cx="703.3" cy="181.6" rx="59.8" ry="53.8" fill="url(#hint)"/><rect class="hit" x="670.7" y="149.2" width="65.2" height="64.8" rx="8"/></g>
+<g class="o" data-k="mirror" role="button" tabindex="0" aria-label="Vanity mirror"><image class="pe" href="mirror_e.webp" x="784.0" y="285.0" width="91.0" height="75.0" preserveAspectRatio="none"/><ellipse class="gw" cx="874.3" cy="291.6" rx="97.7" ry="118.1" fill="url(#hint)"/><rect class="hit" x="818.0" y="213.3" width="112.6" height="156.7" rx="8"/><rect class="hit eh" x="802.6" y="302.7" width="49.5" height="40.4" rx="5"/></g>
+<g class="o" data-k="drawer" role="button" tabindex="0" aria-label="Vanity drawer"><image class="pe" href="drawer_e.webp" x="790.0" y="368.0" width="210.0" height="98.5" preserveAspectRatio="none"/><image class="po" href="drawer_o.webp" x="790.0" y="368.0" width="210.0" height="98.5" preserveAspectRatio="none"/><ellipse class="gw" cx="889.1" cy="412.8" rx="111.7" ry="34.9" fill="url(#hint)"/><rect class="hit" x="824.1" y="393.9" width="130.1" height="37.8" rx="8"/><rect class="hit eh" x="870.8" y="383.8" width="51.2" height="35.8" rx="5"/></g>
+<g class="o" data-k="tea" role="button" tabindex="0" aria-label="Teacup"><image class="pe" href="tea_e.webp" x="868.5" y="341.5" width="101.5" height="60.0" preserveAspectRatio="none"/><ellipse class="gw" cx="931.3" cy="383.2" rx="43.4" ry="27.4" fill="url(#hint)"/><rect class="hit" x="908.9" y="369.6" width="44.8" height="27.1" rx="8"/><rect class="hit eh" x="894.2" y="353.2" width="46.7" height="37.4" rx="5"/></g>
+<g class="o" data-k="lamp" role="button" tabindex="0" aria-label="Bedside lamp"><ellipse class="gw" cx="732.4" cy="372.0" rx="56.8" ry="75.5" fill="url(#hint)"/><rect class="hit" x="701.6" y="324.1" width="61.5" height="95.8" rx="8"/></g>
+<g class="o" data-k="book" role="button" tabindex="0" aria-label="Stack of books"><image class="pe" href="book_e.webp" x="648.0" y="351.5" width="84.0" height="75.0" preserveAspectRatio="none"/><ellipse class="gw" cx="690.7" cy="406.3" rx="49.0" ry="33.3" fill="url(#hint)"/><rect class="hit" x="664.8" y="388.5" width="51.8" height="35.6" rx="8"/><rect class="hit eh" x="668.6" y="364.9" width="43.7" height="34.9" rx="5"/></g>
+<g class="o" data-k="pillow" role="button" tabindex="0" aria-label="Pink pillow"><image class="pe" href="pillow_e.webp" x="476.0" y="313.5" width="208.5" height="124.5" preserveAspectRatio="none"/><image class="po" href="pillow_o.webp" x="476.0" y="313.5" width="208.5" height="124.5" preserveAspectRatio="none"/><ellipse class="gw" cx="563.5" cy="385.2" rx="99.8" ry="60.3" fill="url(#hint)"/><rect class="hit" x="505.9" y="348.2" width="115.3" height="74.1" rx="8"/><rect class="hit eh" x="521.6" y="374.8" width="49.9" height="35.0" rx="5"/></g>
+<g class="o" data-k="cat" role="button" tabindex="0" aria-label="Sleeping cat"><image class="breath" href="cat.webp" x="293.0" y="379.0" width="170.0" height="80.0" preserveAspectRatio="none"/><image class="pe" href="cat_e.webp" x="328.5" y="394.0" width="135.0" height="80.5" preserveAspectRatio="none"/><ellipse class="gw" cx="375.4" cy="418.2" rx="121.0" ry="59.3" fill="url(#hint)"/><rect class="hit" x="304.5" y="381.9" width="141.7" height="72.7" rx="8"/><rect class="hit eh" x="365.2" y="424.9" width="58.4" height="39.0" rx="5"/></g>
+<g class="o" data-k="roses" role="button" tabindex="0" aria-label="Vase of roses"><image class="pe" href="roses_e.webp" x="1.0" y="349.5" width="150.0" height="81.5" preserveAspectRatio="none"/><ellipse class="gw" cx="52.0" cy="361.1" rx="97.1" ry="82.7" fill="url(#hint)"/><rect class="hit" x="-4.0" y="308.0" width="111.9" height="106.2" rx="8"/><rect class="hit eh" x="56.7" y="373.8" width="57.6" height="41.1" rx="5"/></g>
+<g class="o" data-k="box" role="button" tabindex="0" aria-label="Locked heart box"><image class="pe" href="box_e.webp" x="345.0" y="383.0" width="204.5" height="179.0" preserveAspectRatio="none"/><ellipse class="gw" cx="450.3" cy="506.1" rx="88.3" ry="72.0" fill="url(#hint)"/><rect class="hit" x="399.9" y="460.7" width="100.9" height="90.8" rx="8"/></g>
+<g id="lights" pointer-events="none"><circle class="tw " cx="362.1" cy="314.0" r="9" fill="url(#gl)"/><circle class="tw b2" cx="376.6" cy="301.5" r="9" fill="url(#gl)"/><circle class="tw b3" cx="391.2" cy="289.1" r="9" fill="url(#gl)"/><circle class="tw " cx="405.8" cy="278.0" r="9" fill="url(#gl)"/><circle class="tw b2" cx="420.5" cy="274.5" r="9" fill="url(#gl)"/><circle class="tw b3" cx="435.1" cy="276.2" r="9" fill="url(#gl)"/><circle class="tw " cx="449.8" cy="277.0" r="9" fill="url(#gl)"/><circle class="tw b2" cx="464.6" cy="273.1" r="9" fill="url(#gl)"/><circle class="tw b3" cx="479.3" cy="265.9" r="9" fill="url(#gl)"/><circle class="tw " cx="494.1" cy="261.0" r="9" fill="url(#gl)"/><circle class="tw b2" cx="509.0" cy="259.6" r="9" fill="url(#gl)"/><circle class="tw b3" cx="523.8" cy="264.8" r="9" fill="url(#gl)"/><circle class="tw " cx="538.7" cy="272.5" r="9" fill="url(#gl)"/><circle class="tw b2" cx="553.7" cy="277.1" r="9" fill="url(#gl)"/><circle class="tw b3" cx="568.6" cy="277.0" r="9" fill="url(#gl)"/><circle class="tw " cx="583.6" cy="275.9" r="9" fill="url(#gl)"/><circle class="tw b2" cx="598.7" cy="279.7" r="9" fill="url(#gl)"/><circle class="tw b3" cx="613.8" cy="288.2" r="9" fill="url(#gl)"/><circle class="tw " cx="628.9" cy="301.2" r="9" fill="url(#gl)"/><circle class="tw b2" cx="644.0" cy="314.5" r="9" fill="url(#gl)"/></g><circle id="glow" cx="732.3" cy="349.6" r="120" fill="url(#gl)" opacity=".3"/>
+<g pointer-events="none" stroke="#fff" fill="none" stroke-linecap="round" filter="url(#soft)" transform="translate(930.4 377.1)"><path class="steam" d="M-4-4q-7-10 0-19t0-19" stroke-width="4" /><path class="steam b2" d="M5-4q7-11 0-20t1-17" stroke-width="3.500"/></g>
+<image id="night" href="dark.jpg" width="1000" height="620" preserveAspectRatio="none"/>
+<g id="petals" pointer-events="none"></g>
+</svg>
+</main>
+<p id="say" aria-live="polite">Welcome in. Use your key to look around. On a phone, slide the room sideways to see it all.</p>
+
+<style>
+#found{padding:22px max(3vw,16px) 30px;max-width:1240px;margin:auto}
+#found h2{font-size:26px;margin-bottom:12px}
+#tray{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+#tray button{border-radius:12px;padding:12px 8px;font-size:14px;display:grid;gap:8px;justify-items:center;align-content:start;min-height:112px}
+#tray button:disabled{background:none;border-style:dashed;color:#8a4a62}
+#tray small{font-size:13px;color:var(--rose)}#tray svg{width:58px;height:40px}#tray :disabled svg{opacity:.28}
+#foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:18px;font-size:14px}
+@media(max-width:640px){#tray{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="found"><h2>Your letters</h2><div id="tray"></div>
+<div id="foot"><p><a href="/cozy-nook-inn.html" style="color:inherit;font-weight:700">&larr; Back to the front desk</a></p><button id="reset">Start the stay over</button></div></section>
+
+<style>
+dialog{border:0;padding:0;background:none;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);color:var(--ink);overflow:visible}
+dialog::backdrop{background:#5b1e36b8}
+#sealed{display:grid;justify-items:center;gap:18px;text-align:center}
+#seal{width:min(460px,100%);aspect-ratio:64/44;border:0;border-radius:10px;padding:0;background:none}
+#seal svg{width:100%;height:100%;display:block}
+#sealed p{color:#fff;font-weight:700;font-size:18px}
+#paper{background:var(--cream);border:3px solid var(--gold);border-radius:10px;padding:clamp(22px,5vw,40px);max-height:calc(100dvh - 32px);overflow-y:auto;animation:rise .6s ease}
+@keyframes rise{from{transform:translateY(70px);opacity:0}}
+#paper h2{font-size:clamp(25px,5vw,32px);margin-bottom:16px;color:var(--rose)}
+#body p{font:18px/1.6 "Sorts Mill Goudy",Georgia,serif;margin-bottom:13px}
+#body .note{font:500 14px/1.5 Nunito,sans-serif}
+#body .pick{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 16px}
+.pick [aria-pressed=true]{background:var(--rose);color:#fff;border-color:var(--rose)}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+#in{background:var(--cream);border:3px solid var(--gold);border-radius:18px;padding:clamp(22px,5vw,38px);text-align:center;display:grid;gap:16px;justify-items:center}
+#in svg{width:130px}#in h2{font-size:clamp(28px,6vw,38px)}
+[hidden]{display:none!important}
+#seal{aspect-ratio:auto}#seal img{width:100%;display:block;filter:drop-shadow(0 18px 22px #2a0a1880)}
+#paper{border:0;border-radius:3px;background:#fdf6ec;box-shadow:0 24px 50px #2a0a1890,inset 0 0 60px #d9b89a40}
+#tray svg{display:none}#tray button::before{content:"";width:74px;height:52px;background:url(envelope.webp) center/contain no-repeat}#tray :disabled::before{opacity:.3;filter:grayscale(.6)}
+</style>
+<dialog id="enter" aria-labelledby="et"><div id="in"><svg viewBox="0 0 130 180" aria-hidden="true"><path d="M8 176V60q0-56 57-56t57 56v116z" fill="url(#gd)"/><path d="M17 176V62q0-49 48-49t48 49v114z" fill="#ec86a1"/><path d="M29 96V64q0-38 36-38t36 38v32zM29 124h72v42H29z" fill="none" stroke="#fff8f4" stroke-width="3"/><text x="65" y="76" text-anchor="middle" font-family="Petit Formal Script,cursive" font-size="28" fill="#fff8f4">101</text><circle cx="65" cy="110" r="8" fill="#f6dc9a"/><path d="M65 106v8" stroke="#5b1e36" stroke-width="3"/></svg><h2 id="et">Your date is waiting.</h2><p>Nine letters are hidden in this room. Find them all to unlock the heart box and read the tenth.</p><div class="row"><button class="main" id="go">Unlock with music</button><button id="quiet">Enter quietly</button></div></div></dialog>
+<dialog id="dlg" aria-labelledby="ttl">
+  <div id="sealed"><button id="seal" aria-label="Break the wax seal"><img src="envelope.webp" alt=""></button><p id="front"></p><div class="row"><button class="main" id="brk">Break the seal</button><button id="later">Save it for later</button></div></div>
+  <article id="paper" hidden><h2 id="ttl" tabindex="-1"></h2><div id="body"></div><button class="main" id="close">Tuck it away</button></article>
+</dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const P=(...a)=>a.map(t=>`<p>${t}</p>`).join('');
+const L={
+ window:{t:'Open before our first date',s:'The curtains slide open, and there is an envelope on the windowsill.',c:'The moon is out tonight, but somebody has closed the view.',
+  b:P('Dear guest,','Welcome to the Rose Suite. Your date is already here, all wrapped up and trying not to look nervous.','Before you meet, put the kettle on. Find your softest blanket. Turn your phone over and leave it that way for one whole chapter.','Then untie the ribbon slowly. First impressions only happen once.','Warmly,<br>The Innkeeper')},
+ book:{t:'A note from your date',s:'Something slips out from behind the books.',c:'I keep quiet company beside the bed, but I have a lot to say about your date.',
+  b:P('Hello, you.','I believe in second chances, terrible timing and kissing in the rain. I will make you laugh on one page and hold your breath on the next.','<b>My red flag:</b> I will keep you up past midnight and I am not sorry.','<b>My green flag:</b> I am worth losing sleep over.','So, shall we?')},
+ roses:{t:'Open when you start falling for me',s:'There is an envelope tucked behind the roses.',c:'I have thorns and a sweet perfume. Look for a secret behind my bloom.',
+  b:P('Oh. It happened, didn’t it?','You smiled at a page. You read one line twice. You said “just one more chapter” and meant three.','Look inside your package for the little handmade keepsake wrapped in pink. Use it to mark the page where you knew.','Yours, a little more every chapter,<br>Your date')},
+ drawer:{t:'Open when you think you know how this ends',s:'The drawer slides open. A letter is waiting inside.',c:'Try the place for ribbons and secrets, just below the mirror.',
+  b:P('So you have it all figured out? Go on, then. Choose your ending.')+`<div class="pick">${['Happily ever after','A beautiful heartbreak','A twist I won’t see coming'].map(x=>`<button aria-pressed="false">${x}</button>`).join('')}</div>`+P('I will keep your answer safe. Come back when you reach the last page, and we will see how well you know me.')},
+ pillow:{t:'A letter from the Innkeeper',s:'You lift the pillow, and an envelope peeks out.',c:'Rest your head for a moment. Then check beneath it.',
+  b:P('Dear guest,','I’ve kept this room for a long time. People arrive on perfectly ordinary Tuesdays, wanting a few quiet hours that belong only to them.','Most of them find something else, too. They remember that they still like love stories. They’d forgotten that about themselves.','I hope this one gives something back to you.','With love,<br>The Innkeeper')},
+ tea:{t:'Open when it’s past your bedtime',s:'There is an envelope tucked behind the teacup.',c:'It’s still warm, and it’s sitting on a secret.',
+  b:P('I saw you look at the clock.','I won’t tell you to stop. I’m a book. I’m hardly the voice of reason.','But if your eyes are heavy, tuck the bookmark in and turn off the lamp. I’ll be right here in the morning, on the very same page.','Unless you’d like one more chapter?')},
+ pic:{t:'Open when you need a little break',s:'The picture tips, and an envelope slides out from behind it.',c:'Something on the wall is hanging on to a secret.',
+  b:P('Things got a bit much in there, didn’t they?','Put me down for a minute. Stretch your shoulders. Pour something warm and look out of a window.','I promise not to let anything happen while you’re gone.')},
+ mirror:{t:'Open when you see yourself in the story',s:'An envelope was slipped behind the mirror.',c:'Look at yourself. Now look behind yourself.',
+  b:P('Was it something she said? Something he was afraid of? A small brave thing nobody noticed?','Whatever it was, underline it, or write it down. Books are good at finding the words we’ve been looking for.','I’m glad it was you who opened me.')},
+ cat:{t:'A note from the cat',s:'The cat sighs and gives up the envelope it was sleeping on.',c:'Somebody is lying down on the job.',
+  b:P('Dear guest,','I have read your book. I have opinions.','He should have called. She should have eaten something. Nobody in the entire story feeds a cat.','Three stars. Would nap on again.','The Cat')},
+ box:{t:'Open when you’ve finished me',s:'Click. The heart box opens.',c:'You have all nine letters now. Take your key to the heart at the foot of the bed.',
+  b:P('Well. Here we are at the last page.','Thank you for staying up with me, and for turning every page with such gentle hands. Leave me on a shelf where I can see you.','The Rose Suite key is yours to keep. There are other rooms down the hall, and I hear one of them has been asking about you.','Until your next stay,<br>Your date in Room 101')}
+};
+const keys=Object.keys(L), hid=keys.slice(0,9);
+const fun={
+ clock:['It is always time for one more chapter here.'],
+ lamp:['The lights go low. How romantic.','The lamp glows again.']
+};
+let S={f:{},pick:''},open=new Set,cur='',hinted='',n={};
+try{const s=JSON.parse(localStorage.getItem('rose-suite:'+INN.id));if(s){
+ if(Array.isArray(s.found))s.found.forEach(k=>{if(L[k])S.f[k]=1}); /* stays saved by the first version */
+ if(s.f)keys.forEach(k=>{if(k in s.f)S.f[k]=s.f[k]?1:0});
+ S.pick=String(s.pick||'')}}catch(e){}
+const save=()=>{try{localStorage.setItem('rose-suite:'+INN.id,JSON.stringify(S))}catch(e){}};
+const obj=k=>document.querySelector(`[data-k=${k}]`),say=t=>$('say').textContent=t;
+const has=k=>k in S.f,readN=()=>hid.filter(k=>S.f[k]).length;
+
+/* music: an original music-box waltz made live in the browser */
+let ac,out,on=false,timer,step=0,next=0;
+const hz=m=>440*2**((m-69)/12);
+function tone(m,t,d,v,type='sine'){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=hz(m);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(out);o.start(t);o.stop(t+d+.05)}
+function pad(m,t,d,v){const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=hz(m);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+d*.35);g.gain.linearRampToValueAtTime(0,t+d);o.connect(g).connect(out);o.start(t);o.stop(t+d+.05)}
+const bars=[[48,64,67],[45,60,64],[41,60,65],[43,59,65],[48,64,67],[52,59,67],[41,60,69],[43,59,62]];
+const tune=[76,0,79, 84,0,83, 81,0,77, 79,0,0, 76,0,79, 83,0,79, 81,79,77, 74,0,0, 76,0,79, 84,0,88, 86,0,84, 83,0,79, 84,0,79, 76,0,74, 77,76,74, 72,0,0];
+function beat(s,t){const b=bars[Math.floor(s/3)%8],i=s%3;
+ if(!i){pad(b[0],t,1.9,.09);pad(b[1],t,1.9,.03);pad(b[2],t,1.9,.03)}else{tone(b[1],t,.8,.03,'triangle');tone(b[2],t,.8,.03,'triangle')}
+ const m=tune[s%48];if(m){tone(m,t,1.8,.085);tone(m+12,t,1,.022);tone(m+19,t,.5,.008)}}
+function start(){
+ if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ac=new A;out=ac.createGain();out.gain.value=.85;const d=ac.createDelay(1),fb=ac.createGain();d.delayTime.value=.3;fb.gain.value=.25;out.connect(ac.destination);out.connect(d);d.connect(fb).connect(d);fb.connect(ac.destination)}
+ on=true;ac.resume().catch(()=>{});next=ac.currentTime+.1;clearInterval(timer);timer=setInterval(()=>{if(ac.state!=='running')return;if(next<ac.currentTime)next=ac.currentTime+.05;while(next<ac.currentTime+.4){beat(step++,next);next+=.62}},100);lab()}
+function stop(){on=false;clearInterval(timer);ac&&ac.suspend();lab()}
+const lab=()=>{$('music').textContent='Music: '+(on?'on':'off');$('music').setAttribute('aria-pressed',on)};
+const fx=(...a)=>{if(on&&ac)a.forEach((m,i)=>tone(m,ac.currentTime+i*.09,1.1,.06))};
+$('music').onclick=()=>on?stop():start();
+document.addEventListener('visibilitychange',()=>{if(on)document.hidden?ac.suspend():ac.resume()});
+
+const key=c=>`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#5b1e36" stroke-width="7"><path d="M4 4l22 22M10 10l-5 6M16 16l-5 6"/><circle cx="32" cy="32" r="7"/></g><g stroke="${c}" stroke-width="3.6"><path d="M4 4l22 22M10 10l-5 6M16 16l-5 6"/><circle cx="32" cy="32" r="7"/></g></svg>`)}") 3 3, pointer`;
+document.documentElement.style.setProperty('--k',key('#f0c25e'));
+$('petals').innerHTML=[40,150,270,360,480,600,690,800,900].map((x,i)=>`<g transform="translate(${x} 0)"><path class="petal" style="--t:${13+i*5%9}s;--d:-${i*4.3}s" d="M0 0C1-9 12-12 16-7 15 1 8 6 0 0z" fill="url(#pt)" opacity="${[.95,.8,.9][i%3]}"/></g>`).join('');
+
+function draw(){
+ $('tray').innerHTML=keys.map(k=>{const h=has(k);return `<button data-l="${k}" ${h?'':'disabled'}><svg viewBox="0 0 64 44" aria-hidden="true"><use href="#env"/></svg>${h?L[k].t:k==='box'?'Locked in the heart box':'Still hidden'}${h&&!S.f[k]?'<small>Sealed</small>':''}</button>`}).join('');
+ hid.forEach(k=>{obj(k).classList.toggle('open',has(k)||open.has(k));obj(k).classList.toggle('read',has(k))});
+ obj('box').classList.toggle('open',has('box')||open.has('box'));
+}
+function letter(k){
+ cur=k;const r=S.f[k];$('front').textContent=$('ttl').textContent=L[k].t;$('body').innerHTML=L[k].b;
+ const bs=$('body').querySelectorAll('.pick button');bs.forEach(b=>{b.setAttribute('aria-pressed',b.textContent===S.pick);b.onclick=()=>{S.pick=b.textContent;save();bs.forEach(x=>x.setAttribute('aria-pressed',x===b))}});
+ $('sealed').hidden=!!r;$('paper').hidden=!r;$('dlg').showModal();
+}
+function touch(k){
+ const o=obj(k);o.classList.remove('hint');
+ if(fun[k]){const i=n[k]=(n[k]||0)+1;say(fun[k][(i-1)%fun[k].length]);fx(k==='clock'?91:84);if(k==='lamp')$('room').classList.toggle('dim');return}
+ if(k==='box'){if(has('box')){letter('box');return}const m=9-readN();if(m){say(`Locked. Read ${m} more ${m===1?'letter':'letters'} and it will open.`);return}say(L.box.s);open.add('box');draw();fx(72,76,79,84,88);letter('box');return}
+ if(has(k)){say(S.f[k]?'You already found this one. It is with your letters below.':'You already took this envelope. It is below, still sealed.');return}
+ if(open.has(k)){letter(k);return}
+ open.add(k);draw();fx(79,84);say(L[k].s+' Click it to pick it up.');
+}
+document.querySelectorAll('.o').forEach(o=>{o.onclick=()=>touch(o.dataset.k);o.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();touch(o.dataset.k)}}});
+$('seal').onclick=$('brk').onclick=()=>{S.f[cur]=1;hinted='';save();if(cur==='box')INN.done('101');draw();fx(76,79,84);$('sealed').hidden=true;$('paper').hidden=false;$('ttl').focus()};
+$('later').onclick=()=>{S.f[cur]=0;hinted='';save();draw();$('dlg').close()};
+$('close').onclick=()=>$('dlg').close();
+$('dlg').addEventListener('close',()=>{
+ if(!has(cur))return;if(!S.f[cur]){say('Saved, still sealed. It is waiting with your letters below.');return}
+ if(S.f.box&&readN()===9){say('Your stay is complete. Come back and read your letters any time.');return}
+ const lost=hid.filter(k=>!has(k)).length,un=9-lost-readN();
+ say(lost?`${lost} more ${lost===1?'letter':'letters'} to find.`:un?`You have found all nine. ${un} still sealed.`:'You have read all nine. Something at the foot of the bed just went click.');
+ if(!lost&&!un)glow('box');
+});
+function glow(k){const o=obj(k);o.classList.remove('hint');void o.getBoundingClientRect();o.classList.add('hint');
+ const r=o.getBoundingClientRect(),v=$('view'),w=v.getBoundingClientRect();v.scrollBy({left:r.left+r.width/2-w.left-w.width/2,behavior:'smooth'})}
+$('clue').onclick=()=>{
+ const f=hid.find(x=>!has(x));
+ if(!f&&readN()<9){say('You have found all nine. Open the sealed ones below when you are ready.');return}
+ const k=f||(has('box')?'':'box');
+ if(!k){say(S.f.box?'You have found everything. The cat is impressed.':'Your last letter is below, still sealed.');return}
+ if(open.has(k)){say('That envelope is right there. Click it to pick it up.');glow(k);return}
+ if(hinted===k){say('Look closely. Something in the room is shimmering.');glow(k);return}
+ hinted=k;say(L[k].c+' (Ask again and I will show you.)');
+};
+$('tray').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled)letter(b.dataset.l)};
+$('reset').onclick=()=>{S={f:{},pick:''};open.clear();hinted='';n={};save();draw();$('room').classList.remove('dim');say('Welcome back. The letters are hidden again.');$('clue').scrollIntoView({block:'center'})};
+$('go').onclick=()=>{start();$('enter').close();fx(72,76,79,84)};
+$('quiet').onclick=()=>$('enter').close();
+draw();$('enter').showModal();
+}
+</script>
+</body>
+</html>

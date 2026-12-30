@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="robots" content="noindex, nofollow">
+<title>Innkeeper's ledger</title>
+<link rel="icon" href="favicon.ico">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--blush:#F8D9DE;--cream:#FFFDFA;--paper:#FFF8F1;--gold:#D99A72;--ink:#3E332F;--ink-soft:#6B5D57;--rose:#E8A0AE;--rose-deep:#C97A8C;--line:#EADFD6;--mint:#9CAA84}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 'Jost',sans-serif}
+  header{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;border-bottom:1px solid var(--line);background:var(--cream);position:sticky;top:0;z-index:2}
+  h1{font:600 24px 'Cormorant Garamond',serif;margin:0}
+  h1 span{color:var(--rose-deep)}
+  h2{font:600 22px 'Cormorant Garamond',serif;margin:0 0 10px}
+  main{max-width:1100px;margin:0 auto;padding:20px}
+  .panel{background:var(--cream);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:18px}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+  label{display:block;font-size:12px;font-weight:500;color:var(--ink-soft);margin-bottom:4px;letter-spacing:.03em}
+  input,select{padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff;color:var(--ink);min-width:0}
+  button{background:var(--rose-deep);color:#fff;border:0;border-radius:999px;padding:10px 18px;font:500 14px 'Jost',sans-serif;cursor:pointer}
+  button.ghost{background:#fff;color:var(--rose-deep);border:1px solid var(--rose)}
+  .btn-mail{display:inline-block;background:var(--rose-deep);color:#fff;border-radius:999px;padding:9px 16px;font:500 14px 'Jost',sans-serif;text-decoration:none;margin:4px 0 10px}
+  .btn-mail:hover{background:#B5677A}
+  button.small{padding:5px 12px;font-size:13px}
+  button:disabled{opacity:.6;cursor:wait}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:12px;color:var(--ink-soft);font-weight:500;letter-spacing:.04em;text-transform:uppercase}
+  tr.click{cursor:pointer} tr.click:hover{background:#FDF1F3}
+  .hearts{color:var(--rose-deep);letter-spacing:1px;white-space:nowrap}
+  .hearts i{color:#E6D6CC;font-style:normal}
+  .pill{display:inline-block;background:var(--blush);color:#8E4A5A;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600}
+  .pill.gift{background:#E5EBDB;color:#4D5B39}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .muted{color:var(--ink-soft);font-size:13px}
+  .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+  .toast.show{opacity:1}
+  .err{color:#A6404F}
+  .big{font:600 34px 'Cormorant Garamond',serif;line-height:1}
+  .stats{display:flex;gap:22px;flex-wrap:wrap;margin:6px 0 14px}
+  .quick button{margin:0 6px 6px 0}
+  #login{max-width:380px;margin:12vh auto}
+  @media (max-width:800px){.grid{grid-template-columns:1fr}}
+  [hidden]{display:none!important}
+
+  .rm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.rm div{border:1px dashed var(--line);border-radius:10px;padding:7px 6px;text-align:center;font-size:12.5px;line-height:1.3;color:var(--ink-soft)}.rm b{display:block;font-size:16px;font-weight:600}
+  .rm .ready{border:1px solid var(--gold);background:#FFF6E6;color:var(--ink)}.rm .seen{border:1px solid var(--rose);background:var(--blush);color:var(--ink)}.rm .done{border:1px solid var(--rose-deep);background:#A9576B;color:#fff}
+  .g{border-top:1px solid var(--line);padding:14px 0}.gh{display:grid;grid-template-columns:minmax(120px,1fr) minmax(0,3fr) auto;gap:14px;align-items:center}.gh strong{font-size:18px;display:block;overflow-wrap:anywhere}
+  .ed{background:var(--paper);border-radius:12px;padding:12px 14px;margin-top:12px}.er{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.2fr) minmax(0,1.2fr) auto;gap:8px 12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.er input,.er select{width:100%}
+  @media (max-width:760px){.gh{grid-template-columns:1fr auto}.rm{grid-column:1/-1;order:3;grid-template-columns:1fr 1fr}.er{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="login" class="panel"><h2>Innkeeper’s ledger</h2><form id="loginForm"><label for="pw">Admin password (the same one as Cozy Hearts)</label><input id="pw" type="password" autocomplete="current-password" style="width:100%" required><p><button type="submit">Open</button></p><p class="err" id="loginErr" aria-live="polite"></p></form></div>
+<div id="app" hidden>
+<header><h1>Cozy Nook Inn <span>&hearts;</span> ledger</h1><div class="row"><a class="muted" href="/cozy-nook-inn.html" target="_blank">See the front desk</a><button class="ghost small" id="lockBtn">Lock</button></div></header>
+<main>
+<div class="panel"><h2>Add a guest</h2><form class="row" id="add"><div><label for="nn">First name</label><input id="nn" maxlength="30" required></div><div><label for="nr">Room</label><select id="nr"></select></div><div><label for="nb">Book inside (only you see this)</label><input id="nb" maxlength="80"></div><button type="submit">Add guest</button></form><p id="am" aria-live="polite"></p></div>
+<div class="panel"><div class="stats"><div><div class="big" id="n1">0</div><div class="muted">guests</div></div><div><div class="big" id="n2">0</div><div class="muted">rooms unlocked</div></div><div><div class="big" id="n3">0</div><div class="muted">rooms visited</div></div><div><div class="big" id="n4">0</div><div class="muted">rooms finished</div></div></div>
+<div class="row" style="justify-content:space-between"><h2>Guests</h2><input id="q" type="search" aria-label="Find a guest" placeholder="Find a name or code"></div><div id="list"></div></div>
+<div class="panel"><h2>Latest activity</h2><table><tbody id="log"></tbody></table></div>
+</main></div><div class="toast" id="toast" role="status"></div>
+<script>
+(function(){
+ var KEY='',D={guests:[],rooms:[],log:[]},open='',wipe='';
+ var $=function(i){return document.getElementById(i)},el=function(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+ function toast(t){var e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('show')},2800)}
+ var day=function(t){return new Date(t).toLocaleDateString(undefined,{month:'short',day:'numeric'})},when=function(t){return new Date(t).toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})};
+ function api(action,data){data=data||{};data.action=action;return fetch('/api/inn-admin',{method:'POST',headers:{'content-type':'application/json','x-admin-key':KEY},body:JSON.stringify(data)}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'Something went wrong');D=j;draw();return j})})}
+ function run(a,d,ok){return api(a,d).then(function(j){if(ok)toast(ok);return j}).catch(function(e){toast(e.message);draw()})}
+ $('loginForm').onsubmit=function(e){e.preventDefault();KEY=$('pw').value;$('loginErr').textContent='';api('list').then(function(){$('pw').value='';$('login').hidden=true;$('app').hidden=false}).catch(function(x){$('loginErr').textContent=x.message})};
+ $('lockBtn').onclick=function(){KEY='';location.reload()};
+ function opts(sel,room,cur){var r=D.rooms.filter(function(x){return x.room===room})[0];r.editions.forEach(function(v){var o=el('option','',v.label);o.value=v.id;o.selected=v.id===cur;sel.append(o)})}
+ $('add').onsubmit=function(e){e.preventDefault();var p=$('nr').value.split('|'),n=$('nn').value;api('add',{name:n,room:p[0],edition:p[1],book:$('nb').value}).then(function(j){var g=j.guests[0];$('am').textContent=g.name+' is in the ledger. Their 4 numbers are '+g.code+'.';$('nn').value=$('nb').value=''}).catch(function(x){$('am').textContent=x.message})};
+ $('q').oninput=function(){draw()};
+ function st(x){return !x.open?['','Locked']:x.done?['done','Finished '+day(x.done)]:x.visits?['seen',x.visits+(x.visits===1?' visit':' visits')]:['ready','Not visited yet']}
+ function draw(){
+  if(!$('nr').options.length)D.rooms.forEach(function(r){r.editions.forEach(function(v){var o=el('option','',r.room+' '+r.name+(r.editions.length>1?': '+v.label:''));o.value=r.room+'|'+v.id;$('nr').append(o)})});
+  var all=[];D.guests.forEach(function(g){g.rooms.forEach(function(x){if(x.open)all.push(x)})});$('n1').textContent=D.guests.length;$('n2').textContent=all.length;$('n3').textContent=all.filter(function(x){return x.visits}).length;$('n4').textContent=all.filter(function(x){return x.done}).length;
+  var q=$('q').value.trim().toLowerCase(),l=D.guests.filter(function(g){return !q||g.name.toLowerCase().indexOf(q)>-1||g.code.indexOf(q)>-1});
+  $('list').replaceChildren.apply($('list'),l.length?l.map(card):[el('p','muted',D.guests.length?'No guest matches that.':'No guests yet. Add your first one above.')]);
+  $('log').replaceChildren.apply($('log'),D.log.length?D.log.map(function(e){var r=D.rooms.filter(function(x){return x.room===e.room})[0],t=el('tr');t.append(el('td','',e.name+(e.type==='checkin'?' checked in':(e.type==='visit'?' entered':' finished')+' Room '+e.room+(r?', '+r.name:''))),el('td','muted',when(e.at)));return t}):[el('tr')]);
+ }
+ function card(g){
+  var c=el('div','g'),h=el('div','gh'),w=el('div');w.append(el('strong','',g.name),el('span','muted','Code '+g.code+' · Passport '+g.passport));var rm=el('div','rm');g.rooms.forEach(function(x){var s=st(x),d=el('div',s[0]);d.append(el('b','',x.room),s[1]);rm.append(d)});
+  var b=el('button','ghost small',open===g.id?'Close':'Manage');b.onclick=function(){open=open===g.id?'':g.id;wipe='';draw()};h.append(w,rm,b);c.append(h);if(open!==g.id)return c;
+  var e=el('div','ed');g.rooms.forEach(function(x){
+   var r=el('div','er'),n=el('div');n.append(el('strong','',x.room+' '+x.name),el('div','muted',!x.open?'Locked':x.visits?'First in '+when(x.first)+'. Last in '+when(x.last)+'.':'Unlocked '+day(x.unlocked)));
+   var s=el('select');s.setAttribute('aria-label','Version of Room '+x.room);opts(s,x.room,x.edition);var k=el('input');k.placeholder='Book inside';k.maxLength=80;k.value=x.book;k.setAttribute('aria-label','Book for Room '+x.room);
+   var a=el('div','row'),u=el('button','small',x.open?'Save':'Unlock');u.onclick=function(){run('unlock',{id:g.id,room:x.room,edition:s.value,book:k.value},x.open?'Saved':'Room '+x.room+' is unlocked for '+g.name)};a.append(u);
+   if(x.open&&!x.done){var f=el('button','ghost small','Mark finished');f.onclick=function(){run('done',{id:g.id,room:x.room},'Stamped')};a.append(f)}
+   if(x.open&&!x.visits){var lk=el('button','ghost small','Lock');lk.onclick=function(){run('lock',{id:g.id,room:x.room},'Locked')};a.append(lk)}
+   r.append(n,s,k,a);e.append(r)});
+  var z=el('div','row');z.style.marginTop='12px';var nc=el('button','ghost small','Give a new code');nc.onclick=function(){run('code',{id:g.id},'New code saved')};var rv=el('button','ghost small',wipe===g.id?'Yes, remove for good':'Remove guest');rv.onclick=function(){if(wipe!==g.id){wipe=g.id;draw();return}open=wipe='';run('remove',{id:g.id},'Removed')};z.append(nc,rv);if(wipe===g.id){var kp=el('button','ghost small','Keep');kp.onclick=function(){wipe='';draw()};z.append(kp)}e.append(z);c.append(e);return c}
+})();
+</script></body></html>

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Do Not Disturb Room</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.ico">
+<script src="/inn/guest.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&family=Limelight&family=Special+Elite&display=swap">
+<style>
+:root{--bg:#1f0a14;--ink:#fbe3e8;--wine:#8f2347;--pink:#f3a9bc;--paper:#fff6f0;--dark:#3d1022;--gold:#d9a94f;--k:pointer}
+*{box-sizing:border-box;min-width:0;cursor:var(--k)}
+body{margin:0;background:var(--bg);color:var(--ink);color-scheme:dark;font:500 16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Limelight,Georgia,serif;font-weight:400;line-height:1.1;margin:0}
+p{margin:0}
+button{font:700 16px/1.2 Nunito,system-ui,sans-serif;color:var(--ink);min-height:44px;border-radius:8px;border:2px solid var(--gold);background:var(--bg);padding:8px 18px}
+button.main{background:var(--wine)}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between;padding:14px max(3vw,16px);border-bottom:3px solid var(--gold)}
+h1{font-size:clamp(32px,4.600vw,44px)}
+header div:last-child{display:flex;flex-wrap:wrap;gap:10px}
+</style>
+<header>
+  <div><h1>The Do Not Disturb Room</h1><p>Room 213 at the Cozy Nook Inn. Ten envelopes. Trust no one.</p></div>
+  <div><button id="music" aria-pressed="false">Music: off</button><button class="main" id="clue">Ask for a clue</button></div>
+</header>
+
+<style>
+#view{overflow-x:auto;background:#2b0c1a}
+#room{display:block;width:100%;min-width:720px;max-height:74vh;margin:auto}
+.o{outline:none}.o:focus-visible{filter:drop-shadow(0 0 6px #f3a9bc)}
+.mv,.env{transition:transform .8s ease,opacity .4s}
+.env{opacity:0}.open .env{opacity:1}.read .env{opacity:0}
+[data-k=coat].open .env{transform:translate(58px,-6px)}
+[data-k=suitcase].open .env{transform:translateY(-30px)}
+[data-k=suitcase].open .mv{transform:translateY(-42px)}
+[data-k=pillow].open .env,[data-k=book].open .env{transform:translateY(-44px)}
+[data-k=pillow].open .mv{transform:translateY(14px)}
+[data-k=type].open .env{transform:translateY(-32px)}
+[data-k=drawer].open .mv{transform:translateY(36px)}
+[data-k=rug].open .env{transform:translate(52px,2px)}
+[data-k=rug] .mv{transform-origin:745px 610px}[data-k=rug].open .mv{transform:rotate(-14deg)}
+.cl{transform-origin:246px 0}.cr{transform-origin:414px 0}.open .cl,.open .cr{transform:scaleX(.24)}
+[data-k=clock] .mv{transform-origin:714px 0}[data-k=clock].open .mv{transform:scaleX(.16)}
+[data-k=box] .mv{transform-origin:492px 0}[data-k=box].open .mv{transform:scaleX(.12)}
+.rain{animation:rain .9s linear infinite}@keyframes rain{to{transform:translate(-12px,60px)}}
+.pend{transform-origin:740px 296px;animation:sw 2s ease-in-out infinite alternate}@keyframes sw{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+.tail{transform-origin:508px 446px;animation:tl 3s ease-in-out infinite alternate}@keyframes tl{to{transform:rotate(16deg)}}
+.eyes{transform-origin:0 427px;animation:bl 5s infinite}@keyframes bl{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
+#glow{animation:fl 7s infinite}@keyframes fl{0%,60%,66%,100%{opacity:1}62%{opacity:.62}64%{opacity:.9}}
+.feet{animation:ft 14s linear infinite}@keyframes ft{0%,45%{transform:translateX(-90px)}75%,100%{transform:translateX(130px)}}
+.hang{transform-origin:128px 330px;animation:sw 3s ease-in-out infinite alternate}
+.ring{animation:rg .12s linear 10 alternate}@keyframes rg{from{transform:translateX(-2px)}to{transform:translateX(2px)}}
+.hint{animation:pulse 1s ease-in-out 4}@keyframes pulse{50%{opacity:.3}}
+#night{opacity:0;pointer-events:none;transition:opacity .5s}.dim #night{opacity:1}.dim #glow{display:none}
+#say{background:var(--wine);color:#fff;padding:14px max(3vw,16px);min-height:54px;text-align:center;font-weight:700;font-size:17px}
+</style>
+<main id="view">
+<svg id="room" viewBox="0 0 1000 620" role="group" aria-label="Room 213, a hotel room at night">
+<defs>
+  <linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f3d58d"/><stop offset="1" stop-color="#a8752a"/></linearGradient>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#1a1230"/><stop offset="1" stop-color="#6b4468"/></linearGradient>
+  <linearGradient id="cur" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#6d1735"/><stop offset=".25" stop-color="#a3305a"/><stop offset=".5" stop-color="#6d1735"/><stop offset=".75" stop-color="#a3305a"/><stop offset="1" stop-color="#5c122c"/></linearGradient>
+  <radialGradient id="gl"><stop stop-color="#ffdca0" stop-opacity=".6"/><stop offset="1" stop-color="#ffdca0" stop-opacity="0"/></radialGradient>
+  <radialGradient id="torch" gradientUnits="userSpaceOnUse" cx="500" cy="330" r="150"><stop offset=".45" stop-color="#0a0308" stop-opacity="0"/><stop offset="1" stop-color="#0a0308" stop-opacity=".93"/></radialGradient>
+  <pattern id="wp" width="56" height="70" patternUnits="userSpaceOnUse"><rect width="56" height="70" fill="#571732"/><path d="M28 8c14 16 14 34 0 52-14-18-14-36 0-52zM28 22c6 8 6 16 0 24-6-8-6-16 0-24z" fill="#651d3c" fill-rule="evenodd"/><circle cx="0" cy="0" r="4" fill="#7a2a49"/><circle cx="56" cy="0" r="4" fill="#7a2a49"/><circle cx="0" cy="70" r="4" fill="#7a2a49"/><circle cx="56" cy="70" r="4" fill="#7a2a49"/></pattern>
+  <clipPath id="win"><path d="M262 76h136v200H262z"/></clipPath><clipPath id="gap"><path d="M40 496h110v9H40z"/></clipPath>
+  <symbol id="env" viewBox="0 0 64 44"><rect x="1.5" y="1.5" width="61" height="41" rx="3" fill="#fbdde4" stroke="#d9a94f" stroke-width="2.5"/><path d="M3 4l29 22L61 4M3 41l21-20M61 41L40 21" fill="none" stroke="#a8752a" stroke-width="2"/><circle cx="32" cy="25" r="9.500" fill="#6d1735"/><circle cx="32" cy="23" r="3" fill="#f3d58d"/><path d="M30.500 24h3l1.500 7h-6z" fill="#f3d58d"/></symbol>
+</defs>
+<rect width="1000" height="505" fill="url(#wp)"/><rect width="1000" height="16" fill="#2b0c1a"/><rect y="16" width="1000" height="4" fill="url(#gd)"/>
+<rect y="395" width="1000" height="112" fill="#34101f"/><rect y="391" width="1000" height="5" fill="url(#gd)"/>
+<g fill="none" stroke="#4b1a2f" stroke-width="3"><path d="M170 412h120v76H170zM310 412h110v76H310zM690 412h130v76H690zM840 412h140v76H840z"/></g>
+<rect y="505" width="1000" height="115" fill="#26101a"/><path d="M0 505h1000M0 540h1000M0 580h1000M130 505l-40 115M330 505l-20 115M690 505l20 115M880 505l40 115" stroke="#3a1a28" stroke-width="2"/>
+
+<g class="o" data-k="door" role="button" tabindex="0" aria-label="Door"><rect x="28" y="142" width="134" height="363" fill="#1b0911"/><rect x="40" y="154" width="110" height="342" fill="#451325"/><path d="M54 172h82v110H54zM54 360h82v116H54z" fill="none" stroke="#6d2440" stroke-width="4"/><rect x="40" y="496" width="110" height="9" fill="#ffdca0"/><g clip-path="url(#gap)"><g class="feet" fill="#1b0911"><path d="M60 496h18v9H60zM88 496h18v9H88z"/></g></g><text x="95" y="236" text-anchor="middle" font-family="Limelight,Georgia,serif" font-size="32" fill="#e9c069">213</text><circle cx="95" cy="196" r="5" fill="url(#gd)"/><circle cx="128" cy="326" r="9" fill="url(#gd)"/><g class="hang"><path d="M128 326l-12 20h24z" fill="none" stroke="#f3a9bc" stroke-width="3"/><rect x="109" y="344" width="38" height="58" rx="4" fill="#f3a9bc"/><text font-family="Nunito,sans-serif" font-weight="800" font-size="10" fill="#3d1022" text-anchor="middle"><tspan x="128" y="361">DO NOT</tspan><tspan x="128" y="375">DIS-</tspan><tspan x="128" y="388">TURB</tspan></text></g></g>
+
+<ellipse cx="203" cy="580" rx="40" ry="6" fill="#14060d"/>
+<g class="o" data-k="coat" role="button" tabindex="0" aria-label="Coat on a stand"><use class="env" href="#env" x="180" y="376" width="60" height="42"/><path d="M200 212h6v360h-6zM170 580l33-22 33 22" fill="none" stroke="#b98436" stroke-width="6"/><circle cx="203" cy="208" r="8" fill="url(#gd)"/><path d="M178 226q25-14 50 0l16 40-6 218q-35 14-70 0l-6-218z" fill="#c08a6a"/><path d="M203 224v264l35-6 6-216-16-40q-12-6-25-2z" fill="#a06d52"/><path d="M182 224l21 60 21-60M203 284v200" fill="none" stroke="#7a4b38" stroke-width="3"/><path d="M164 350h78v13h-78z" fill="#7a4b38"/><path d="M212 386h24v7h-24zM170 386h24v7h-24z" fill="#7a4b38"/><path d="M172 206q31-34 62 0 10 4 14 10-45 12-90 0 4-6 14-10z" fill="#6b3d35"/><path d="M174 205q29 9 58 0" stroke="#2b0c1a" stroke-width="6" fill="none"/></g>
+
+<g class="o" data-k="window" role="button" tabindex="0" aria-label="Curtains"><rect x="252" y="66" width="156" height="220" fill="#1b0911"/><rect x="262" y="76" width="136" height="200" fill="url(#sky)"/><path d="M262 276v-50h16v-24h22v36h20v-58h24v44h18v-30h20v46h16v36z" fill="#140a20"/><g fill="#ffdca0"><path d="M326 192h5v6h-5zM334 208h5v6h-5zM285 214h5v6h-5zM368 218h5v6h-5z"/></g><g clip-path="url(#win)"><g class="rain" stroke="#c9b8dd" stroke-width="1.600" opacity=".75" id="drops"></g></g><path d="M330 76v200M262 176h136" stroke="#1b0911" stroke-width="6"/><rect x="244" y="280" width="172" height="11" rx="3" fill="#6d2440"/><use class="env" href="#env" x="299" y="238" width="62" height="43"/><path class="mv cl" d="M246 52h84v252q-14 8-28 0-14 8-28 0-14 8-28 0z" fill="url(#cur)"/><path class="mv cr" d="M328 52h86v252q-14 8-29 0-14 8-28 0-14 8-29 0z" fill="url(#cur)"/><rect x="232" y="46" width="196" height="8" rx="4" fill="url(#gd)"/><circle cx="232" cy="50" r="8" fill="url(#gd)"/><circle cx="428" cy="50" r="8" fill="url(#gd)"/></g>
+
+<ellipse cx="335" cy="588" rx="80" ry="7" fill="#14060d"/><path d="M275 540l110 46M395 540l-110 46M272 540h126" stroke="#b98436" stroke-width="6"/>
+<g class="o" data-k="suitcase" role="button" tabindex="0" aria-label="Suitcase"><g class="mv"><rect x="264" y="450" width="142" height="34" rx="8" fill="#8f5a3c"/><rect x="264" y="474" width="142" height="10" fill="#5e3626"/></g><use class="env" href="#env" x="302" y="468" width="62" height="43"/><rect x="264" y="480" width="142" height="60" rx="8" fill="#a86d49"/><path d="M264 508h142v24q0 8-8 8H272q-8 0-8-8z" fill="#8f5a3c"/><path d="M288 480h12v60h-12zM370 480h12v60h-12z" fill="#5e3626"/><rect x="286" y="484" width="16" height="12" rx="2" fill="url(#gd)"/><rect x="368" y="484" width="16" height="12" rx="2" fill="url(#gd)"/><path d="M320 480q15-14 30 0" fill="none" stroke="#5e3626" stroke-width="6"/></g>
+
+<g class="o" data-k="box" role="button" tabindex="0" aria-label="Portrait painting"><rect x="500" y="66" width="110" height="126" rx="4" fill="#1b0911"/><rect x="508" y="74" width="94" height="110" rx="4" fill="#7d7480"/><rect x="516" y="82" width="78" height="94" rx="3" fill="#958b98"/><circle cx="555" cy="128" r="22" fill="#4d4552"/><circle cx="555" cy="128" r="16" fill="url(#gd)"/><path d="M555 128v-15M555 128l13 8M555 128l-13 8" stroke="#3d1022" stroke-width="4" stroke-linecap="round"/><g class="mv"><rect x="492" y="58" width="126" height="142" rx="5" fill="url(#gd)"/><rect x="505" y="71" width="100" height="116" fill="#2a1a2b"/><path d="M518 187q4-38 37-38t37 38z" fill="#8f2347"/><path d="M547 134h16v20q-8 8-16 0z" fill="#dba08f"/><ellipse cx="555" cy="119" rx="17" ry="21" fill="#f0bda9"/><path d="M535 126q-6-36 20-36t20 36q-3-18-14-22-16 0-26 22z" fill="#1b0911"/><path d="M526 104q29-26 58 0-29-10-58 0z" fill="#5c122c"/><path d="M546 120h5M559 120h5" stroke="#3d1022" stroke-width="2.500"/><path d="M550 131q5 4 10 0" stroke="#8f2347" stroke-width="3" fill="none"/></g></g>
+
+<path d="M418 548V280q0-22 30-24 107-36 214 0 30 2 30 24v268z" fill="#1b0911"/><path d="M430 520V290q0-18 26-22 99-30 198 0 26 4 26 22v230z" fill="#5c122c"/><path d="M448 520V300q107-34 214 0v220" fill="none" stroke="#d9a94f" stroke-width="3"/>
+<path d="M444 344q54-14 108 0 7 32 0 62-54 12-108 0-8-30 0-62z" fill="#f4dfe2"/><path d="M445 398q54 12 106 0v8q-54 12-106 0z" fill="#cfa9b3"/>
+<g class="o" data-k="pillow" role="button" tabindex="0" aria-label="Pillow"><use class="env" href="#env" x="584" y="350" width="62" height="43"/><g class="mv"><path d="M560 344q54-14 108 0 7 32 0 62-54 12-108 0-8-30 0-62z" fill="#f4dfe2"/><path d="M561 398q54 12 106 0v8q-54 12-106 0z" fill="#cfa9b3"/></g></g>
+<path d="M412 402h286l8 152q-20 12-42 0-22 12-44 0-22 12-44 0-22 12-44 0-22 12-44 0-22 12-44 0-20 10-40 0z" fill="#7a1c3d"/><path d="M410 398q145 14 290 0l3 40q-148 14-296 0z" fill="#f4dfe2"/><path d="M407 438q148 14 296 0" fill="none" stroke="#d9a94f" stroke-width="3"/><path d="M470 456l-8 96M530 460l-2 96M590 460l3 96M650 456l9 96" stroke="#5c122c" stroke-width="3"/>
+<g class="o" data-k="cat" role="button" tabindex="0" aria-label="Black cat"><path class="tail" d="M506 448q40 4 34-26" fill="none" stroke="#12060c" stroke-width="10" stroke-linecap="round"/><path d="M440 458q-6-40 34-42 40 2 38 42z" fill="#12060c"/><path d="M438 426l-2-28 15 11h14l15-11-2 28q-2 18-20 18t-20-18z" fill="#1c0b14"/><g class="eyes" fill="#f3d58d"><ellipse cx="449" cy="427" rx="5" ry="5"/><ellipse cx="467" cy="427" rx="5" ry="5"/><path d="M448 422h2v10h-2zM466 422h2v10h-2z" fill="#12060c"/></g></g>
+
+<ellipse cx="740" cy="582" rx="52" ry="7" fill="#14060d"/>
+<g class="o" data-k="clock" role="button" tabindex="0" aria-label="Grandfather clock"><path d="M696 190q44-44 88 0v90h-88z" fill="#5e3626"/><path d="M704 278h72v270h-72z" fill="#5e3626"/><path d="M694 545h92v36h-92z" fill="#7a4b32"/><path d="M692 276h96v10h-96z" fill="url(#gd)"/><circle cx="740" cy="228" r="35" fill="url(#gd)"/><circle cx="740" cy="228" r="29" fill="#fff6f0"/><path d="M740 203v5M740 248v5M715 228h5M760 228h5" stroke="#3d1022" stroke-width="3"/><path d="M740 228l12.800-5.600" stroke="#3d1022" stroke-width="5" stroke-linecap="round"/><path d="M740 228l21.500-4.600" stroke="#8f2347" stroke-width="2.500" stroke-linecap="round"/><rect x="714" y="296" width="52" height="234" fill="#1b0911"/><use class="env" href="#env" x="717" y="470" width="46" height="32"/><g class="mv"><rect x="714" y="296" width="52" height="234" fill="#1b0911" stroke="#d9a94f" stroke-width="3"/><g class="pend"><path d="M738.500 300h3v140h-3z" fill="#d9a94f"/><circle cx="740" cy="448" r="15" fill="url(#gd)"/></g><path d="M722 306l12 0-12 60z" fill="#fff" opacity=".12"/></g></g>
+
+<rect x="806" y="286" width="180" height="10" fill="#7a4b32"/><path d="M820 296h8v16zM964 296h8l-0 16z" fill="url(#gd)"/>
+<path d="M814 218h18v68h-18z" fill="#8f2347"/><path d="M833 208h15v78h-15z" fill="#d9a94f"/><path d="M923 214h16v72h-16z" fill="#4a3557"/><path d="M940 206h20v80h-20z" fill="#a3305a"/><path d="M963 222h14v64h-14z" fill="#c9b8a0"/>
+<g class="o" data-k="book" role="button" tabindex="0" aria-label="Row of books"><use class="env" href="#env" x="854" y="214" width="62" height="43"/><path d="M850 212h22v74h-22z" fill="#f3a9bc"/><path d="M873 220h24v66h-24z" fill="#5e3626"/><path d="M898 210h23v76h-23z" fill="#b8425f"/><path d="M850 226h22M850 270h22M898 224h23M898 272h23M873 236h24" stroke="#f3d58d" stroke-width="3"/></g>
+
+<g class="o" data-k="rug" role="button" tabindex="0" aria-label="Corner of the rug"><use class="env" href="#env" x="738" y="566" width="60" height="42"/><g class="mv"><path d="M400 572h360l44 42H350z" fill="#a3305a"/><path d="M418 580h334l28 26H384z" fill="none" stroke="#f3d58d" stroke-width="3"/><path d="M520 593l20-9 20 9-20 9zM600 593l20-9 20 9-20 9z" fill="#f3d58d"/></g></g>
+
+<path d="M812 482h10v102h-10zM966 482h10v102h-10z" fill="#5e3626"/><rect x="804" y="444" width="180" height="42" fill="#7a4b32"/><rect x="796" y="434" width="196" height="12" rx="3" fill="#a86d49"/>
+<g class="o" data-k="drawer" role="button" tabindex="0" aria-label="Desk drawer"><rect x="816" y="449" width="88" height="33" fill="#1b0911"/><use class="env" href="#env" x="836" y="449" width="48" height="33"/><g class="mv"><rect x="816" y="449" width="88" height="33" rx="2" fill="#93593a" stroke="#5e3626" stroke-width="2"/><circle cx="860" cy="466" r="5" fill="url(#gd)"/></g></g><rect x="910" y="449" width="66" height="33" rx="2" fill="#93593a" stroke="#5e3626" stroke-width="2"/><circle cx="943" cy="466" r="5" fill="url(#gd)"/>
+<circle id="glow" cx="965" cy="360" r="190" fill="url(#gl)" pointer-events="none"/>
+<g class="o" data-k="type" role="button" tabindex="0" aria-label="Typewriter"><use class="env" href="#env" x="828" y="376" width="58" height="40"/><rect x="814" y="392" width="86" height="12" rx="6" fill="#0f0509"/><circle cx="812" cy="398" r="7" fill="url(#gd)"/><circle cx="902" cy="398" r="7" fill="url(#gd)"/><path d="M826 402h62l12 32h-86z" fill="#3a1f2c"/><g fill="#f4dfe2"><circle cx="832" cy="416" r="3"/><circle cx="843" cy="416" r="3"/><circle cx="854" cy="416" r="3"/><circle cx="865" cy="416" r="3"/><circle cx="876" cy="416" r="3"/><circle cx="828" cy="426" r="3"/><circle cx="840" cy="426" r="3"/><circle cx="852" cy="426" r="3"/><circle cx="864" cy="426" r="3"/><circle cx="876" cy="426" r="3"/><circle cx="887" cy="426" r="3"/></g></g>
+<g class="o" data-k="phone" role="button" tabindex="0" aria-label="Telephone"><g id="ph"><path d="M910 434q2-22 14-24h12q12 2 14 24z" fill="#8f2347"/><circle cx="930" cy="423" r="7" fill="#f3d58d"/><path d="M906 412q-2-12 24-12t24 12h-10q-4-5-14-5t-14 5z" fill="#6d1735"/></g></g>
+<g class="o" data-k="lamp" role="button" tabindex="0" aria-label="Desk lamp"><path d="M968 370h6v60h-6zM956 428h30v7h-30z" fill="url(#gd)"/><path d="M958 334h26l14 40h-54z" fill="#f3a9bc"/><path d="M944 374h54" stroke="#d9a94f" stroke-width="3"/></g>
+<rect id="night" width="1000" height="620" fill="url(#torch)"/>
+</svg>
+</main>
+<p id="say" aria-live="polite">The room is quiet. Use your key to look around. On a phone, slide the room sideways.</p>
+
+<style>
+#found{padding:22px max(3vw,16px) 30px;max-width:1240px;margin:auto}
+#found h2{font-size:25px;margin-bottom:12px}
+#tray{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+#tray button{padding:12px 8px;font-size:14px;display:grid;gap:6px;justify-items:center;align-content:start;min-height:112px;background:#35101f}
+#tray button:disabled{background:none;border-style:dashed;border-color:#8a6233;color:#d3a3b1}
+#tray svg{width:54px;height:37px}#tray :disabled svg{opacity:.22}
+#tray small{font-size:13px;color:var(--pink)}
+#foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:18px;font-size:14px}
+@media(max-width:640px){#tray{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="found"><h2>Your evidence</h2><div id="tray"></div><div id="foot"><p><a href="/cozy-nook-inn.html" style="color:inherit;font-weight:700">&larr; Back to the front desk</a></p><button id="reset">Start the stay over</button></div></section>
+
+<style>
+dialog{border:0;padding:0;background:none;width:min(560px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);color:var(--ink);overflow:visible}
+dialog::backdrop{background:#0a0308d9}
+#sealed{display:grid;justify-items:center;gap:16px;text-align:center}
+#seal{width:min(440px,100%);aspect-ratio:64/44;border:0;padding:0;background:none}
+#seal svg{width:100%;height:100%;display:block}#sealed p{font-weight:700;font-size:18px}
+#paper{background:var(--paper);color:var(--dark);border:3px solid var(--gold);border-radius:4px;padding:clamp(22px,5vw,38px);max-height:calc(100dvh - 32px);overflow-y:auto;animation:rise .6s ease}
+@keyframes rise{from{transform:translateY(70px);opacity:0}}
+#paper h2{font-size:clamp(23px,4.500vw,29px);color:var(--wine);margin:6px 0 16px}
+#paper .time{font:16px "Special Elite",Courier,monospace}
+#body p{font:17px/1.6 "Special Elite",Courier,monospace;margin-bottom:13px}
+#paper button{color:#fff}.pick{display:grid;gap:8px;margin:4px 0 16px}
+#paper .pick button{background:#fff6f0;color:var(--dark)}#paper .pick [aria-pressed=true]{background:var(--wine);color:#fff}
+#safe,#in{background:#35101f;border:3px solid var(--gold);border-radius:12px;padding:clamp(22px,5vw,38px);text-align:center;display:grid;gap:18px;justify-items:center}
+#dials{display:flex;gap:12px}#dials button{width:76px;height:92px;font:46px Limelight,Georgia,serif;background:var(--paper);color:var(--dark)}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+#in h2{font-size:clamp(28px,6vw,38px)}#in svg{width:130px}
+#in svg .hang{transform-origin:65px 98px}
+</style>
+<dialog id="enter" aria-labelledby="et"><div id="in"><svg viewBox="0 0 130 180" aria-hidden="true"><path d="M8 4h114v172H8z" fill="#1b0911"/><path d="M17 13h96v163H17z" fill="#8f2347"/><path d="M29 26h72v52H29zM29 120h72v44H29z" fill="none" stroke="#d9a94f" stroke-width="3"/><text x="65" y="62" text-anchor="middle" font-family="Limelight,serif" font-size="28" fill="#f3d58d">213</text><circle cx="65" cy="99" r="8" fill="#d9a94f"/><path d="M65 95v8" stroke="#1b0911" stroke-width="3"/></svg><h2 id="et">Someone never checked out.</h2><p>Nine envelopes are hidden in this room. A tenth is locked away. Turn the key when you’re ready.</p><div class="row"><button class="main" id="go">Unlock with music</button><button id="quiet">Enter quietly</button></div></div></dialog>
+<dialog id="dlg" aria-labelledby="ttl">
+  <div id="sealed"><button id="seal" aria-label="Break the wax seal"><svg viewBox="0 0 64 44"><use href="#env"/></svg></button><p id="front"></p><div class="row"><button class="main" id="brk">Break the seal</button><button id="later">Save it for later</button></div></div>
+  <article id="paper" hidden><p class="time">2:13 a.m.</p><h2 id="ttl" tabindex="-1"></h2><div id="body"></div><button class="main" id="close">File it as evidence</button></article>
+</dialog>
+<dialog id="lock" aria-labelledby="lt"><div id="safe"><h2 id="lt">A safe behind the painting</h2><p id="lm" aria-live="polite">Three numbers. Tap a dial to turn it.</p><div id="dials"></div><div class="row"><button class="main" id="try">Try the handle</button><button id="leave">Step away</button></div></div></dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i),P=(...a)=>a.map(t=>`<p>${t}</p>`).join('');
+const who=['The night clerk','The woman in 212','The bookseller','Vivian herself'];
+const L={
+ pillow:{t:'Open before our first date',s:'You lift the pillow. An envelope was under it the whole time.',c:'Someone wanted you to sleep on it.',b:P('Dear guest,','Welcome to Room 213. Lock the door. Good. Now check it.','Your date is wrapped and waiting. Before you begin, leave one light on and write down the name of the first character you don’t trust.','Keep that name somewhere safe. You may be embarrassed later.','The Innkeeper')},
+ book:{t:'A note from your date',s:'Something slides up from between the books.',c:'One row of spines is keeping a secret. Look up.',b:P('I’m charming. Everyone says so. At least, everyone who’s still talking.','I’ll tell you the truth. Just not all of it, and not right away.','<b>My red flag:</b> I know what you did last chapter.','<b>My green flag:</b> you’ll never be bored.')},
+ suitcase:{t:'The guest register',s:'The suitcase clicks open. It is empty, except for this.',c:'Packed, but never taken home.',b:P('A page torn from the front desk book:','<b>Guest:</b> Vivian Marlowe<br><b>Room:</b> 213<br><b>Luggage:</b> one suitcase, one book<br><b>Checked out:</b>','The last line is blank.')},
+ coat:{t:'What the night clerk said',s:'There is an envelope in the coat pocket.',c:'It is still hanging where she left it. Try the pockets.',b:P('“Miss Marlowe took the lift up. I remember, because I looked at the clock.','I never left the desk. Not once. Ask anybody.','Although I suppose there was nobody there to ask.”')},
+ clock:{t:'What the woman in 212 said',s:'The clock case swings open. The pendulum was hiding an envelope.',c:'Time has something to hide. Open it up.',b:P('“I heard typing through the wall. Tap, tap, tap. Then it stopped.','Then footsteps in the hall, very slow. They stopped outside 213.','I did not open my door. Would you?”')},
+ window:{t:'What the bookseller said',s:'You pull back the curtains. Rain, rooftops, and an envelope on the sill.',c:'Listen to the rain, then let it be seen.',b:P('“She bought one book from me. She asked if it was any good.','I told her it was the sort of book that reads you back. She laughed. People always laugh.','I passed the front desk on my way out. There was nobody sitting at it.”')},
+ drawer:{t:'Open when you trust someone',s:'The desk drawer slides open. Someone left this on purpose.',c:'Every good secret has a handle. Try the desk.',b:P('Don’t.','Go back three chapters and read what they said again. Slowly this time.','Then make yourself something warm to drink. You look pale.')},
+ rug:{t:'A page from Vivian’s diary',s:'You lift the corner of the rug. There is an envelope underneath.',c:'Swept away, but not very far. Look down.',b:P('I keep finding letters in this room. The desk, the coat, the clock.','They are all from different people, and yet they feel the same. I can’t work out why.','I think it is the time. Look at the time.')},
+ type:{t:'Open when you know who did it',s:'The typewriter clacks once, by itself. An envelope rolls up.',c:'Tap, tap, tap. Something is still in the roller.',b:P('Oh, you’ve solved it? Go on. Who is behind all this?')+`<div class="pick">${who.map(x=>`<button aria-pressed="false">${x}</button>`).join('')}</div>`+P('Your answer has been noted. It will be used against you.')},
+ box:{t:'Open when you’ve finished me',b:''}
+};
+const reveal=()=>P(`${S.pick?`You said it was ${S.pick[0].toLowerCase()+S.pick.slice(1)}.`:'You never did name a suspect.'} That is exactly what I hoped.`,'Nobody is missing. There is no clerk, no bookseller, and nobody in 212.','Four different people, and every letter written at the very same minute? One typewriter, one room, one storyteller. You even brought me in with you.','It was me. I’m the book.','I did tell you not to believe a word I say.','You may take the key to 213. Sleep well. And do come back, because there’s another room down the hall, and it has been asking about you.')+P('Your date');
+const ks=Object.keys(L),nine=ks.slice(0,9);
+const fun={
+ lamp:['The light goes out. Good thing you brought a flashlight.','The lamp comes back on. Nothing moved. Probably.'],
+ phone:['It rings. You pick it up. Somebody is breathing, and then: “Is this room service?”','It stops ringing just before you reach it.'],
+ cat:['The cat saw everything. The cat wants a lawyer.','It blinks, slowly. That could mean anything.'],
+ door:['Footsteps come down the hall, stop outside, and carry on.','You check the lock. You check it again.']
+};
+let S={f:{},pick:'',safe:false},open=new Set,cur='',hinted='',n={},dial=[0,0,0];
+try{const s=JSON.parse(localStorage.getItem('room-213:'+INN.id));if(s&&s.f){ks.forEach(k=>{if(k in s.f)S.f[k]=s.f[k]?1:0});S.pick=who.includes(s.pick)?s.pick:'';S.safe=!!s.safe}}catch(e){}
+const save=()=>{try{localStorage.setItem('room-213:'+INN.id,JSON.stringify(S))}catch(e){}};
+const obj=k=>document.querySelector(`[data-k=${k}]`),say=t=>$('say').textContent=t,readN=()=>nine.filter(k=>S.f[k]).length;
+const has=k=>k in S.f;
+
+/* music: made live in the browser, so there is no recording to load */
+let ac,out,on=false,timer,step=0,next=0;
+const hz=m=>440*2**((m-69)/12);
+function tone(m,t,d,v,type='triangle',to=out){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=hz(m);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(to);o.start(t);o.stop(t+d+.05)}
+function pad(m,t,d,v){const o=ac.createOscillator(),f=ac.createBiquadFilter(),g=ac.createGain();o.type='sawtooth';o.frequency.value=hz(m);f.frequency.value=420;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+d*.4);g.gain.linearRampToValueAtTime(0,t+d);o.connect(f).connect(g).connect(out);o.start(t);o.stop(t+d+.05)}
+const bars=[[45,57,60,64],[41,57,60,65],[38,57,62,65],[40,56,59,64],[45,57,60,64],[43,58,62,65],[41,56,60,65],[40,56,59,62]];
+const tune=[76,0,0,72,0,71,0,0, 72,0,0,69,0,0,0,0, 74,0,0,77,0,76,0,74, 71,0,0,0,68,0,0,0, 76,0,0,81,0,80,0,0, 77,0,0,74,0,0,0,0, 72,0,71,0,68,0,0,0, 64,0,0,0,0,0,0,0];
+function beat(s,t){const b=bars[(s>>3)%8],i=s%8;
+ if(!i){pad(b[0]-12,t,4,.10);pad(b[0],t,4,.05);pad(b[2]-12,t,4,.03)}
+ tone(b[1+[0,1,2,1,0,1,2,1][i]],t,1.3,.055);
+ const m=tune[s%64];if(m){tone(m,t,2.4,.075,'sine');tone(m+12,t,1.2,.016,'sine')}
+ if(i%2===0)tone(i%4?98:103,t,.05,.012,'square')}
+function start(){
+ if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ac=new A;out=ac.createGain();out.gain.value=.9;const d=ac.createDelay(1),fb=ac.createGain();d.delayTime.value=.42;fb.gain.value=.3;out.connect(ac.destination);out.connect(d);d.connect(fb).connect(d);fb.connect(ac.destination);
+  const N=ac.sampleRate*3,buf=ac.createBuffer(1,N,ac.sampleRate),x=buf.getChannelData(0);for(let i=0;i<N;i++)x[i]=Math.random()*2-1;const r=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();r.buffer=buf;r.loop=true;f.frequency.value=900;g.gain.value=.022;r.connect(f).connect(g).connect(ac.destination);r.start()}
+ on=true;ac.resume().catch(()=>{});next=ac.currentTime+.1;clearInterval(timer);timer=setInterval(()=>{if(ac.state!=='running')return;if(next<ac.currentTime)next=ac.currentTime+.05;while(next<ac.currentTime+.4){beat(step++,next);next+=.5}},100);lab()}
+function stop(){on=false;clearInterval(timer);ac&&ac.suspend();lab()}
+const lab=()=>{$('music').textContent='Music: '+(on?'on':'off');$('music').setAttribute('aria-pressed',on)};
+const fx=(...a)=>{if(on&&ac)a.forEach(([m,d,ty,v],i)=>tone(m,ac.currentTime+i*(d>.3?.12:.07),d,v||.09,ty))};
+$('music').onclick=()=>on?stop():start();
+document.addEventListener('visibilitychange',()=>{if(on)document.hidden?ac.suspend():ac.resume()});
+
+const key=`url("data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#1b0911" stroke-width="7"><path d="M4 4l22 22M10 10l-5 6M16 16l-5 6"/><circle cx="32" cy="32" r="7"/></g><g stroke="#f3cf78" stroke-width="3.6"><path d="M4 4l22 22M10 10l-5 6M16 16l-5 6"/><circle cx="32" cy="32" r="7"/></g></svg>')}") 3 3, pointer`;
+document.documentElement.style.setProperty('--k',key);
+{let d='';for(let y=0;y<5;y++)for(let i=0;i<11;i++){const x=264+i*15,q=16+y*60+(i*37)%60;d+=`<path d="M${x} ${q}l-4 20"/>`}$('drops').innerHTML=d}
+
+function draw(){
+ $('tray').innerHTML=ks.map(k=>{const h=has(k);return `<button data-l="${k}" ${h?'':'disabled'}><svg viewBox="0 0 64 44" aria-hidden="true"><use href="#env"/></svg>${h?L[k].t:k==='box'?'Locked away':'Still hidden'}${h&&!S.f[k]?'<small>Sealed</small>':''}</button>`}).join('');
+ nine.forEach(k=>{obj(k).classList.toggle('open',has(k)||open.has(k));obj(k).classList.toggle('read',has(k))});
+ obj('box').classList.toggle('open',open.has('box')||S.safe);
+}
+function letter(k){cur=k;const r=S.f[k];$('front').textContent=$('ttl').textContent=L[k].t;fill();$('sealed').hidden=!!r;$('paper').hidden=!r;$('dlg').showModal()}
+function fill(){$('body').innerHTML=cur==='box'?reveal():L[cur].b;const bs=$('body').querySelectorAll('.pick button');bs.forEach(b=>{b.setAttribute('aria-pressed',b.textContent===S.pick);b.onclick=()=>{S.pick=b.textContent;save();bs.forEach(x=>x.setAttribute('aria-pressed',x===b))}})}
+function touch(k){
+ const o=obj(k);o.classList.remove('hint');
+ if(fun[k]){const i=n[k]=(n[k]||0)+1;say(fun[k][(i-1)%2]);
+  if(k==='lamp'){$('room').classList.toggle('dim');fx([50,.06,'square'])}
+  if(k==='phone'){const p=$('ph');p.classList.remove('ring');void p.getBoundingClientRect();p.classList.add('ring');fx(...Array(12).fill(0).map((_,j)=>[j%2?84:88,.08,'square',.025]))}
+  if(k==='door')fx([33,.35,'sine',.3],[31,.35,'sine',.3],[33,.35,'sine',.25],[31,.35,'sine',.2]);return}
+ if(k==='box'){
+  if(S.safe){letter('box');return}
+  if(!open.has('box')){open.add('box');draw();fx([40,.6,'triangle']);say('The painting swings aside. There is a safe behind it. Click again to try the lock.');return}
+  const r=readN();if(r<9){say(`The dial will not turn yet. You have read ${r} of the 9 letters.`);return}
+  dials();$('lm').textContent='Three numbers. Tap a dial to turn it.';$('lock').showModal();return}
+ if(has(k)){say(S.f[k]?'You already searched here. The letter is with your evidence below.':'You already took this envelope. It is below, still sealed.');return}
+ if(open.has(k)){letter(k);return}
+ open.add(k);draw();fx([69,.5],[75,.9]);say(L[k].s+' Click it to pick it up.');
+}
+document.querySelectorAll('.o').forEach(o=>{o.onclick=()=>touch(o.dataset.k);o.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();touch(o.dataset.k)}}});
+$('seal').onclick=$('brk').onclick=()=>{S.f[cur]=1;hinted='';save();if(cur==='box')INN.done('213');draw();fx([52,.08,'square'],[76,1],[83,1.4]);$('sealed').hidden=true;$('paper').hidden=false;$('ttl').focus()};
+$('later').onclick=()=>{S.f[cur]=0;hinted='';save();draw();$('dlg').close()};
+$('close').onclick=()=>$('dlg').close();
+$('dlg').addEventListener('close',()=>{
+ if(!has(cur))return;if(!S.f[cur]){say('Tucked away, still sealed. It is waiting in your evidence below.');return}
+ if(S.f.box){say('Case closed. You can reread the evidence any time.');return}
+ const hid=nine.filter(k=>!has(k)).length,un=9-hid-readN();
+ say(hid?`${hid} more ${hid===1?'envelope':'envelopes'} hidden in the room.`:un?`You have all nine. ${un} still sealed.`:'You have read all nine. The woman in the painting seems to be hiding something.')});
+function dials(){$('dials').innerHTML=dial.map((d,i)=>`<button aria-label="Dial ${i+1}, showing ${d}">${d}</button>`).join('');$('dials').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{dial[i]=(dial[i]+1)%10;b.textContent=dial[i];b.setAttribute('aria-label',`Dial ${i+1}, showing ${dial[i]}`);fx([90,.04,'square',.04])})}
+$('try').onclick=()=>{if(dial.join('')==='213'){S.safe=true;S.f.box=0;save();draw();$('lock').close();fx([57,.8],[64,.8],[69,.8],[76,1.6]);say('Click. The safe opens.');letter('box')}else{fx([40,.4,'square',.05],[39,.6,'square',.05]);$('lm').textContent='It doesn’t budge. What do all nine letters have in common?'}};
+$('leave').onclick=()=>$('lock').close();
+function glow(k){const o=obj(k);o.classList.remove('hint');void o.getBoundingClientRect();o.classList.add('hint');const r=o.getBoundingClientRect(),v=$('view'),w=v.getBoundingClientRect();v.scrollBy({left:r.left+r.width/2-w.left-w.width/2,behavior:'smooth'})}
+$('clue').onclick=()=>{
+ const k=nine.find(x=>!has(x));
+ if(k){if(open.has(k)){say('That envelope is right there. Click it to pick it up.');glow(k)}else if(hinted===k){say('Look closely. Something in the room is flickering.');glow(k)}else{hinted=k;say(L[k].c+' (Ask again and I will show you.)')}return}
+ if(readN()<9){say('Everything is found. Break the seals on the rest of your evidence below.');return}
+ if(S.f.box){say('Case closed. The cat has been released without charge.');return}
+ if(S.safe){say('The safe is open. The last letter is in your evidence below.');return}
+ if(hinted==='box'){say('The letters were all written at 2:13. Try 2, 1, 3 on the safe.');glow('box');return}
+ hinted='box';say('Look behind the painting. Every letter agrees on one thing, and the clock agrees too. (Ask again for the answer.)')};
+$('tray').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled)letter(b.dataset.l)};
+$('reset').onclick=()=>{S={f:{},pick:'',safe:false};open.clear();hinted='';n={};dial=[0,0,0];save();draw();$('room').classList.remove('dim');say('The room is just as you found it. Almost.');$('clue').scrollIntoView({block:'center'})};
+const room=$('room');
+room.addEventListener('pointermove',e=>{if(!room.classList.contains('dim'))return;const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(room.getScreenCTM().inverse());$('torch').setAttribute('cx',p.x);$('torch').setAttribute('cy',p.y)});
+room.addEventListener('pointerdown',e=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(room.getScreenCTM().inverse());$('torch').setAttribute('cx',p.x);$('torch').setAttribute('cy',p.y)});
+$('go').onclick=()=>{start();$('enter').close();fx([52,.08,'square'],[45,.08,'square'],[40,1.2])};
+$('quiet').onclick=()=>$('enter').close();
+draw();$('enter').showModal();
+}
+</script>
+</body>
+</html>

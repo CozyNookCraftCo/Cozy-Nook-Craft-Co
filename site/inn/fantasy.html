@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Enchanted Attic</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.ico">
+<script src="/inn/guest.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&family=Berkshire+Swash&family=Almendra:wght@400;700&display=swap">
+<style>
+:root{--bg:#23264f;--ink:#fdeef2;--rose:#b8406c;--pink:#f7b3c5;--paper:#fff7ee;--dark:#2d2450;--gold:#e0b257;--k:pointer}
+*{box-sizing:border-box;min-width:0;cursor:var(--k)}
+body{margin:0;background:var(--bg);color:var(--ink);color-scheme:dark;font:500 16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Berkshire Swash",Georgia,serif;font-weight:400;line-height:1.1;margin:0}
+p{margin:0}
+button{font:700 16px/1.2 Nunito,system-ui,sans-serif;color:var(--ink);min-height:44px;border-radius:22px;border:2px solid var(--gold);background:var(--bg);padding:8px 20px}
+button.main{background:var(--rose);color:#fff}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between;padding:14px max(3vw,16px);border-bottom:3px solid var(--gold)}
+h1{font-size:clamp(33px,5vw,46px)}
+header div:last-child{display:flex;flex-wrap:wrap;gap:10px}
+</style>
+<header>
+  <div><h1>The Enchanted Attic</h1><p>Room 333 at the Cozy Nook Inn. Nine hidden letters and one magic door.</p></div>
+  <div><button id="music" aria-pressed="false">Music: off</button><button class="main" id="clue">Ask for a clue</button></div>
+</header>
+
+<style>
+#view{overflow-x:auto;background:#31356b}
+#room{display:block;width:100%;min-width:720px;max-height:74vh;margin:auto}
+.o{outline:none}.o:focus-visible{filter:drop-shadow(0 0 6px #fff3c9)}
+.mv,.env{transition:transform .9s ease,opacity .5s}
+.env{opacity:0}.open .env{opacity:1}.read .env{opacity:0}
+[data-k=chest].open .env{transform:translateY(-32px)}[data-k=chest].open .mv{transform:translateY(-46px)}
+[data-k=hat] .mv{transform-origin:905px 430px}[data-k=hat].open .mv{transform:translateY(-52px) rotate(9deg)}
+[data-k=tea].open .env{transform:translateY(-38px)}[data-k=tea].open .mv{transform:translateY(-46px)}
+[data-k=chair].open .env{transform:translateY(-44px)}[data-k=chair].open .mv{transform:translateY(12px)}
+[data-k=owl].open .env{transform:translate(62px,8px)}
+[data-k=shroom].open .env{transform:translateY(-62px)}[data-k=book].open .env{transform:translateY(-54px)}
+[data-k=ball].open .env{transform:translateY(-54px)}[data-k=dragon].open .env{transform:translate(66px,10px)}
+[data-k=door] .mv{transform-origin:74px 0}[data-k=door].open .mv{transform:scaleX(.18)}
+@keyframes bob{to{transform:translateY(-9px)}}@keyframes tw{to{opacity:.25}}@keyframes sway{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
+.bob{animation:bob 2.6s ease-in-out infinite alternate}.tw{animation:tw 2.4s ease-in-out infinite alternate}.b2{animation-delay:-1.3s}.b3{animation-delay:-2s}
+.cloud{animation:cl 26s ease-in-out infinite alternate}@keyframes cl{from{transform:translateX(-22px)}to{transform:translateX(30px)}}
+.perch{transform-origin:262px 60px;animation:sway 4s ease-in-out infinite alternate}
+.blink{transform-origin:0 270px;animation:bl 5s infinite}@keyframes bl{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+.nap{transform-origin:480px 594px;animation:nap 3s ease-in-out infinite alternate}@keyframes nap{to{transform:scaleY(1.05)}}
+.puff{animation:pf 3s ease-out infinite}@keyframes pf{0%{transform:translate(0,0) scale(.4);opacity:0}30%{opacity:.9}100%{transform:translate(-20px,-48px) scale(1.3);opacity:0}}.puff{transform-box:fill-box;transform-origin:center}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:fm .7s ease-in-out infinite alternate}@keyframes fm{to{transform:scale(.85,1.15)}}
+.dust{animation:du var(--t) linear var(--d) infinite}@keyframes du{0%{transform:translate(0,0);opacity:0}20%{opacity:1}80%{opacity:.8}100%{transform:translate(26px,-360px);opacity:0}}
+#shoot{opacity:0}.shoot #shoot{animation:sh 1.1s ease-out}@keyframes sh{0%{opacity:0;transform:translate(-50px,-20px)}25%{opacity:1}100%{opacity:0;transform:translate(110px,60px)}}
+.star{opacity:.22;transition:opacity 1s}.star.lit{opacity:1}#line{opacity:0;transition:opacity 1.5s}.done #line{opacity:.8}
+.gem .hal{opacity:0;transition:opacity .3s}.gem.lit .hal{opacity:.55}
+#night,#fly{opacity:0;pointer-events:none;transition:opacity .8s}.dim #night{opacity:.6}.dim #fly{opacity:1}.flame,.cg{opacity:var(--lit,1)}.dim [data-k=candles]{--lit:0}
+.hint{animation:pulse 1s ease-in-out 4}@keyframes pulse{50%{opacity:.3}}
+#say{background:var(--rose);color:#fff;padding:14px max(3vw,16px);min-height:54px;text-align:center;font-weight:700;font-size:17px}
+</style>
+<main id="view">
+<svg id="room" viewBox="0 0 1000 620" role="group" aria-label="The Enchanted Attic">
+<defs>
+  <linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fbe5a8"/><stop offset="1" stop-color="#c48d3a"/></linearGradient>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#28306e"/><stop offset="1" stop-color="#e59ab8"/></linearGradient>
+  <linearGradient id="ptl" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff3c9"/><stop offset="1" stop-color="#f7a3bd"/></linearGradient>
+  <radialGradient id="gl"><stop stop-color="#ffe9b0" stop-opacity=".75"/><stop offset="1" stop-color="#ffe9b0" stop-opacity="0"/></radialGradient>
+  <radialGradient id="mg"><stop stop-color="#ffc9da" stop-opacity=".5"/><stop offset="1" stop-color="#ffc9da" stop-opacity="0"/></radialGradient>
+  <clipPath id="wc"><circle cx="500" cy="158" r="112"/></clipPath>
+  <symbol id="env" viewBox="0 0 64 44"><rect x="1.5" y="1.5" width="61" height="41" rx="4" fill="#fff7ee" stroke="#e0b257" stroke-width="2.5"/><path d="M3 4l29 22L61 4M3 41l21-20M61 41L40 21" fill="none" stroke="#c48d3a" stroke-width="2"/><circle cx="32" cy="25" r="9.500" fill="#b8406c"/><path d="M32 18l2 5 5 .4-4 3.300 1.300 5L32 29l-4.300 2.700 1.300-5-4-3.300 5-.4z" fill="#fbe5a8"/></symbol>
+  <symbol id="st" viewBox="0 0 20 20"><path d="M10 0l2.200 7.800L20 10l-7.800 2.200L10 20l-2.200-7.800L0 10l7.800-2.200z" fill="#fff3c9"/></symbol>
+  <symbol id="cd" viewBox="0 0 30 90"><circle class="cg" cx="15" cy="16" r="15" fill="url(#gl)"/><path class="flame" d="M15 4q9 12 0 20-9-8 0-20z" fill="#ffd36e"/><path d="M8 28h14v50H8z" fill="#fff1e2"/><path d="M8 28q4 14 7 2 3 9 7-2v7H8z" fill="#f7cdb9"/></symbol>
+</defs>
+<rect width="1000" height="505" fill="#474c8f"/><path d="M100 150v355M200 90v415M300 40v465M400 0v505M600 0v505M700 40v465M800 90v415M900 150v355" stroke="#3e4380" stroke-width="3"/>
+<path d="M0 0h470L0 252zM1000 0H530l470 252z" fill="#2b2e60"/><path d="M0 252L470 0h-44L0 228zM1000 252L530 0h44l426 228z" fill="#8a5a5e"/><path d="M0 256L478 0M1000 256L522 0" stroke="#5f3b4c" stroke-width="5"/>
+<circle cx="500" cy="158" r="260" fill="url(#mg)" pointer-events="none"/>
+<rect y="505" width="1000" height="115" fill="#8a5a5e"/><path d="M0 505h1000M0 540h1000M0 580h1000M130 505l-40 115M330 505l-20 115M690 505l20 115M880 505l40 115" stroke="#6d4350" stroke-width="2.500"/><rect y="499" width="1000" height="8" fill="#5f3b4c"/>
+<ellipse cx="490" cy="582" rx="250" ry="32" fill="#e88aa8"/><ellipse cx="490" cy="582" rx="228" ry="25" fill="none" stroke="#fbe5a8" stroke-width="3" stroke-dasharray="14 7"/>
+
+<g class="o" data-k="window" role="button" tabindex="0" aria-label="Round window"><circle cx="500" cy="158" r="124" fill="url(#gd)"/><circle cx="500" cy="158" r="112" fill="url(#sky)"/>
+ <g clip-path="url(#wc)"><circle cx="438" cy="120" r="34" fill="#fff0d2"/><circle cx="428" cy="112" r="6" fill="#f5d8b4"/><circle cx="447" cy="130" r="8" fill="#f5d8b4"/>
+ <g class="tw" fill="#fff"><circle cx="410" cy="180" r="2"/><circle cx="480" cy="70" r="2"/><circle cx="590" cy="170" r="2"/></g><g class="tw b2" fill="#fff"><circle cx="500" cy="100" r="2"/><circle cx="455" cy="190" r="2"/><circle cx="585" cy="90" r="2"/></g>
+ <path id="line" d="M500 158l12-46 26 28 16-42 16 42 26-28 0 0M500 158" fill="none" stroke="#fff3c9" stroke-width="2"/>
+ <g id="stars"></g>
+ <g class="cloud"><path d="M450 236v-26h7v-12l8-14 8 14v8h8v-24l10-18 10 18v24h8v-8l8-14 8 14v12h7v26z" fill="#6b4f8f"/><path d="M483 236v-13q8-10 16 0v13zM461 204h7v9h-7zM487 192h8v10h-8zM513 204h7v9h-7z" fill="#ffd98a"/><path d="M418 246q0-18 22-16 8-16 28-8 14-14 32 0 20-10 30 8 26-4 28 16-70 18-140 0z" fill="#fdd6e0"/></g>
+ <g class="cloud b2"><path d="M560 262q4-20 26-16 14-14 30 6v18zM380 268q0-20 24-18 14-12 26 8v12z" fill="#f7b3c5"/></g>
+ <g id="shoot"><path d="M470 80l60 30" stroke="#fff3c9" stroke-width="3" stroke-linecap="round"/><use href="#st" x="522" y="102" width="18" height="18"/></g></g>
+ <path d="M500 46v224M388 158h224" stroke="#e0b257" stroke-width="5"/>
+</g>
+
+<g id="bulbs"></g>
+<path d="M52 505V372q0-80 76-80t76 80v133z" fill="#5f3b4c"/>
+<g class="o" data-k="door" role="button" tabindex="0" aria-label="Tiny magic door"><path d="M74 503V378q0-60 54-60t54 60v125z" fill="url(#ptl)"/><use class="env" href="#env" x="98" y="410" width="62" height="43"/><g class="mv"><path d="M74 503V378q0-60 54-60t54 60v125z" fill="#b8406c"/><path d="M101 503V326M128 503V318M155 503V326" stroke="#93305a" stroke-width="3"/><path d="M74 398h34q10 0 10 8M74 470h34q10 0 10-8" fill="none" stroke="#e0b257" stroke-width="6" stroke-linecap="round"/><circle cx="166" cy="430" r="7" fill="url(#gd)"/><use href="#st" x="114" y="350" width="28" height="28"/></g></g>
+<g id="gems"></g>
+
+<g class="perch"><path d="M232 60v256M292 60v256" stroke="#e0b257" stroke-width="3"/><g class="o" data-k="owl" role="button" tabindex="0" aria-label="Owl on a swing"><use class="env" href="#env" x="232" y="262" width="58" height="40"/><path d="M262 226c42 0 44 88 0 90-44-2-42-90 0-90z" fill="#fbe3d3"/><path d="M262 262c24 0 26 50 0 52-26-2-24-52 0-52z" fill="#fff7ee"/><path d="M228 262q-12 30 12 46 8-30-12-46zM296 262q12 30-12 46-8-30 12-46z" fill="#e2ab9b"/><path d="M234 240l-2-24 20 12zM290 240l2-24-20 12z" fill="#e2ab9b"/><circle cx="249" cy="256" r="15" fill="#fff"/><circle cx="275" cy="256" r="15" fill="#fff"/><g class="blink" style="transform-origin:0 256px" fill="#2d2450"><circle cx="250" cy="256" r="8"/><circle cx="274" cy="256" r="8"/></g><path d="M257 264h10l-5 9z" fill="#e0b257"/><path d="M252 284l4 4 4-4M264 284l4 4 4-4M258 296l4 4 4-4" stroke="#e2ab9b" stroke-width="2" fill="none"/></g><path d="M222 314h80v7h-80z" fill="#c48d3a"/></g>
+
+<path d="M396 518l-6 24h12l8-24zM564 518l6 24h-12l-8-24z" fill="#c48d3a"/>
+<path d="M392 420q-14-112 88-112t88 112v70H392z" fill="#e88aa8"/><path d="M410 420q-8-94 70-94t70 94v30H410z" fill="#f7b3c5"/><g fill="#e0b257"><circle cx="455" cy="355" r="3.500"/><circle cx="505" cy="355" r="3.500"/><circle cx="480" cy="382" r="3.500"/></g>
+<g class="o" data-k="chair" role="button" tabindex="0" aria-label="Armchair cushion"><use class="env" href="#env" x="449" y="402" width="62" height="43"/><g class="mv"><path d="M434 394q46-10 92 0-6 34 0 66-46 10-92 0 6-32 0-66z" fill="#5a5fae"/><path d="M480 446l-22-1 8-8q-14-22 14-24-8 10 4 16 10 8-4 17z" fill="#fbe5a8" opacity="0"/><path d="M474 408a19 19 0 1019 27 16 16 0 01-19-27z" fill="#fbe5a8"/><use href="#st" x="490" y="406" width="15" height="15"/></g></g>
+<path d="M400 452h160v36H400z" fill="#f7b3c5"/><path d="M378 424q24-16 34 6v92h-28q-14-50-6-98zM582 424q-24-16-34 6v92h28q14-50 6-98z" fill="#d5688c"/><path d="M412 486h136v36H412z" fill="#d5688c"/>
+
+<path d="M628 420h14v100h-14zM598 530q0-14 37-14t37 14z" fill="#8a5a5e" stroke="#5f3b4c" stroke-width="2"/><path d="M590 414l92-10v14l-92 10z" fill="#5f3b4c"/>
+<g class="o" data-k="book" role="button" tabindex="0" aria-label="Floating spell book"><g class="bob"><use class="env" href="#env" x="605" y="352" width="60" height="42"/><path d="M582 356q30-14 53 4 23-18 53-4v44q-30-12-53 4-23-16-53-4z" fill="#b8406c"/><path d="M588 350q28-10 47 6v40q-20-14-47-6zM682 350q-28-10-47 6v40q20-14 47-6z" fill="#fff7ee"/><path d="M597 360q16-3 28 4M597 370q16-3 28 4M673 360q-16-3-28 4" stroke="#c9a7c4" stroke-width="2.500" fill="none"/><use href="#st" x="652" y="368" width="16" height="16"/></g></g>
+
+<g class="o" data-k="candles" role="button" tabindex="0" aria-label="Floating candles"><g class="bob"><use href="#cd" x="676" y="196" width="30" height="90"/></g><g class="bob b2"><use href="#cd" x="722" y="236" width="30" height="90"/></g><g class="bob b3"><use href="#cd" x="768" y="190" width="30" height="90"/></g></g>
+
+<ellipse cx="860" cy="588" rx="118" ry="9" fill="#5f3b4c"/><path d="M775 440h13l-6 146h-9zM945 440h-13l6 146h9z" fill="#6d4350"/><path d="M752 436h216v52q-18 12-36 0-18 12-36 0-18 12-36 0-18 12-36 0-18 12-36 0-18 12-36 0z" fill="#fff1e2"/><path d="M752 480q18 12 36 0 18 12 36 0 18 12 36 0 18 12 36 0 18 12 36 0 18 12 36 0" fill="none" stroke="#e0b257" stroke-width="3"/><rect x="746" y="428" width="228" height="11" rx="5" fill="#fff"/>
+<g class="o" data-k="tea" role="button" tabindex="0" aria-label="Teapot"><use class="env" href="#env" x="773" y="380" width="52" height="36"/><path d="M766 394q-14-6-16 10 0 14 16 14" fill="none" stroke="#e0b257" stroke-width="5"/><path d="M828 412q14-2 16-26l8-2q0 40-24 42z" fill="#8fc7c1"/><path d="M768 386h60q14 42-12 42h-36q-26 0-12-42z" fill="#a9dcd5"/><use href="#st" x="786" y="396" width="22" height="22"/><g class="mv"><path d="M766 388q32-22 64 0z" fill="#8fc7c1"/><circle cx="798" cy="373" r="6" fill="url(#gd)"/></g></g>
+<g class="o" data-k="ball" role="button" tabindex="0" aria-label="Crystal ball"><use class="env" href="#env" x="826" y="384" width="46" height="32"/><path d="M842 428l6-14h20l6 14z" fill="url(#gd)"/><circle cx="858" cy="398" r="20" fill="#c9b5ec"/><path d="M843 404q8-12 15-2t15-6q0 20-15 20-12 0-15-12z" fill="#f7b3c5"/><circle class="tw" cx="851" cy="390" r="4" fill="#fff"/></g>
+<g class="o" data-k="hat" role="button" tabindex="0" aria-label="Wizard hat"><use class="env" href="#env" x="879" y="391" width="54" height="37"/><g class="mv"><path d="M880 420q8-50 20-82 10-12 26-2-10 4-10 18 6 40 16 66z" fill="#5a5fae"/><path d="M879 408q26 10 52 0l3 12q-28 8-58 0z" fill="#e0b257"/><ellipse cx="905" cy="422" rx="44" ry="8" fill="#3b4088"/><use href="#st" x="896" y="374" width="16" height="16"/></g></g>
+
+<ellipse cx="275" cy="588" rx="84" ry="8" fill="#5f3b4c"/>
+<g class="o" data-k="chest" role="button" tabindex="0" aria-label="Treasure chest"><g class="mv"><path d="M204 516q0-34 30-34h82q30 0 30 34z" fill="#9c5a4e"/><path d="M204 510h142v8H204z" fill="url(#gd)"/><path d="M226 483h12v30h-12zM312 483h12v30h-12z" fill="#e0b257"/></g><use class="env" href="#env" x="244" y="512" width="62" height="43"/><path d="M204 518h142v66H204z" fill="#b56d58"/><path d="M204 552h142v32H204z" fill="#9c5a4e"/><path d="M226 518h12v66h-12zM312 518h12v66h-12z" fill="#e0b257"/><rect x="262" y="512" width="26" height="28" rx="4" fill="url(#gd)"/><circle cx="275" cy="523" r="4" fill="#5f3b4c"/><path d="M273 524h4v9h-4z" fill="#5f3b4c"/></g>
+
+<g class="o" data-k="dragon" role="button" tabindex="0" aria-label="Sleeping baby dragon"><ellipse cx="480" cy="594" rx="66" ry="8" fill="#c96484"/><use class="env" href="#env" x="500" y="543" width="56" height="38"/><g class="nap"><path d="M536 584q34 4 26-22-4-10-12-6 8 14-22 12z" fill="#7cc3b0"/><path d="M426 590q-4-48 52-50 64 0 66 42 0 8-8 8z" fill="#8fd4bf"/><path d="M470 540l8-15 10 14 10-10 7 15 13-5 2 15z" fill="#f7b3c5"/><path d="M486 562q0-34 34-32-6 8 2 14-8 4-2 14-16-4-20 8z" fill="#5fa996"/><path d="M414 574q0-26 28-26 26 0 28 22 0 20-30 20-26 0-26-16z" fill="#a5e2cf"/><path d="M438 550l-4-14 13 10zM454 551l5-13 5 16z" fill="#fbe5a8"/><path d="M430 568q5 5 11 0M450 568q5 5 11 0" stroke="#2d2450" stroke-width="2.500" fill="none" stroke-linecap="round"/><circle cx="420" cy="576" r="1.800" fill="#2d2450"/><circle cx="426" cy="577" r="1.800" fill="#2d2450"/><circle cx="452" cy="578" r="5" fill="#f7b3c5"/></g><path class="puff" d="M412 566c-12-9-6-16 0-10 6-6 12 1 0 10z" fill="#ffc9da"/></g>
+
+<g class="o" data-k="shroom" role="button" tabindex="0" aria-label="Pot of glowing mushrooms"><use class="env" href="#env" x="695" y="478" width="58" height="40"/><circle class="tw" cx="724" cy="495" r="55" fill="url(#mg)"/><path d="M700 505h9v35h-9zM721 490h10v50h-10zM742 512h8v28h-8z" fill="#fff1e2"/><path d="M684 508q20-34 40 0zM700 494q26-42 52 0zM729 516q17-28 34 0z" fill="#e88aa8"/><g fill="#fff3c9"><circle cx="704" cy="500" r="3"/><circle cx="718" cy="484" r="4"/><circle cx="733" cy="486" r="3"/><circle cx="746" cy="508" r="3"/></g><path d="M688 536h72l-9 52h-54z" fill="#5a5fae"/><path d="M684 532h80v12h-80z" fill="#747ac9"/></g>
+<rect id="night" width="1000" height="620" fill="#0f1236"/><g id="fly"></g><g id="dust" pointer-events="none"></g>
+</svg>
+</main>
+<p id="say" aria-live="polite">Mind your head. Use your key to look around. On a phone, slide the room sideways.</p>
+
+<style>
+#found{padding:22px max(3vw,16px) 30px;max-width:1240px;margin:auto}
+#found h2{font-size:28px;margin-bottom:12px}
+#tray{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+#tray button{border-radius:12px;padding:12px 8px;font-size:14px;display:grid;gap:6px;justify-items:center;align-content:start;min-height:112px;background:#353a75}
+#tray button:disabled{background:none;border-style:dashed;border-color:#9a8a78;color:#d5d0ee}
+#tray svg{width:56px;height:38px}#tray :disabled svg{opacity:.25}#tray small{font-size:13px;color:var(--pink)}
+#foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:18px;font-size:14px}
+@media(max-width:640px){#tray{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="found"><h2>Your letters</h2><div id="tray"></div><div id="foot"><p><a href="/cozy-nook-inn.html" style="color:inherit;font-weight:700">&larr; Back to the front desk</a></p><button id="reset">Start the stay over</button></div></section>
+
+<style>
+dialog{border:0;padding:0;background:none;width:min(560px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);color:var(--ink);overflow:visible}
+dialog::backdrop{background:#14163acc}
+#sealed{display:grid;justify-items:center;gap:16px;text-align:center}
+#seal{width:min(440px,100%);aspect-ratio:64/44;border:0;border-radius:10px;padding:0;background:none}
+#seal svg{width:100%;height:100%;display:block}#sealed p{font-weight:700;font-size:18px}
+#paper{background:var(--paper);color:var(--dark);border:3px solid var(--gold);border-radius:12px;padding:clamp(22px,5vw,38px);max-height:calc(100dvh - 32px);overflow-y:auto;animation:rise .6s ease}
+@keyframes rise{from{transform:translateY(70px);opacity:0}}
+#paper h2{font-size:clamp(25px,5vw,32px);color:var(--rose);margin-bottom:16px}
+#body p{font:20px/1.5 Almendra,Georgia,serif;margin-bottom:13px}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.pick{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 16px}
+#paper .pick button{background:#fff;color:var(--dark)}#paper .pick [aria-pressed=true]{background:var(--rose);color:#fff}
+#in{background:#353a75;border:3px solid var(--gold);border-radius:18px;padding:clamp(22px,5vw,38px);text-align:center;display:grid;gap:16px;justify-items:center}
+#in h2{font-size:clamp(30px,6vw,40px)}#in svg{width:130px}
+</style>
+<dialog id="enter" aria-labelledby="et"><div id="in"><svg viewBox="0 0 130 170" aria-hidden="true"><path d="M6 166V68Q6 6 65 6t59 62v98z" fill="url(#gd)"/><path d="M17 166V70q0-52 48-52t48 52v96z" fill="#b8406c"/><path d="M41 166V26M65 166V18M89 166V26" stroke="#93305a" stroke-width="3"/><rect x="34" y="60" width="62" height="34" rx="8" fill="#fbe5a8"/><text x="65" y="85" text-anchor="middle" font-family="Berkshire Swash,serif" font-size="24" fill="#2d2450">333</text><circle cx="98" cy="118" r="7" fill="#fbe5a8"/></svg><h2 id="et">This attic isn’t on the map.</h2><p>Nine letters are hidden here. Read them all, learn the spell, and wake the tiny door.</p><div class="row"><button class="main" id="go">Unlock with music</button><button id="quiet">Enter quietly</button></div></div></dialog>
+<dialog id="dlg" aria-labelledby="ttl">
+  <div id="sealed"><button id="seal" aria-label="Break the wax seal"><svg viewBox="0 0 64 44"><use href="#env"/></svg></button><p id="front"></p><div class="row"><button class="main" id="brk">Break the seal</button><button id="later">Save it for later</button></div></div>
+  <article id="paper" hidden><h2 id="ttl" tabindex="-1"></h2><div id="body"></div><button class="main" id="close">Tuck it away</button></article>
+</dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i),P=(...a)=>a.map(t=>`<p>${t}</p>`).join('');
+const gifts=['Speak with dragons','Open any door','Step inside any book'];
+const L={
+ chest:{t:'Open before our first date',s:'The chest creaks open. No gold, but something better.',c:'Pirates would look here first.',b:P('Dear traveler,','We don’t remember building this attic. One morning there was simply another staircase.','Your date is wrapped and waiting. Before you meet, light something that glows, pour something warm, and tell the ordinary world you’ll be back later.','Then turn the first page and step through.','The Innkeeper')},
+ owl:{t:'A note from your date',s:'The owl shuffles over. It was sitting on your mail.',c:'Whooo has your mail? Look up.',b:P('Greetings, brave one.','I come with a map, a prophecy and at least one person who should not be trusted with a sword.','<b>My red flag:</b> I may ruin real life for you a little.','<b>My green flag:</b> I’ll take you somewhere you’ve never been, and I’ll always bring you home.')},
+ tea:{t:'The rules of the attic',s:'The lid lifts itself off the teapot, very politely.',c:'Something is brewing, and it isn’t tea.',b:P('Do not feed the dragon after midnight. It is always after midnight.','If the candles go out, let the fireflies have their turn.','If a door appears that wasn’t there before, knock first.','If you hear music, you may dance.')},
+ hat:{t:'The first half of a spell',s:'The hat floats up. No rabbit. Just a letter.',c:'Abracadabra. Look under something pointy.',b:P('Four sleeping stones guard the tiny door.','<b>Wake the moon before the others,<br>then the rose, as roses do.</b>','The rest of the spell flew off. Try looking somewhere with pages.')},
+ book:{t:'The second half of a spell',s:'The pages flutter, and an envelope floats free.',c:'It hovers, it flutters, and it knows a few spells.',b:P('Found me. Now, where were we?','<b>Next the star, to light your way,<br>and last the leaf, to let you through.</b>','Say it softly. The door startles easily.')},
+ shroom:{t:'A letter from the dragon',s:'Something was growing between the mushrooms.',c:'Look for the little garden that glows in the dark.',b:P('hello','i am small but i am very brave','i sleep on the rug so nobody steals the rug','if you are sad you can sit by me. i am warm. i make smoke that looks like hearts, but only by accident','do not tell the owl')},
+ chair:{t:'Open when you believe in magic again',s:'You move the cushion, and there it is.',c:'Sit down a while. No, not on that.',b:P('There. Did you feel it? That little hum just behind your ribs?','You had it when you were small. You never lost it. You only put it somewhere safe.','The attic would like to give you a gift. Choose one.')+`<div class="pick">${gifts.map(x=>`<button aria-pressed="false">${x}</button>`).join('')}</div>`},
+ ball:{t:'What the crystal ball saw',s:'The mist clears, and there is an envelope behind the glass.',c:'It sees your future. It also sees your mail.',b:P('I see a long journey. You will take it sitting down.','I see a blanket, a warm cup, and a bedtime you will completely ignore.','I see someone you trusted in chapter two. Hmm. I’d rather not say.','I see that you are going to need more bookshelves.')},
+ dragon:{t:'Open when you meet the villain',s:'The dragon opens one eye, sighs, and rolls off the envelope it was guarding.',c:'Every dragon guards a treasure. Even a very small one.',b:P('Ah. You’ve met.','Don’t be frightened. Villains are only ever as tall as the shadow they stand in front of.','Watch what they want. Watch what they’re afraid of. And notice who is standing a little too close to them.','If it gets too dark, borrow the dragon. It has been practicing its roar.')},
+ door:{t:'Open when you’ve finished me',c:'',b:''}
+};
+const G={'Speak with dragons':'Your gift suits you. The dragon says you may visit whenever you like.','Open any door':'Your gift suits you. You’ve opened a door nobody else could find.','Step inside any book':'Your gift suits you. You’ve already used it once, on me.'};
+const end=()=>P('You woke the door. I knew you would.',G[S.pick]||'You left without choosing a gift. Go back to the armchair letter. It will wait for you.','Every story closes eventually, but nobody leaves this one empty-handed. Some of it goes home with you.','Keep the key to 333. The staircase may not be there tomorrow, but the key will always remember the way.','Until the next adventure,<br>Your date in Room 333');
+const ks=Object.keys(L),hid=ks.slice(0,9);
+const fun={
+ window:['A shooting star! Quick, make a wish.','The castle drifts by. Somebody waves.'],
+ candles:['The candles go out, and the fireflies come out to play.','The candles light themselves again.'],
+};
+const gem=[['leaf',62,330,'#8fd4bf','M0-8q10 6 0 16-10-10 0-16zM0-4v14',79],['moon',98,287,'#cfd6ff','M3-8a8.500 8.500 0 100 16 7 7 0 010-16z',72],['star',158,287,'#fbe5a8','M0-9l2.500 6 6.500.5-5 4 2 6.500-6-3.500-6 3.500 2-6.500-5-4 6.500-.5z',76],['rose',194,330,'#f79ab5','M0-10c7 0 11 5 9 10-2 6-6 9-9 9s-7-3-9-9c-2-5 2-10 9-10z',74]];
+const spell=['moon','rose','star','leaf'];
+let S={f:{},pick:'',door:false},open=new Set,cur='',hinted='',n={},cast=[];
+try{const s=JSON.parse(localStorage.getItem('room-333:'+INN.id));if(s&&s.f){ks.forEach(k=>{if(k in s.f)S.f[k]=s.f[k]?1:0});S.pick=gifts.includes(s.pick)?s.pick:'';S.door=!!s.door}}catch(e){}
+const save=()=>{try{localStorage.setItem('room-333:'+INN.id,JSON.stringify(S))}catch(e){}};
+const obj=k=>document.querySelector(`[data-k=${k}]`),say=t=>$('say').textContent=t,has=k=>k in S.f,readN=()=>hid.filter(k=>S.f[k]).length,room=$('room');
+
+$('stars').innerHTML=[[516,172],[512,112],[538,140],[554,98],[570,140],[596,112],[598,172],[571,172],[543,172]].map(([x,y],i)=>`<use class="star" href="#st" x="${x-10}" y="${y-10}" width="20" height="20"/>`).join('');
+$('line').setAttribute('d','M516 172L512 112 538 140 554 98 570 140 596 112 598 172Z');
+$('gems').innerHTML=gem.map(([k,x,y,c,d])=>`<g class="o gem" data-g="${k}" role="button" tabindex="0" aria-label="${k} stone" transform="translate(${x} ${y})"><circle class="hal" r="30" fill="${c}"/><circle r="20" fill="url(#gd)"/><circle r="16" fill="#3b3266"/><path d="${d}" fill="${c}" stroke="${c}" stroke-linejoin="round"/>${k==='rose'?'<path d="M-4-1c1-6 9-5 8 1-1 5-8 4-7-1M-8 2c3 7 13 7 16 0" fill="none" stroke="#8d2f55" stroke-width="2.2" stroke-linecap="round"/>':''}</g>`).join('');
+{let b='';for(let i=1;i<9;i++){const x=i*52,y=262-x*.536;b+=[[x,y],[1000-x,y]].map(([a,q])=>`<g class="tw ${i%2?'b2':''}"><circle cx="${a}" cy="${q+10}" r="14" fill="url(#gl)"/><circle cx="${a}" cy="${q+10}" r="5" fill="#ffe9b0"/></g>`).join('')}$('bulbs').innerHTML=b;
+ let d='',f='';for(let i=0;i<14;i++){const x=(i*173+60)%960,y=430+(i*61)%170;d+=`<use class="dust" style="--t:${9+i%5*2}s;--d:-${i*1.7}s" href="#st" x="${x}" y="${y}" width="${8+i%3*3}" height="${8+i%3*3}"/>`;f+=`<g transform="translate(${(i*211+90)%940} ${200+(i*97)%350})"><g class="bob ${i%2?'b2':'b3'}"><circle class="tw ${i%3?'b3':''}" r="20" fill="url(#gl)"/><circle r="3" fill="#fff3c9"/></g></g>`}$('dust').innerHTML=d;$('fly').innerHTML=f}
+
+/* music: an original harp and flute piece made live in the browser */
+let ac,out,on=false,timer,step=0,next=0;
+const hz=m=>440*2**((m-69)/12);
+function tone(m,t,d,v,type='sine',a=.012){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=hz(m);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(out);o.start(t);o.stop(t+d+.05)}
+function pad(m,t,d,v){[-5,5].forEach(c=>{const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=hz(m);o.detune.value=c;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+d*.45);g.gain.linearRampToValueAtTime(0,t+d);o.connect(g).connect(out);o.start(t);o.stop(t+d+.05)})}
+const bars=[[50,62,66,69],[52,64,68,71],[47,62,66,71],[43,62,67,71],[50,62,66,69],[45,61,64,69],[43,59,62,67],[45,61,64,69]];
+const tune=[81,0,0,78,0,74, 76,0,80,83,0,0, 81,0,78,74,0,73, 71,0,0,0,0,0, 74,0,78,81,0,86, 85,0,81,76,0,0, 79,0,78,74,0,71, 73,0,0,0,0,0];
+function beat(s,t){const b=bars[Math.floor(s/6)%8],i=s%6;
+ if(!i){pad(b[0],t,2.3,.045);pad(b[1],t,2.3,.018);pad(b[3],t,2.3,.018)}
+ tone(b[[1,2,3,1,2,3][i]]+(i>2?12:0),t,1.4,.05,'triangle');
+ const m=tune[s%48];if(m){tone(m,t,1.6,.06,'sine',.09);tone(m+12,t+.02,1,.012)}
+ if(s%24===21)[93,97,100,105].forEach((x,j)=>tone(x,t+j*.07,1,.014))}
+function start(){
+ if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ac=new A;out=ac.createGain();out.gain.value=.85;const d=ac.createDelay(1),fb=ac.createGain();d.delayTime.value=.36;fb.gain.value=.34;out.connect(ac.destination);out.connect(d);d.connect(fb).connect(d);fb.connect(ac.destination)}
+ on=true;ac.resume().catch(()=>{});next=ac.currentTime+.1;clearInterval(timer);timer=setInterval(()=>{if(ac.state!=='running')return;if(next<ac.currentTime)next=ac.currentTime+.05;while(next<ac.currentTime+.4){beat(step++,next);next+=.34}},100);lab()}
+function stop(){on=false;clearInterval(timer);ac&&ac.suspend();lab()}
+const lab=()=>{$('music').textContent='Music: '+(on?'on':'off');$('music').setAttribute('aria-pressed',on)};
+const fx=(...a)=>{if(on&&ac)a.forEach((m,i)=>tone(m,ac.currentTime+i*.08,1.2,.07))};
+$('music').onclick=()=>on?stop():start();
+document.addEventListener('visibilitychange',()=>{if(on)document.hidden?ac.suspend():ac.resume()});
+
+const key=`url("data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#2d2450" stroke-width="7"><path d="M4 4l22 22M10 10l-5 6M16 16l-5 6"/><circle cx="32" cy="32" r="7"/></g><g stroke="#f7cf73" stroke-width="3.6"><path d="M4 4l22 22M10 10l-5 6M16 16l-5 6"/><circle cx="32" cy="32" r="7"/></g></svg>')}") 3 3, pointer`;
+document.documentElement.style.setProperty('--k',key);
+
+function draw(){
+ $('tray').innerHTML=ks.map(k=>{const h=has(k);return `<button data-l="${k}" ${h?'':'disabled'}><svg viewBox="0 0 64 44" aria-hidden="true"><use href="#env"/></svg>${h?L[k].t:k==='door'?'Behind the tiny door':'Still hidden'}${h&&!S.f[k]?'<small>Sealed</small>':''}</button>`}).join('');
+ hid.forEach(k=>{obj(k).classList.toggle('open',has(k)||open.has(k));obj(k).classList.toggle('read',has(k))});
+ obj('door').classList.toggle('open',S.door);obj('door').classList.toggle('read',has('door'));
+ document.querySelectorAll('.star').forEach((s,i)=>s.classList.toggle('lit',i<readN()));room.classList.toggle('done',readN()===9);
+ document.querySelectorAll('.gem').forEach(g=>g.classList.toggle('lit',S.door||cast.includes(g.dataset.g)));
+}
+function letter(k){
+ cur=k;const r=S.f[k];$('front').textContent=$('ttl').textContent=L[k].t;$('body').innerHTML=k==='door'?end():L[k].b;
+ const bs=$('body').querySelectorAll('.pick button');bs.forEach(b=>{b.setAttribute('aria-pressed',b.textContent===S.pick);b.onclick=()=>{S.pick=b.textContent;save();fx(86,90,93);bs.forEach(x=>x.setAttribute('aria-pressed',x===b))}});
+ $('sealed').hidden=!!r;$('paper').hidden=!r;$('dlg').showModal();
+}
+const left=()=>{const m=9-readN();return `Read ${m} more ${m===1?'letter':'letters'} to learn the spell.`};
+function touch(k){
+ const o=obj(k);o.classList.remove('hint');
+ if(fun[k]){const i=n[k]=(n[k]||0)+1;say(fun[k][(i-1)%fun[k].length]);
+  if(k==='candles'){room.classList.toggle('dim');fx(74,69,66)}
+  if(k==='window'){room.classList.remove('shoot');void room.getBoundingClientRect();room.classList.add('shoot');fx(98,95,93,90,86)}
+  return}
+ if(k==='door'){if(S.door){letter('door');return}fx(45);say(readN()<9?'The door is fast asleep. '+left():'The door is listening. Touch the four stones in the order of the spell.');return}
+ if(has(k)){say(S.f[k]?'You already found this one. It is with your letters below.':'You already took this envelope. It is below, still sealed.');return}
+ if(open.has(k)){letter(k);return}
+ open.add(k);draw();fx(78,81,86);say(L[k].s+' Click it to pick it up.');
+}
+function stone(k){
+ fx(gem.find(g=>g[0]===k)[5]+12);
+ if(S.door){say('The stone hums happily.');return}
+ if(readN()<9){say(`The ${k} stone hums, but the door sleeps on. `+left());return}
+ if(k!==spell[cast.length]){cast=k===spell[0]?[k]:[];draw();say(cast.length?'The stones start over. The moon is glowing.':'The stones go dark. That isn’t quite the spell. Try again from the beginning.');return}
+ cast.push(k);draw();
+ if(cast.length===4){S.door=true;save();draw();fx(74,78,81,86,90,93);say('The tiny door swings open. Something is glowing inside. Click it!');return}
+ say(`The ${k} stone lights up. ${4-cast.length} to go.`);
+}
+document.querySelectorAll('.o').forEach(o=>{const f=()=>o.dataset.g?stone(o.dataset.g):touch(o.dataset.k);o.onclick=f;o.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}});
+$('seal').onclick=$('brk').onclick=()=>{S.f[cur]=1;hinted='';save();if(cur==='door')INN.done('333');draw();fx(74,81,86,90);$('sealed').hidden=true;$('paper').hidden=false;$('ttl').focus()};
+$('later').onclick=()=>{S.f[cur]=0;hinted='';save();draw();$('dlg').close()};
+$('close').onclick=()=>$('dlg').close();
+$('dlg').addEventListener('close',()=>{
+ if(!has(cur))return;if(!S.f[cur]){say('Saved, still sealed. It is waiting with your letters below.');return}
+ if(S.f.door&&readN()===9){say('Your adventure is complete. Come back and read your letters any time.');return}
+ const h=hid.filter(k=>!has(k)).length,u=9-h-readN();
+ say(h?`A star lights up in the window. ${h} more ${h===1?'letter':'letters'} to find.`:u?`You have found all nine. ${u} still sealed.`:'All nine stars are shining, and the tiny door is listening. Time to cast the spell.');
+});
+function glow(o){o.classList.remove('hint');void o.getBoundingClientRect();o.classList.add('hint');const r=o.getBoundingClientRect(),v=$('view'),w=v.getBoundingClientRect();v.scrollBy({left:r.left+r.width/2-w.left-w.width/2,behavior:'smooth'})}
+$('clue').onclick=()=>{
+ const k=hid.find(x=>!has(x));
+ if(k){if(open.has(k)){say('That envelope is right there. Click it to pick it up.');glow(obj(k))}else if(hinted===k){say('Look closely. Something in the room is shimmering.');glow(obj(k))}else{hinted=k;say(L[k].c+' (Ask again and I will show you.)')}return}
+ if(readN()<9){say('Everything is found. Open the sealed letters below when you are ready.');return}
+ if(S.f.door){say('You have found everything. The dragon is very proud of you.');return}
+ if(S.door){say(has('door')?'Your last letter is below, still sealed.':'The tiny door is open. Look inside.');if(!has('door'))glow(obj('door'));return}
+ if(hinted==='door'){const g=spell[cast.length];say(`Touch the ${g} stone next.`);glow($('gems'));return}
+ hinted='door';say('Two of your letters each hold half of a spell. Read them again, then touch the stones around the door. (Ask again for more help.)')};
+$('tray').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled)letter(b.dataset.l)};
+$('reset').onclick=()=>{S={f:{},pick:'',door:false};open.clear();hinted='';n={};cast=[];save();draw();room.classList.remove('dim');say('The staircase creaks. Everything is hidden again.');$('clue').scrollIntoView({block:'center'})};
+$('go').onclick=()=>{start();$('enter').close();fx(74,78,81,86,90)};
+$('quiet').onclick=()=>$('enter').close();
+draw();$('enter').showModal();
+}
+</script>
+</body>
+</html>

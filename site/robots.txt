@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /hearts-admin.html
+Disallow: /inn-admin.html
+Disallow: /inn/
 
 Sitemap: https://cozynookcraftco.com/sitemap.xml
