@@ -19,7 +19,7 @@ export const ROOMS: Record<string, { name: string; editions: Record<string, { la
   "333": { name: "The Enchanted Attic", editions: { any: { label: "Any fantasy", url: "/inn/attic/" } } },
   "404": { name: "The Stargazer Suite", editions: { any: { label: "Any sci-fi", url: "/inn/suite-404/" } } },
   "777": { name: "The Moonbound Suite", editions: { any: { label: "Any romantasy", url: "/inn/suite-777/" } } },
-  "1313": { name: "The Locked Door", editions: { any: { label: "Any horror", url: "/inn/horror.html" } } },
+  "1313": { name: "The Locked Door", editions: { any: { label: "Any horror", url: "/inn/suite-1313/" } } },
 };
 
 let storeOverride: any = null;
