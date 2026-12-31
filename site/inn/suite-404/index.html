@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Stargazer Suite</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.ico">
+<script src="/inn/guest.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&family=Righteous&family=Courier+Prime:wght@400;700&display=swap">
+<style>
+:root{--bg:#1c1236;--ink:#fdebf3;--rose:#c23a72;--pink:#ffb3cd;--paper:#fbf0ea;--dark:#2b1a4a;--gold:#e6b06a;--k:pointer}
+*{box-sizing:border-box;min-width:0;cursor:var(--k)}
+body{margin:0;background:var(--bg);color:var(--ink);color-scheme:dark;font:500 16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Righteous,system-ui,sans-serif;font-weight:400;line-height:1.1;margin:0}
+p{margin:0}
+button{font:700 16px/1.2 Nunito,system-ui,sans-serif;color:var(--ink);min-height:44px;border-radius:22px;border:2px solid var(--gold);background:var(--bg);padding:8px 20px}
+button.main{background:var(--rose);color:#fff}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="preload" as="image" href="room.jpg">
+</head>
+<body>
+<style>
+header{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between;padding:14px max(3vw,16px);border-bottom:3px solid var(--gold)}
+h1{font-size:clamp(27px,4.200vw,40px)}
+header div:last-child{display:flex;flex-wrap:wrap;gap:10px}
+</style>
+<header>
+  <div><h1>The Stargazer Suite</h1><p>Room 404 at the Cozy Nook Inn. Nine transmissions and one lost signal.</p></div>
+  <div><button id="music" aria-pressed="false">Music: off</button><button class="main" id="clue">Ask for a clue</button></div>
+</header>
+
+<style>
+#view{overflow-x:auto;background:#241645}
+#room{display:block;width:100%;min-width:760px;max-height:80vh;margin:auto}
+.o{outline:none}.o:focus-visible .hit{stroke:#fff3c9;stroke-width:3}
+.o image{pointer-events:none;opacity:0;transition:opacity .8s}.hit{fill:transparent}.eh,.read .eh{pointer-events:none}.open .eh{pointer-events:all}
+.o .on,.o .pc,.o .cl{opacity:1}.open .pc{opacity:0}.open .pe,.read .po,.read .pb{opacity:1}.read .pe{opacity:0}
+.dim .cl{opacity:0}.dim .cx{opacity:1}.cg{pointer-events:none;animation:fl 1.7s ease-in-out infinite alternate}@keyframes fl{40%{opacity:.6}70%{opacity:.9}to{opacity:.55}}.dim .cg{display:none}
+.breath{transform-box:fill-box;transform-origin:50% 96%;animation:br 3.4s ease-in-out infinite alternate}@keyframes br{to{transform:scale(1.006,1.026)}}
+#warp{opacity:0;transition:opacity .7s;pointer-events:none}.shoot #warp{opacity:1}#warp path{animation:wp .9s linear infinite;transform-origin:inherit}@keyframes wp{from{transform:scale(.25);opacity:0}30%{opacity:1}to{transform:scale(4.500);opacity:.9}}
+.float{animation:fc 5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}@keyframes fc{from{transform:translate(-3px,5px) rotate(-3deg)}to{transform:translate(4px,-8px) rotate(4deg)}}
+.idle{animation:id 1.100s ease-in-out infinite alternate}@keyframes id{from{transform:rotate(-1.4deg)}to{transform:rotate(1.4deg) scale(1,1.012)}}
+.dance .groove{animation:gv .96s ease-in-out infinite}@keyframes gv{0%,100%{transform:translate(0,0) rotate(0)}12%{transform:translate(-9px,-7px) rotate(-8deg)}25%{transform:translate(-13px,0) rotate(-4deg) scale(1.03,.96)}50%{transform:translate(0,-12px) rotate(3deg)}62%{transform:translate(9px,-6px) rotate(9deg)}75%{transform:translate(13px,0) rotate(4deg) scale(1.03,.96)}}
+.tiles path{opacity:.12;pointer-events:none;mix-blend-mode:screen}.dance .tiles path{animation:tl 2.400s ease-in-out infinite}@keyframes tl{50%{opacity:.85}}
+.spark{opacity:.25;pointer-events:none;mix-blend-mode:screen;transition:opacity .5s}.dance .spark{opacity:1}
+.lid{opacity:0;animation:bl 5.500s infinite;pointer-events:none}@keyframes bl{0%,95.500%,98.500%,100%{opacity:0}96%,98%{opacity:1}}
+.steam{animation:sm 3s ease-in-out infinite}@keyframes sm{0%{transform:translateY(5px);opacity:0}40%{opacity:.9}100%{transform:translateY(-8px);opacity:0}}
+.scan{animation:sc 5s linear infinite}@keyframes sc{to{transform:translateY(80px)}}
+.gw{opacity:0;pointer-events:none;mix-blend-mode:screen}#pglow{opacity:0;transition:opacity 1.2s;mix-blend-mode:screen}.wide #pglow{opacity:1}
+@keyframes bob{to{transform:translateY(-7px)}}@keyframes tw{to{opacity:.25}}@keyframes sway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
+.bob{animation:bob 2.6s ease-in-out infinite alternate}.tw{animation:tw 2.4s ease-in-out infinite alternate}.b2{animation-delay:-1.3s}.b3{animation-delay:-2s}
+.cloud{animation:cl 26s ease-in-out infinite alternate}@keyframes cl{from{transform:translateX(-22px)}to{transform:translateX(30px)}}
+.sway{animation:sway 4.500s ease-in-out infinite alternate}
+.puff{animation:pf 3s ease-out infinite}@keyframes pf{0%{transform:translate(0,0) scale(.4);opacity:0}30%{opacity:.9}100%{transform:translate(-20px,-48px) scale(1.3);opacity:0}}.puff{transform-box:fill-box;transform-origin:center}
+.p2{animation-delay:-1.5s!important}
+.dust{animation:du var(--t) linear var(--d) infinite}@keyframes du{0%{transform:translate(0,0);opacity:0}20%{opacity:1}80%{opacity:.8}100%{transform:translate(26px,-360px);opacity:0}}
+#shoot{opacity:0}.shoot #shoot{animation:sh 1.1s ease-out}@keyframes sh{0%{opacity:0;transform:translate(-50px,-20px)}25%{opacity:1}100%{opacity:0;transform:translate(110px,60px)}}
+.star{opacity:.22;transition:opacity 1s}.star.lit{opacity:1}#line{opacity:0;transition:opacity 1.5s}.done #line{opacity:.8}
+.hal{opacity:0;transition:opacity .3s;mix-blend-mode:screen}.hal.lit{opacity:1}.hal.one{animation:pulse 1s ease-in-out 4}
+#night,#fly{opacity:0;pointer-events:none;transition:opacity .8s}#night{mix-blend-mode:multiply}.dim #night,.dim #fly{opacity:1}
+.hint .gw{animation:pulse 1s ease-in-out 4}#halos.hint .hal{animation:pulse 1s ease-in-out 4}@keyframes pulse{50%{opacity:.95}}
+#say{background:var(--rose);color:#fff;padding:14px max(3vw,16px);min-height:54px;text-align:center;font-weight:700;font-size:17px}
+</style>
+<main id="view">
+<svg id="room" viewBox="0 0 1000 620" role="group" aria-label="The Stargazer Suite, a cozy spaceship cabin">
+<defs><linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fbe5a8"/><stop offset="1" stop-color="#c48d3a"/></linearGradient><radialGradient id="gl"><stop stop-color="#ffe2a6" stop-opacity=".85"/><stop offset=".3" stop-color="#ffcf87" stop-opacity=".35"/><stop offset="1" stop-color="#ffcf87" stop-opacity="0"/></radialGradient><radialGradient id="mg"><stop stop-color="#ffb7cf" stop-opacity=".55"/><stop offset="1" stop-color="#ffb7cf" stop-opacity="0"/></radialGradient><radialGradient id="hint"><stop stop-color="#fff0c4" stop-opacity=".95"/><stop offset=".55" stop-color="#ffdf94" stop-opacity=".5"/><stop offset="1" stop-color="#ffdf94" stop-opacity="0"/></radialGradient><filter id="soft"><feGaussianBlur stdDeviation="2"/></filter>
+<clipPath id="all"><rect width="1000" height="620"/></clipPath><clipPath id="win"><path d="M749.2 183.7L747.8 168.2L743.8 153.2L737.2 139.0L728.3 126.3L717.3 115.3L704.6 106.4L690.5 99.8L675.4 95.8L659.9 94.4L433.2 94.4L417.7 95.8L402.7 99.8L388.6 106.4L375.9 115.3L364.8 126.3L355.9 139.0L349.3 153.2L345.3 168.2L344.0 183.7L344.0 193.0L345.3 208.5L349.3 223.5L355.9 237.6L364.8 250.4L375.9 261.4L388.6 270.3L402.7 276.9L417.7 280.9L433.2 282.3L659.9 282.3L675.4 280.9L690.5 276.9L704.6 270.3L717.3 261.4L728.3 250.4L737.2 237.6L743.8 223.5L747.8 208.5L749.2 193.0z"/></clipPath><clipPath id="wq"><rect x="344.0" y="94.4" width="131.2" height="187.9"/><rect x="481.2" y="94.4" width="131.2" height="187.9"/><rect x="618.4" y="94.4" width="130.8" height="187.9"/></clipPath><symbol id="env" viewBox="0 0 64 44"><rect x="1.5" y="1.5" width="61" height="41" rx="4" fill="#fff7ee" stroke="#e0b257" stroke-width="2.5"/><path d="M3 4l29 22L61 4M3 41l21-20M61 41L40 21" fill="none" stroke="#c48d3a" stroke-width="2"/><circle cx="32" cy="25" r="9.500" fill="#b8406c"/><path d="M32 18l2 5 5 .4-4 3.300 1.300 5L32 29l-4.300 2.700 1.300-5-4-3.300 5-.4z" fill="#fbe5a8"/></symbol><symbol id="st" viewBox="0 0 20 20"><path d="M10 0l2.200 7.800L20 10l-7.800 2.200L10 20l-2.200-7.800L0 10l7.800-2.200z" fill="#fff3c9"/></symbol></defs>
+<image href="room.jpg" width="1000" height="620"/>
+<g clip-path="url(#all)"><g class="o" data-k="window" role="button" tabindex="0" aria-label="Starship window"><g clip-path="url(#win)"><g clip-path="url(#wq)"><g class="twk" fill="#fff"><circle class="tw " cx="364" cy="183" r="2"/><circle class="tw b2" cx="701" cy="159" r="1.4"/><circle class="tw b3" cx="400" cy="132" r="1"/><circle class="tw " cx="390" cy="249" r="1.4"/><circle class="tw b2" cx="420" cy="148" r="1.4"/><circle class="tw b3" cx="663" cy="229" r="2"/><circle class="tw " cx="450" cy="185" r="1"/><circle class="tw b2" cx="490" cy="230" r="1.4"/><circle class="tw b3" cx="707" cy="219" r="2"/><circle class="tw " cx="531" cy="246" r="1"/><circle class="tw b2" cx="407" cy="216" r="1.4"/><circle class="tw b3" cx="530" cy="146" r="1"/><circle class="tw " cx="376" cy="224" r="2"/><circle class="tw b2" cx="448" cy="119" r="1.4"/><circle class="tw b3" cx="697" cy="222" r="2"/><circle class="tw " cx="478" cy="183" r="1.4"/><circle class="tw b2" cx="388" cy="269" r="1.4"/><circle class="tw b3" cx="424" cy="146" r="2"/><circle class="tw " cx="440" cy="114" r="2"/><circle class="tw b2" cx="521" cy="266" r="1"/><circle class="tw b3" cx="533" cy="181" r="2"/><circle class="tw " cx="514" cy="114" r="2"/><circle class="tw b2" cx="669" cy="244" r="2"/><circle class="tw b3" cx="492" cy="122" r="1"/></g><g id="warp"><rect x="344.0" y="94.4" width="405.20000000000005" height="187.9" fill="#1b1150" opacity=".78"/><g stroke-linecap="round" style="transform-origin:546.6px 188.35000000000002px"><path d="M494 152l-38 -31" stroke="#c8f4ff" stroke-width="2" style="animation-delay:-0.83s"/><path d="M601 195l57 7" stroke="#fff" stroke-width="1" style="animation-delay:-0.33s"/><path d="M581 162l19 -19" stroke="#c8f4ff" stroke-width="1" style="animation-delay:-0.37s"/><path d="M580 240l16 36" stroke="#fff" stroke-width="1" style="animation-delay:-0.56s"/><path d="M514 197l-55 7" stroke="#fff" stroke-width="1" style="animation-delay:-0.79s"/><path d="M525 248l-11 36" stroke="#fff" stroke-width="1" style="animation-delay:-0.85s"/><path d="M515 131l-20 -26" stroke="#ffd3e2" stroke-width="1.5" style="animation-delay:-0.15s"/><path d="M565 205l21 28" stroke="#fff" stroke-width="2" style="animation-delay:-0.61s"/><path d="M523 216l-28 28" stroke="#ffd3e2" stroke-width="1" style="animation-delay:-0.43s"/><path d="M538 168l-17 -20" stroke="#c8f4ff" stroke-width="1.5" style="animation-delay:-0.76s"/><path d="M623 194l37 4" stroke="#fff" stroke-width="1.5" style="animation-delay:-0.04s"/><path d="M583 244l13 36" stroke="#ffd3e2" stroke-width="1.5" style="animation-delay:-0.46s"/><path d="M579 170l32 -22" stroke="#ffd3e2" stroke-width="1.5" style="animation-delay:-0.03s"/><path d="M577 181l34 -12" stroke="#fff" stroke-width="1.5" style="animation-delay:-0.25s"/><path d="M537 167l-14 -27" stroke="#fff" stroke-width="2" style="animation-delay:-0.13s"/><path d="M513 130l-11 -20" stroke="#c8f4ff" stroke-width="2" style="animation-delay:-0.83s"/><path d="M619 199l36 5" stroke="#c8f4ff" stroke-width="1.5" style="animation-delay:-0.13s"/><path d="M613 182l52 -4" stroke="#fff" stroke-width="1" style="animation-delay:-0.88s"/><path d="M515 179l-52 -12" stroke="#fff" stroke-width="1.5" style="animation-delay:-0.34s"/><path d="M596 202l27 16" stroke="#c8f4ff" stroke-width="1" style="animation-delay:-0.88s"/><path d="M492 200l-48 9" stroke="#ffd3e2" stroke-width="1.5" style="animation-delay:-0.36s"/><path d="M577 216l36 36" stroke="#c8f4ff" stroke-width="1.5" style="animation-delay:-0.78s"/><path d="M571 225l18 31" stroke="#c8f4ff" stroke-width="1.5" style="animation-delay:-0.06s"/><path d="M560 156l13 -20" stroke="#ffd3e2" stroke-width="1.5" style="animation-delay:-0.50s"/><path d="M508 140l-16 -40" stroke="#c8f4ff" stroke-width="1.5" style="animation-delay:-0.86s"/><path d="M527 210l-29 27" stroke="#ffd3e2" stroke-width="1.5" style="animation-delay:-0.60s"/><path d="M470 201l-46 9" stroke="#ffd3e2" stroke-width="1.5" style="animation-delay:-0.58s"/><path d="M541 133l-3 -42" stroke="#c8f4ff" stroke-width="1.5" style="animation-delay:-0.88s"/><path d="M604 177l41 -7" stroke="#ffd3e2" stroke-width="1.5" style="animation-delay:-0.25s"/><path d="M607 211l34 17" stroke="#c8f4ff" stroke-width="2" style="animation-delay:-0.60s"/><path d="M489 210l-46 17" stroke="#c8f4ff" stroke-width="1" style="animation-delay:-0.18s"/><path d="M490 164l-26 -21" stroke="#fff" stroke-width="2" style="animation-delay:-0.65s"/><path d="M635 183l30 -4" stroke="#fff" stroke-width="1.5" style="animation-delay:-0.87s"/><path d="M486 193l-39 3" stroke="#c8f4ff" stroke-width="2" style="animation-delay:-0.06s"/><path d="M567 237l11 28" stroke="#ffd3e2" stroke-width="1.5" style="animation-delay:-0.78s"/><path d="M524 149l-22 -32" stroke="#ffd3e2" stroke-width="1" style="animation-delay:-0.27s"/><path d="M460 184l-34 -2" stroke="#fff" stroke-width="1.5" style="animation-delay:-0.37s"/><path d="M491 172l-38 -9" stroke="#ffd3e2" stroke-width="2" style="animation-delay:-0.43s"/><path d="M557 211l9 39" stroke="#c8f4ff" stroke-width="1" style="animation-delay:-0.34s"/><path d="M508 241l-20 25" stroke="#c8f4ff" stroke-width="1.5" style="animation-delay:-0.39s"/><path d="M604 182l41 -6" stroke="#ffd3e2" stroke-width="1" style="animation-delay:-0.54s"/><path d="M541 250l-3 31" stroke="#ffd3e2" stroke-width="1.5" style="animation-delay:-0.44s"/><path d="M534 227l-6 35" stroke="#ffd3e2" stroke-width="1" style="animation-delay:-0.26s"/><path d="M562 134l5 -33" stroke="#ffd3e2" stroke-width="1" style="animation-delay:-0.84s"/><path d="M555 160l7 -24" stroke="#ffd3e2" stroke-width="1.5" style="animation-delay:-0.44s"/><path d="M606 186l55 -2" stroke="#fff" stroke-width="1" style="animation-delay:-0.68s"/><path d="M528 228l-11 26" stroke="#c8f4ff" stroke-width="1" style="animation-delay:-0.42s"/><path d="M499 228l-29 16" stroke="#ffd3e2" stroke-width="2" style="animation-delay:-0.41s"/><path d="M618 159l38 -10" stroke="#ffd3e2" stroke-width="2" style="animation-delay:-0.52s"/><path d="M529 143l-11 -42" stroke="#ffd3e2" stroke-width="1.5" style="animation-delay:-0.35s"/><path d="M570 167l21 -33" stroke="#fff" stroke-width="1.5" style="animation-delay:-0.75s"/><path d="M528 153l-12 -38" stroke="#ffd3e2" stroke-width="1" style="animation-delay:-0.15s"/><path d="M519 134l-20 -32" stroke="#ffd3e2" stroke-width="2" style="animation-delay:-0.49s"/><path d="M616 204l32 7" stroke="#fff" stroke-width="2" style="animation-delay:-0.85s"/><path d="M520 221l-13 26" stroke="#ffd3e2" stroke-width="1" style="animation-delay:-0.11s"/><path d="M594 220l39 16" stroke="#fff" stroke-width="1.5" style="animation-delay:-0.64s"/><path d="M512 198l-28 16" stroke="#fff" stroke-width="2" style="animation-delay:-0.19s"/><path d="M482 172l-48 -9" stroke="#c8f4ff" stroke-width="2" style="animation-delay:-0.11s"/><path d="M494 216l-20 13" stroke="#c8f4ff" stroke-width="2" style="animation-delay:-0.44s"/><path d="M505 226l-34 19" stroke="#ffd3e2" stroke-width="1" style="animation-delay:-0.51s"/><path d="M527 160l-25 -31" stroke="#fff" stroke-width="1.5" style="animation-delay:-0.06s"/><path d="M554 244l3 45" stroke="#fff" stroke-width="1.5" style="animation-delay:-0.41s"/><path d="M520 204l-19 19" stroke="#c8f4ff" stroke-width="2" style="animation-delay:-0.03s"/><path d="M585 157l26 -23" stroke="#ffd3e2" stroke-width="1.5" style="animation-delay:-0.87s"/><path d="M593 215l34 19" stroke="#fff" stroke-width="1.5" style="animation-delay:-0.61s"/><path d="M552 211l10 37" stroke="#fff" stroke-width="1" style="animation-delay:-0.63s"/><path d="M490 227l-24 31" stroke="#c8f4ff" stroke-width="1.5" style="animation-delay:-0.72s"/><path d="M495 223l-27 19" stroke="#c8f4ff" stroke-width="1.5" style="animation-delay:-0.87s"/><path d="M528 203l-39 19" stroke="#fff" stroke-width="1.5" style="animation-delay:-0.06s"/><path d="M583 194l30 8" stroke="#ffd3e2" stroke-width="2" style="animation-delay:-0.68s"/></g></g></g></g><ellipse class="gw" cx="546.6" cy="188.35000000000002" rx="260" ry="140" fill="url(#hint)"/><path class="hit" d="M749.2 183.7L747.8 168.2L743.8 153.2L737.2 139.0L728.3 126.3L717.3 115.3L704.6 106.4L690.5 99.8L675.4 95.8L659.9 94.4L433.2 94.4L417.7 95.8L402.7 99.8L388.6 106.4L375.9 115.3L364.8 126.3L355.9 139.0L349.3 153.2L345.3 168.2L344.0 183.7L344.0 193.0L345.3 208.5L349.3 223.5L355.9 237.6L364.8 250.4L375.9 261.4L388.6 270.3L402.7 276.9L417.7 280.9L433.2 282.3L659.9 282.3L675.4 280.9L690.5 276.9L704.6 270.3L717.3 261.4L728.3 250.4L737.2 237.6L743.8 223.5L747.8 208.5L749.2 193.0z"/></g>
+<g class="o" data-k="hatch" role="button" tabindex="0" aria-label="Round wall locker"><image class="pe" href="hatch_e.webp" x="105.0" y="95.0" width="156.7" height="125.0" preserveAspectRatio="none"/><image class="po" href="hatch_o.webp" x="105.0" y="95.0" width="156.7" height="125.0" preserveAspectRatio="none"/><ellipse class="gw" cx="201.0" cy="158.0" rx="67.3" ry="64.4" fill="url(#hint)"/><rect class="hit" x="160.0" y="116.0" width="82.0" height="84.0" rx="8"/><rect class="hit eh" x="171.4" y="140.8" width="51.5" height="40.4" rx="5"/></g>
+<g class="o" data-k="suit" role="button" tabindex="0" aria-label="Space suit"><image class="pe" href="suit_e.webp" x="0.0" y="205.0" width="150.0" height="220.0" preserveAspectRatio="none"/><image class="po" href="suit_o.webp" x="0.0" y="205.0" width="150.0" height="220.0" preserveAspectRatio="none"/><ellipse class="gw" cx="72.0" cy="374.0" rx="105.0" ry="206.0" fill="url(#hint)"/><rect class="hit" x="2.0" y="214.0" width="140.0" height="320.0" rx="8"/><rect class="hit eh" x="73.8" y="365.1" width="56.1" height="42.7" rx="5"/></g>
+<g class="o" data-k="cocoa" role="button" tabindex="0" aria-label="Cocoa machine"><image class="pe" href="cocoa_e.webp" x="185.0" y="257.8" width="70.0" height="43.9" preserveAspectRatio="none"/><ellipse class="gw" cx="212.0" cy="334.0" rx="63.4" ry="64.4" fill="url(#hint)"/><rect class="hit" x="174.0" y="292.0" width="76.0" height="84.0" rx="8"/><rect class="hit eh" x="192.5" y="262.9" width="49.5" height="38.0" rx="5"/></g>
+<g class="o" data-k="pillow" role="button" tabindex="0" aria-label="Purple pillow"><image class="pe" href="pillow_e.webp" x="350.0" y="340.0" width="160.0" height="110.0" preserveAspectRatio="none"/><image class="po" href="pillow_o.webp" x="350.0" y="340.0" width="160.0" height="110.0" preserveAspectRatio="none"/><ellipse class="gw" cx="444.0" cy="388.0" rx="86.8" ry="59.6" fill="url(#hint)"/><rect class="hit" x="388.0" y="350.0" width="112.0" height="76.0" rx="8"/><rect class="hit eh" x="423.5" y="392.3" width="54.8" height="41.1" rx="5"/></g>
+<g class="o" data-k="plant" role="button" tabindex="0" aria-label="Glass garden"><image class="pe" href="plant_e.webp" x="240.0" y="280.0" width="110.0" height="240.0" preserveAspectRatio="none"/><image class="po" href="plant_o.webp" x="240.0" y="280.0" width="110.0" height="240.0" preserveAspectRatio="none"/><ellipse class="gw" cx="296.0" cy="457.0" rx="63.4" ry="132.8" fill="url(#hint)"/><rect class="hit" x="258.0" y="358.0" width="76.0" height="198.0" rx="8"/><rect class="hit eh" x="265.7" y="465.2" width="56.6" height="44.1" rx="5"/></g>
+<g class="o" data-k="console" role="button" tabindex="0" aria-label="Control panel"><image class="pe" href="console_e.webp" x="800.0" y="340.0" width="85.0" height="62.2" preserveAspectRatio="none"/><ellipse class="gw" cx="900.0" cy="393.0" rx="144.0" ry="39.2" fill="url(#hint)"/><rect class="hit" x="800.0" y="372.0" width="200.0" height="42.0" rx="8"/><rect class="hit eh" x="815.8" y="349.8" width="55.2" height="42.7" rx="5"/></g>
+<g class="o" data-k="cat" role="button" tabindex="0" aria-label="Cat floating in zero gravity"><image class="pe" href="cat_e.webp" x="585.0" y="235.0" width="85.0" height="73.3" preserveAspectRatio="none"/><g class="float"><image class="on" href="catc.webp" x="602.8" y="209.4" width="106.1" height="60.6" preserveAspectRatio="none"/></g><ellipse class="gw" cx="657.0" cy="237.0" rx="82.9" ry="51.2" fill="url(#hint)"/><rect class="hit" x="604.0" y="206.0" width="106.0" height="62.0" rx="8"/><rect class="hit eh" x="602.0" y="250.8" width="54.7" height="46.9" rx="5"/></g>
+<g class="o" data-k="disco" role="button" tabindex="0" aria-label="Disco the alien"><g class="tiles"><path d="M655.8 525.0L682.3 525.0L687.4 532.5L660.1 532.5z" fill="#ff3d8b" style="animation-delay:-0.0s"/><path d="M660.1 532.5L687.4 532.5L692.4 540.0L664.4 540.0z" fill="#ffc22e" style="animation-delay:-1.5s"/><path d="M664.4 540.0L692.4 540.0L697.5 547.6L668.7 547.6z" fill="#ff3d8b" style="animation-delay:-0.6s"/><path d="M668.7 547.6L697.5 547.6L702.5 555.1L673.0 555.1z" fill="#ffc22e" style="animation-delay:-2.1s"/><path d="M682.3 525.0L708.9 525.0L714.7 532.5L687.4 532.5z" fill="#33c8ff" style="animation-delay:-0.9s"/><path d="M687.4 532.5L714.7 532.5L720.5 540.0L692.4 540.0z" fill="#9d5cff" style="animation-delay:-0.0s"/><path d="M692.4 540.0L720.5 540.0L726.2 547.6L697.5 547.6z" fill="#33c8ff" style="animation-delay:-1.5s"/><path d="M697.5 547.6L726.2 547.6L732.0 555.1L702.5 555.1z" fill="#9d5cff" style="animation-delay:-0.6s"/><path d="M708.9 525.0L735.5 525.0L742.0 532.5L714.7 532.5z" fill="#ffc22e" style="animation-delay:-1.8s"/><path d="M714.7 532.5L742.0 532.5L748.5 540.0L720.5 540.0z" fill="#ff3d8b" style="animation-delay:-0.9s"/><path d="M720.5 540.0L748.5 540.0L755.0 547.6L726.2 547.6z" fill="#ffc22e" style="animation-delay:-0.0s"/><path d="M726.2 547.6L755.0 547.6L761.5 555.1L732.0 555.1z" fill="#ff3d8b" style="animation-delay:-1.5s"/><path d="M735.5 525.0L762.0 525.0L769.2 532.5L742.0 532.5z" fill="#9d5cff" style="animation-delay:-0.3s"/><path d="M742.0 532.5L769.2 532.5L776.5 540.0L748.5 540.0z" fill="#33c8ff" style="animation-delay:-1.8s"/><path d="M748.5 540.0L776.5 540.0L783.8 547.6L755.0 547.6z" fill="#9d5cff" style="animation-delay:-0.9s"/><path d="M755.0 547.6L783.8 547.6L791.0 555.1L761.5 555.1z" fill="#33c8ff" style="animation-delay:-0.0s"/></g><image class="pe" href="disco_e.webp" x="640.0" y="497.8" width="81.7" height="67.8" preserveAspectRatio="none"/><g class="groove" style="transform-origin:720.6px 540.9px"><g class="idle" style="transform-origin:720.6px 540.9px"><image class="on" href="dis.webp" x="673.3" y="368.3" width="106.7" height="179.4" preserveAspectRatio="none"/><ellipse class="lid" cx="712.7" cy="432.3" rx="9" ry="11.500" fill="#2f8a34"/><ellipse class="lid" cx="741.2" cy="431.8" rx="9" ry="11.500" fill="#2f8a34"/><g class="spark"><circle cx="697.4" cy="377.5" r="26" fill="url(#gl)"/><circle cx="743.6" cy="376.9" r="26" fill="url(#gl)"/></g></g></g><ellipse class="gw" cx="725.0" cy="463.0" rx="88.1" ry="130.4" fill="url(#hint)"/><rect class="hit" x="668.0" y="366.0" width="114.0" height="194.0" rx="8"/><rect class="hit eh" x="654.5" y="508.0" width="51.8" height="42.9" rx="5"/></g>
+<g class="o" data-k="robot" role="button" tabindex="0" aria-label="Little robot"><image class="pe" href="robot_e.webp" x="795.0" y="480.0" width="135.0" height="110.0" preserveAspectRatio="none"/><image class="po" href="robot_o.webp" x="795.0" y="480.0" width="135.0" height="110.0" preserveAspectRatio="none"/><ellipse class="gw" cx="873.0" cy="494.0" rx="93.3" ry="124.4" fill="url(#hint)"/><rect class="hit" x="812.0" y="402.0" width="122.0" height="184.0" rx="8"/><rect class="hit eh" x="845.4" y="502.7" width="56.6" height="44.8" rx="5"/></g>
+<g class="o" data-k="holo" role="button" tabindex="0" aria-label="Hologram table"><image class="pe" href="holo_e.webp" x="330.0" y="280.0" width="360.0" height="340.0" preserveAspectRatio="none"/><image class="po" href="holo_o.webp" x="330.0" y="280.0" width="360.0" height="340.0" preserveAspectRatio="none"/><ellipse class="gw" cx="510.0" cy="545.0" rx="89.4" ry="82.4" fill="url(#hint)"/><rect class="hit" x="452.0" y="488.0" width="116.0" height="114.0" rx="8"/></g>
+<g class="o" data-k="lantern" role="button" tabindex="0" aria-label="Planet lamp"><g class="sway" style="transform-origin:962.6px -30px"><image class="cl" href="lamp.webp" x="925.0" y="0.0" width="75.0" height="136.7" preserveAspectRatio="none"/><image class="cx" href="lamp_x.webp" x="925.0" y="0.0" width="75.0" height="136.7" preserveAspectRatio="none"/><circle class="cg" cx="962.6" cy="116.4" r="90" fill="url(#gl)"/><ellipse class="gw" cx="961.3" cy="116.4" rx="64.3" ry="57.2" fill="url(#hint)"/><rect class="hit" x="922.6" y="80.4" width="77.4" height="72.0" rx="8"/></g></g>
+</g>
+<g pointer-events="none" stroke="#fff" fill="none" stroke-linecap="round" filter="url(#soft)" transform="translate(211.0 341.8)"><path class="steam" d="M-3-2q-5-7 0-13t0-13" stroke-width="3"/><path class="steam b2" d="M4-2q5-8 0-14t1-11" stroke-width="2.500"/></g>
+<rect class="scan" x="798.0" y="207.1" width="154.8" height="16" fill="#9ff" opacity=".12" pointer-events="none"/>
+<image id="night" href="dark.jpg" width="1000" height="620" preserveAspectRatio="none"/>
+<ellipse id="pglow" cx="510.5" cy="423.9" rx="130" ry="170" fill="url(#mg)" pointer-events="none"/><g id="fly"></g><g id="dust" pointer-events="none"></g>
+</svg>
+</main>
+<p id="say" aria-live="polite">Welcome aboard. Use your key to look around. On a phone, slide the room sideways.</p>
+
+<style>
+#found{padding:22px max(3vw,16px) 30px;max-width:1240px;margin:auto}
+#found h2{font-size:28px;margin-bottom:12px}
+#tray{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+#tray button{border-radius:12px;padding:12px 8px;font-size:14px;display:grid;gap:6px;justify-items:center;align-content:start;min-height:112px;background:#2f1e57}
+#tray button:disabled{background:none;border-style:dashed;border-color:#8170ae;color:#d5caf0}
+#tray svg{width:56px;height:38px}#tray :disabled svg{opacity:.25}#tray small{font-size:13px;color:var(--pink)}
+#foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:18px;font-size:14px}
+@media(max-width:640px){#tray{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="found"><h2>Your letters</h2><div id="tray"></div><div id="foot"><p><a href="/cozy-nook-inn.html" style="color:inherit;font-weight:700">&larr; Back to the front desk</a></p><button id="reset">Start the stay over</button></div></section>
+
+<style>
+dialog{border:0;padding:0;background:none;width:min(560px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);color:var(--ink);overflow:visible}
+dialog::backdrop{background:#0d0720d4}
+#sealed{display:grid;justify-items:center;gap:16px;text-align:center}
+#seal{width:min(440px,100%);aspect-ratio:64/44;border:0;border-radius:10px;padding:0;background:none}
+#seal svg{width:100%;height:100%;display:block}#sealed p{font-weight:700;font-size:18px}
+#paper{background:var(--paper);color:var(--dark);border:3px solid var(--gold);border-radius:12px;padding:clamp(22px,5vw,38px);max-height:calc(100dvh - 32px);overflow-y:auto;animation:rise .6s ease}
+@keyframes rise{from{transform:translateY(70px);opacity:0}}
+#paper h2{font-size:clamp(25px,5vw,32px);color:var(--rose);margin-bottom:16px}
+#body p{font:18px/1.55 "Courier Prime",Courier,monospace;margin-bottom:13px}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.pick{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 16px}
+#paper .pick button{background:#fff;color:var(--dark)}#paper .pick [aria-pressed=true]{background:var(--rose);color:#fff}
+#in{background:#2f1e57;border:3px solid var(--gold);border-radius:18px;padding:clamp(22px,5vw,38px);text-align:center;display:grid;gap:16px;justify-items:center}
+#in h2{font-size:clamp(30px,6vw,40px)}#in svg{width:130px}
+#seal{aspect-ratio:auto}#seal img{width:100%;display:block;filter:drop-shadow(0 18px 22px #0a0c2a90)}
+#paper{border:0;border-radius:3px;background:#fdf3e4;box-shadow:0 24px 50px #0a0c2aa0,inset 0 0 60px #d9b89a55}
+#tray svg{display:none}#tray button::before{content:"";width:74px;height:52px;background:url(envelope.webp) center/contain no-repeat}#tray :disabled::before{opacity:.3;filter:grayscale(.6)}
+#body .cap{display:flex;gap:14px;align-items:center;margin-top:20px;padding-top:16px;border-top:2px solid var(--gold);font:700 15px/1.4 Nunito,sans-serif}.cap b{flex:none;width:58px;height:58px;display:grid;place-items:center;border-radius:50%;background:var(--rose);color:#ffe3a3;font:700 32px Righteous,system-ui,sans-serif;border:3px solid var(--gold)}
+#vow{background:#2f1e57;border:3px solid var(--gold);border-radius:18px;padding:clamp(20px,5vw,34px);text-align:center;display:grid;gap:16px;justify-items:center}#vow h2{font-size:clamp(23px,5vw,30px)}
+#wave{width:100%;height:auto;background:#120a28;border:2px solid var(--gold);border-radius:12px;display:block}#vow label{display:grid;grid-template-columns:92px 1fr 26px;gap:12px;align-items:center;width:100%;font-weight:700;text-align:left}#vow input{width:100%;height:44px;accent-color:#ff7fae}#vow output{font:26px Righteous,sans-serif;color:#ffe3a3;text-align:right}
+#slots,#tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:7px}#slots span{width:clamp(28px,8.500vw,46px);height:56px;display:grid;place-items:center;border-bottom:3px solid var(--gold);font:700 28px Righteous,system-ui,sans-serif;color:#ffe3a3}
+#tiles{gap:5px}#tiles button{width:44px;height:52px;padding:0;border-radius:10px;font:700 25px Righteous,system-ui,sans-serif}#tiles button:disabled{opacity:.25}
+#tray em{font:700 15px Righteous,system-ui,sans-serif;color:#ffe3a3}
+</style>
+<dialog id="enter" aria-labelledby="et"><div id="in"><svg viewBox="0 0 130 170" aria-hidden="true"><path d="M6 166V68Q6 6 65 6t59 62v98z" fill="url(#gd)"/><path d="M17 166V70q0-52 48-52t48 52v96z" fill="#b8406c"/><path d="M41 166V26M65 166V18M89 166V26" stroke="#93305a" stroke-width="3"/><rect x="34" y="60" width="62" height="34" rx="8" fill="#fbe5a8"/><text x="65" y="85" text-anchor="middle" font-family="Righteous,sans-serif" font-size="21" fill="#2d2450">404</text><circle cx="98" cy="118" r="7" fill="#fbe5a8"/></svg><h2 id="et">Room not found. Lucky you.</h2><p>This cabin isn’t on any map. Someone has been sending messages here anyway. Find all nine, then tune in the last one.</p><div class="row"><button class="main" id="go">Unlock with music</button><button id="quiet">Enter quietly</button></div></div></dialog>
+<dialog id="dlg" aria-labelledby="ttl">
+  <div id="sealed"><button id="seal" aria-label="Break the wax seal"><img src="envelope.webp" alt=""></button><p id="front"></p><div class="row"><button class="main" id="brk">Break the seal</button><button id="later">Save it for later</button></div></div>
+  <article id="paper" hidden><h2 id="ttl" tabindex="-1"></h2><div id="body"></div><button class="main" id="close">Tuck it away</button></article>
+</dialog>
+
+<dialog id="lock" aria-labelledby="lt"><div id="vow"><h2 id="lt">A signal, very faint</h2><p id="lm" aria-live="polite">Move the sliders until your pink wave matches the blue one.</p><svg id="wave" viewBox="0 0 440 150" role="img" aria-label="Two signal waves"><path d="M0 75h440M110 0v150M220 0v150M330 0v150" stroke="#3a2a68"/><path id="wa" fill="none" stroke="#6fe3ff" stroke-width="7" opacity=".55"/><path id="wb" fill="none" stroke="#ff86b4" stroke-width="3"/></svg><label>Pitch<input type="range" min="0" max="9" step="1" id="t0"><output id="t0o"></output></label><label>Static<input type="range" min="0" max="9" step="1" id="t1"><output id="t1o"></output></label><label>Strength<input type="range" min="0" max="9" step="1" id="t2"><output id="t2o"></output></label><div class="row"><button class="main" id="try">Lock the signal</button><button id="leave">Step away</button></div></div></dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i),P=(...a)=>a.map(t=>`<p>${t}</p>`).join('');
+const gifts=['The one with the rings','The little blue one','Nowhere. I like it here.'];
+const L={
+ pillow:{t:'Open before our first date',s:'You move the pillow. There’s a transmission printed on real paper.',c:'Even astronauts need a nap. Check where somebody rested her head.',b:P('Hello, traveler.','You’ve just boarded a ship that isn’t on any chart. Good. Nobody can call you here.','Your date is wrapped and waiting in the cargo bay. Before you launch, dim the lights and find something warm to drink. The machine makes excellent cocoa.','I’ve sent nine messages to this cabin. I hope at least one of them gets to you in time.')},
+ suit:{t:'For your first spacewalk',s:'The visor slides up. Nobody’s inside. The glove, however, is holding your mail.',c:'It’s standing very still for somebody so well dressed.',b:P('<b>Check your oxygen.</b> You’ll forget to breathe around page sixty.','<b>Check your tether.</b> You’re going to want to float off with one of the characters. You know which one.','<b>Check the heart on the chest.</b> It’s only a patch, but I sewed it on for luck.')},
+ cocoa:{t:'How you take your cocoa',s:'Ding! One cocoa, and one letter, slightly warm.',c:'Something in here is always hot, sweet and ready to serve.',b:P('Extra marshmallows. Too hot at first, and then you forget about it until it’s cold.','I’m not spying. I just know.','The machine will ask if you want another. Say yes. It’s going to be a long night, and a good one.')},
+ console:{t:'If you can read this, I’m getting closer',s:'The panel hums, and a message prints itself.',c:'So many buttons. One of them has been trying to get your attention.',b:P('There’s a tenth message. It keeps breaking up, and I don’t think it’s the distance.','Three controls bring a signal in: <b>pitch, static and strength.</b>','Every signal has an address. You already know this one. <b>You walked right through it to get here.</b>')},
+ hatch:{t:'Open when you want to run away',s:'The little door swings open. Someone stored a letter instead of supplies.',c:'Small, round, and locked with a wheel. Have a look up high.',b:P('Fuel is full. The course is up to you. Where should we go?')+`<div class="pick">${gifts.map(x=>`<button aria-pressed="false">${x}</button>`).join('')}</div>`+P('I’d follow you to any of them. I sort of already have.')},
+ plant:{t:'The last garden for a million miles',s:'The glass lifts, and there’s a letter among the flowers.',c:'The only thing on this ship that needs watering.',b:P('They said nothing would grow out here. So somebody planted it anyway, and talked to it every night.','That’s most of what love is, I think. Showing up with a watering can when nobody’s sure it will work.','Please water it before you go. It likes being told about your book.')},
+ cat:{t:'Open when you’ve lost all sense of gravity',s:'The cat drifts to one side. It was napping on your letter. In mid-air.',c:'Look up. Someone has given up on beds altogether.',b:P('You’ve been reading for hours, haven’t you? Your tea is floating. Your feet are, too.','I won’t tell anyone.','(The cat would like it known that it has always been able to do this.)')},
+ robot:{t:'Error report',s:'A little door pops open. Beep. He’s been saving this for you.',c:'He’s small, polite, and keeps things close to his heart.',b:P('BEEP. I SEARCHED FOR THE SENDER. RESULT: <b>404, ROOM NOT FOUND.</b>','I SEARCHED AGAIN. SAME ANSWER. <b>FOUR. ZERO. FOUR.</b> I THINK THE ERROR IS THE ADDRESS.','ALSO: YOUR HEART RATE WENT UP IN CHAPTER NINE. I WAS NOT WORRIED. I ONLY CHECKED SIX TIMES.')},
+ disco:{t:'A note from Disco',s:'Disco spins, points both fingers at you, and moonwalks off your envelope.',c:'Find the one crew member who never stops moving.',b:P('GREETINGS! i am DISCO. i am green. i am the best dancer on this ship and also on nine planets','i do not know how to read but the robot does the voices','my favorite part is when they hold hands. i screamed. the cat floated away','when the story is too sad you come stand on my floor and we dance till it is not')},
+ holo:{t:'Open when you’ve finished me',c:'',b:''}
+};
+const G={'The one with the rings':'We did go to the one with the rings, by the way. You were right about the view.','The little blue one':'We did go to the little blue one, by the way. It was raining. You loved it.','Nowhere. I like it here.':'You never did want to go anywhere. We stayed right here, and it was perfect.'};
+const end=()=>P('There you are. I can hear you perfectly now.','You’ve been wondering who I am. Who else would know about the marshmallows? Who else would know which character you’d float off with?','It’s me. I’m you, one book from now.',G[S.pick]||'You never told me where to go. It’s all right. I already know what you’ll pick.','I remember sitting where you’re sitting. I didn’t want it to end, either. So I’m sending this back to say that it doesn’t. You get to keep all of it.','Hang on to the key to 404. There’s a whole hallway of other rooms, and I won’t spoil a thing.','See you soon,<br>You<br><br>P.S. Disco says hi.');
+const ks=Object.keys(L),hid=ks.slice(0,9);
+const fun={
+ window:['Hold on to something. You’re going very, very fast.','Another jump! The planet looks a little dizzy.'],
+ lantern:['The lamp goes out. Now it’s just you and the stars.','The little planet lights up again.'],
+};
+const grooves=['Disco does the robot. The robot is flattered.','Disco adds a spin. Nobody asked, but everybody needed it.','Disco points at the ceiling, then the floor, then you.','That was his signature move. He has forty of them.'];
+let S={f:{},pick:'',open:false},open=new Set,cur='',hinted='',n={},dance=0;
+try{const s=JSON.parse(localStorage.getItem('room-404:'+INN.id));if(s&&s.f){ks.forEach(k=>{if(k in s.f)S.f[k]=s.f[k]?1:0});S.pick=gifts.includes(s.pick)?s.pick:'';S.open=!!s.open}}catch(e){}
+const save=()=>{try{localStorage.setItem('room-404:'+INN.id,JSON.stringify(S))}catch(e){}};
+const obj=k=>document.querySelector(`[data-k=${k}]`),say=t=>$('say').textContent=t,has=k=>k in S.f,readN=()=>hid.filter(k=>S.f[k]).length,room=$('room');
+
+{
+ let d='',f='';for(let i=0;i<14;i++){const x=(i*173+60)%960,y=430+(i*61)%170;d+=`<use class="dust" style="--t:${9+i%5*2}s;--d:-${i*1.7}s" href="#st" x="${x}" y="${y}" width="${5+i%3*2}" height="${5+i%3*2}" opacity=".9"/>`;f+=`<g transform="translate(${(i*211+90)%940} ${200+(i*97)%350})"><g class="bob ${i%2?'b2':'b3'}"><circle class="tw ${i%3?'b3':''}" r="20" fill="url(#gl)"/><circle r="3" fill="#fff3c9"/></g></g>`}$('dust').innerHTML=d;$('fly').innerHTML=f}
+
+/* music: an original slow synth piece, made live in the browser */
+let ac,out,on=false,timer,step=0,next=0;
+const hz=m=>440*2**((m-69)/12);
+function tone(m,t,d,v,type='sine',a=.012){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=hz(m);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(out);o.start(t);o.stop(t+d+.05)}
+function pad(m,t,d,v){[-5,5].forEach(c=>{const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=hz(m);o.detune.value=c;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+d*.45);g.gain.linearRampToValueAtTime(0,t+d);o.connect(g).connect(out);o.start(t);o.stop(t+d+.05)})}
+const bars=[[45,60,64,71],[41,57,60,64],[48,60,64,67],[43,59,62,69],[45,60,64,71],[41,57,60,67],[38,57,60,65],[43,59,62,67]];
+const tune=[76,0,0,0,79,0,0,0, 72,0,0,0,0,0,71,0, 72,0,0,74,0,0,76,0, 74,0,0,0,0,0,0,0, 76,0,0,0,83,0,0,81, 79,0,0,0,76,0,0,0, 77,0,0,76,0,0,72,0, 74,0,0,0,71,0,0,0];
+function beat(s,t){const b=bars[(s>>3)%8],i=s%8;
+ if(!i){pad(b[0]-12,t,3.2,.07);pad(b[1],t,3.2,.02);pad(b[2],t,3.2,.02);pad(b[3],t,3.2,.016)}
+ tone(b[[1,2,3,2,1,3,2,3][i]]+(i%4===3?24:12),t,.5,.022,'square',.006);tone(b[0],t,.34,i%4?.02:.06,'triangle');
+ const m=tune[s%64];if(m){tone(m,t,1.9,.05,'sine',.05);tone(m,t+.02,1.4,.012,'triangle')}
+ if(s%32===30)[84,88,91,95,100].forEach((x,j)=>tone(x,t+j*.06,.9,.012))}
+/* Disco's own groove */
+function boogie(){if(!on||!ac)return;const T=ac.currentTime+.05,q=.24;
+ for(let i=0;i<16;i++){const t=T+i*q;if(i%2===0)tone(33,t,.18,.22,'sine',.004);else tone(110,t,.05,.012,'square',.002);
+  tone([45,57,45,57,41,53,41,53,48,60,48,60,43,55,43,55][i],t,.2,.05,'sawtooth',.006);if(i%4===2)[0,4,7].forEach(d=>tone([69,65,72,67][i>>2]+d,t,.16,.022,'square',.004))}}
+function start(){
+ if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ac=new A;out=ac.createGain();out.gain.value=.85;const d=ac.createDelay(1),fb=ac.createGain();d.delayTime.value=.36;fb.gain.value=.34;out.connect(ac.destination);out.connect(d);d.connect(fb).connect(d);fb.connect(ac.destination)}
+ on=true;ac.resume().catch(()=>{});next=ac.currentTime+.1;clearInterval(timer);timer=setInterval(()=>{if(ac.state!=='running')return;if(next<ac.currentTime)next=ac.currentTime+.05;while(next<ac.currentTime+.4){beat(step++,next);next+=.40}},100);lab()}
+function stop(){on=false;clearInterval(timer);ac&&ac.suspend();lab()}
+const lab=()=>{$('music').textContent='Music: '+(on?'on':'off');$('music').setAttribute('aria-pressed',on)};
+const fx=(...a)=>{if(on&&ac)a.forEach((m,i)=>tone(m,ac.currentTime+i*.08,1.2,.07))};
+$('music').onclick=()=>on?stop():start();
+document.addEventListener('visibilitychange',()=>{if(on)document.hidden?ac.suspend():ac.resume()});
+
+const key=`url("data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#2d2450" stroke-width="7"><path d="M4 4l22 22M10 10l-5 6M16 16l-5 6"/><circle cx="32" cy="32" r="7"/></g><g stroke="#f7cf73" stroke-width="3.6"><path d="M4 4l22 22M10 10l-5 6M16 16l-5 6"/><circle cx="32" cy="32" r="7"/></g></svg>')}") 3 3, pointer`;
+document.documentElement.style.setProperty('--k',key);
+
+function draw(){
+ $('tray').innerHTML=ks.map(k=>{const h=has(k);return `<button data-l="${k}" ${h?'':'disabled'}><svg viewBox="0 0 64 44" aria-hidden="true"><use href="#env"/></svg>${h?L[k].t:k==='holo'?'Signal too weak':'Still hidden'}${h&&!S.f[k]?'<small>Sealed</small>':''}</button>`}).join('');
+ hid.forEach(k=>{obj(k).classList.toggle('open',has(k)||open.has(k));obj(k).classList.toggle('read',has(k))});
+ obj('holo').classList.toggle('open',S.open);obj('holo').classList.toggle('read',has('holo'));room.classList.toggle('wide',S.open);
+}
+function letter(k){
+ cur=k;const r=S.f[k];$('front').textContent=$('ttl').textContent=L[k].t;$('body').innerHTML=k==='holo'?end():L[k].b;
+ const bs=$('body').querySelectorAll('.pick button');bs.forEach(b=>{b.setAttribute('aria-pressed',b.textContent===S.pick);b.onclick=()=>{S.pick=b.textContent;save();fx(86,90,93);bs.forEach(x=>x.setAttribute('aria-pressed',x===b))}});
+ $('sealed').hidden=!!r;$('paper').hidden=!r;$('dlg').showModal();
+}
+const left=()=>{const m=9-readN();return `Read ${m} more ${m===1?'letter':'letters'} to boost the signal.`};
+function touch(k){
+ const o=obj(k);o.classList.remove('hint');
+ if(fun[k]){const i=n[k]=(n[k]||0)+1;say(fun[k][(i-1)%fun[k].length]);
+  if(k==='lantern'){room.classList.toggle('dim');fx(74,69,66)}
+  if(k==='window'){room.classList.remove('shoot');void room.getBoundingClientRect();room.classList.add('shoot');clearTimeout(wt);wt=setTimeout(()=>room.classList.remove('shoot'),3200);fx(52,59,64,71,76,83)}
+  return}
+ if(k==='holo'){if(S.open){letter('holo');return}fx(45);if(readN()<9){say('The projector flickers. The signal is too weak. '+left());return}drawWave();$('lm').textContent='Move the sliders until your pink wave matches the blue one.';$('lock').showModal();return}
+ if(k==='disco'){groove();if(has(k)){say(grooves[dance++%grooves.length]);return}}
+ if(has(k)){say(S.f[k]?'You already found this one. It is with your letters below.':'You already took this envelope. It is below, still sealed.');return}
+ if(open.has(k)){letter(k);return}
+ open.add(k);draw();fx(78,81,86);say(L[k].s+' Click it to pick it up.');
+}
+let gt,wt;
+function groove(){room.classList.remove('dance');void room.getBoundingClientRect();room.classList.add('dance');boogie();clearTimeout(gt);gt=setTimeout(()=>room.classList.remove('dance'),4000)}
+const T=['t0','t1','t2'].map($),val=()=>T.map(x=>+x.value);[8,7,1].forEach((v,i)=>T[i].value=v);
+const wave=(p,n,a)=>{let d='';for(let x=0;x<=440;x+=2){const j=n*2.6*Math.sin(x*1.9+n)*Math.sin(x*.77);d+=(x?'L':'M')+x+' '+(75-(a*7*Math.sin(x/440*Math.PI*2*(p*.75+.5))+j)).toFixed(1)}return d};
+function drawWave(){const v=val();$('wa').setAttribute('d',wave(4,0,4));$('wb').setAttribute('d',wave(...v));T.forEach((x,i)=>$('t'+i+'o').textContent=v[i])}
+T.forEach((x,i)=>x.oninput=()=>{drawWave();fx([60,48,67][i]+ +x.value*2)});
+$('leave').onclick=()=>$('lock').close();
+$('try').onclick=()=>{const v=val();
+ if(v.join('')==='404'){S.open=true;S.f.holo=0;save();draw();$('lock').close();fx(72,76,79,83,88,91,95);say('Signal locked. A rose made of light blooms over the table, and there’s a letter inside it.');letter('holo');return}
+ fx(50,49);const n=v.filter((x,i)=>x===[4,0,4][i]).length;$('lm').textContent=n===2?'So close! Two of the three are right.':n===1?'Better. One of the three is right.':'Only hiss. Think about where you are.'};
+document.querySelectorAll('.o').forEach(o=>{const f=()=>touch(o.dataset.k);o.onclick=f;o.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}});
+$('seal').onclick=$('brk').onclick=()=>{S.f[cur]=1;hinted='';save();if(cur==='holo')INN.done('404');draw();fx(74,81,86,90);$('sealed').hidden=true;$('paper').hidden=false;$('ttl').focus()};
+$('later').onclick=()=>{S.f[cur]=0;hinted='';save();draw();$('dlg').close()};
+$('close').onclick=()=>$('dlg').close();
+$('dlg').addEventListener('close',()=>{
+ if(!has(cur))return;if(!S.f[cur]){say('Saved, still sealed. It is waiting with your letters below.');return}
+ if(S.f.holo&&readN()===9){say('Your voyage is complete. Come back and read your messages any time.');return}
+ const h=hid.filter(k=>!has(k)).length,u=9-h-readN();
+ say(h?`Message received. ${h} more ${h===1?'letter':'letters'} to find.`:u?`You have found all nine. ${u} still sealed.`:'All nine messages received. The table in the middle is picking something up.');
+});
+function glow(o){o.classList.remove('hint');void o.getBoundingClientRect();o.classList.add('hint');const r=o.getBoundingClientRect(),v=$('view'),w=v.getBoundingClientRect();v.scrollBy({left:r.left+r.width/2-w.left-w.width/2,behavior:'smooth'})}
+$('clue').onclick=()=>{
+ const k=hid.find(x=>!has(x));
+ if(k){if(open.has(k)){say('That envelope is right there. Click it to pick it up.');glow(obj(k))}else if(hinted===k){say('Look closely. Something in the room is shimmering.');glow(obj(k))}else{hinted=k;say(L[k].c+' (Ask again and I will show you.)')}return}
+ if(readN()<9){say('Everything is found. Open the sealed letters below when you are ready.');return}
+ if(S.f.holo){say('You have found everything. Disco is throwing you a party.');return}
+ if(hinted==='holo'){say('Click the round table, then set the sliders to 4, 0 and 4. It’s your room number.');glow(obj('holo'));return}
+ hinted='holo';say('Read the messages from the control panel and the robot again. The signal’s address is on your door. (Ask again for the answer.)')};
+$('tray').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled)letter(b.dataset.l)};
+$('reset').onclick=()=>{S={f:{},pick:'',open:false};open.clear();hinted='';n={};[8,7,1].forEach((v,i)=>T[i].value=v);save();draw();room.classList.remove('dim');say('The ship resets. Everything is hidden once more.');$('clue').scrollIntoView({block:'center'})};
+$('go').onclick=()=>{start();$('enter').close();fx(74,78,81,86,90)};
+$('quiet').onclick=()=>$('enter').close();
+draw();$('enter').showModal();
+}
+</script>
+</body>
+</html>

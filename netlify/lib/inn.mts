@@ -16,6 +16,7 @@ export const ROOMS: Record<string, { name: string; editions: Record<string, { la
     spellshop: { label: "The Spellshop (chapter hunt)", url: "/inn/rose/stay-2.html" } } },
   "213": { name: "Do Not Disturb", editions: { any: { label: "Any thriller", url: "/inn/suite-213/" } } },
   "333": { name: "The Enchanted Attic", editions: { any: { label: "Any fantasy", url: "/inn/attic/" } } },
+  "404": { name: "The Stargazer Suite", editions: { any: { label: "Any sci-fi", url: "/inn/suite-404/" } } },
   "777": { name: "The Moonbound Suite", editions: { any: { label: "Any romantasy", url: "/inn/suite-777/" } } },
   "1313": { name: "The Locked Door", editions: { any: { label: "Any horror", url: "/inn/horror.html" } } },
 };
