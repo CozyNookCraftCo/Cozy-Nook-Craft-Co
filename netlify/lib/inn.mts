@@ -4,6 +4,7 @@
 //   guests/<id>            one record per guest, written only from the ledger
 //   ev/<guestId>/<ev id>   one record per check-in, visit or finished room (append only)
 import { getStore } from "@netlify/blobs";
+import { env } from "./hearts.mts";
 
 export type RoomRec = { unlocked: string; edition: string; book: string };
 export type Guest = { id: string; name: string; code: string; passport: string; since: string; rooms: Record<string, RoomRec> };
@@ -52,10 +53,27 @@ export async function removeGuest(id: string) {
   await store().delete(`guests/${id}`);
 }
 
+// The host passport: opens every room and version, for the owner to test with.
+// Its 4 numbers live only in the site's private settings (INN_HOST_CODE), never in this code.
+// It isn't a guest, so it never shows up in the ledger or its counts.
+export const HOST = "host";
+function hostGuest(n: string, c: string): Guest | null {
+  const code = String(env("INN_HOST_CODE") ?? "");
+  if (!/^\d{4}$/.test(code) || c !== code || n !== nameKey(env("INN_HOST_NAME") || "Sheri")) return null;
+  const since = "2026-12-31T20:00:00.000Z";
+  return { id: HOST, name: cleanName(env("INN_HOST_NAME") || "Sheri"), code, passport: "HOST", since,
+    rooms: Object.fromEntries(Object.keys(ROOMS).map(k => [k, { unlocked: since, edition: "any", book: "" }])) };
+}
+// Extra keys, so the host can open the other versions of a room too.
+export const hostExtras = () => Object.entries(ROOMS).flatMap(([room, r]) => Object.entries(r.editions)
+  .filter(([k]) => k !== "any").map(([, v]) => ({ room, name: `${r.name}: ${v.label}`, open: true, visits: 0, done: null, url: v.url, extra: true })));
+
 // A guest needs both their first name and their 4 numbers.
 export async function findGuest(name: unknown, code: unknown): Promise<Guest | null> {
   const n = nameKey(name), c = String(code ?? "").replace(/\D/g, "");
   if (!n || c.length !== 4) return null;
+  const host = hostGuest(n, c);
+  if (host) return host;
   return (await allGuests()).find(g => g.code === c && nameKey(g.name) === n) ?? null;
 }
 export function freeCode(guests: Guest[]) {

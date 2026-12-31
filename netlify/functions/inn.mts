@@ -1,7 +1,7 @@
 // Passport check-in: POST /api/inn { name, code, action: "checkin" | "visit" | "done", room? }
 import type { Config } from "@netlify/functions";
 import { json } from "../lib/hearts.mts";
-import { addEvent, eventsFor, findGuest, roomStates } from "../lib/inn.mts";
+import { HOST, addEvent, eventsFor, findGuest, hostExtras, roomStates } from "../lib/inn.mts";
 
 export default async (req: Request) => {
   let b: any;
@@ -17,7 +17,7 @@ export default async (req: Request) => {
     } else await addEvent(g.id, "checkin");
     // The guest never sees the book title or anything else from the ledger.
     const rooms = roomStates(g, await eventsFor(g.id)).map(({ room, name, open, visits, done, url }) => ({ room, name, open, visits, done, url }));
-    return json({ guest: { id: g.id, name: g.name, code: g.code, passport: g.passport, since: g.since }, rooms });
+    return json({ guest: { id: g.id, name: g.name, code: g.code, passport: g.passport, since: g.since }, rooms: g.id === HOST ? [...rooms, ...hostExtras()] : rooms });
   } catch (e) {
     console.error("inn check-in failed", e);
     return json({ error: "The front desk is having a moment. Please try again." }, 500);

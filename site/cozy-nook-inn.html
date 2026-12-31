@@ -88,7 +88,7 @@ $('bell').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('b
 const api=(who,action,room)=>fetch('/api/inn',{method:'POST',keepalive:true,headers:{'content-type':'application/json'},body:JSON.stringify({name:who.name,code:who.code,action,room})}).then(async r=>{const j=await r.json().catch(()=>({}));if(r.status===429)throw new Error('That was a lot of tries! Please wait a minute, then check in again.');if(!r.ok)throw new Error(j.error||'The front desk is having a moment. Please try again.');return j});
 function show(){
  $('gn').textContent=me.name;$('gp').textContent=me.passport;$('gc').textContent=me.code;$('gs').textContent=new Date(me.since).toLocaleDateString(undefined,{month:'long',year:'numeric'});$('gz').textContent='COZY<NOOK<INN<<'+me.name.toUpperCase().replace(/[^A-Z]/g,'<').slice(0,12)+'<<<'+me.passport;
- $('st').replaceChildren(...rooms.map(x=>{const b=el('span');b.append(el('b','',x.room),el('i','',!x.open?'Locked':x.done?'Stayed '+day(x.done):x.name));if(x.done)b.setAttribute('aria-pressed','true');return b}));
+ $('st').replaceChildren(...rooms.filter(x=>!x.extra).map(x=>{const b=el('span');b.append(el('b','',x.room),el('i','',!x.open?'Locked':x.done?'Stayed '+day(x.done):x.name));if(x.done)b.setAttribute('aria-pressed','true');return b}));
  $('keys').replaceChildren(...rooms.map(x=>{if(!x.open){const s=el('div','no');s.append(el('b','',x.room),x.name,el('small','','Locked'));return s}
   const a=el('a');a.href=x.url;a.append(el('b','',x.room),x.name,el('small','',x.visits?'Go back in':'Enter your room'));a.onclick=()=>{api(me,'visit',x.room).catch(()=>{})};return a}));
  rooms.forEach(x=>{const k=$('k'+x.room);if(k)k.classList.toggle('gone',x.open)});
