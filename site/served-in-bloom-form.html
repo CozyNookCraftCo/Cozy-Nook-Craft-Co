@@ -12,14 +12,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Served in Bloom Form | Cozy Nook Craft Co.</title>
-<meta name="description" content="Pick the shape and flower colors for your Served in Bloom serving board.">
+<meta name="description" content="Pick the shapes and flower colors for your Served in Bloom serving boards.">
 <link rel="canonical" href="https://cozynookcraftco.com/served-in-bloom-form.html">
 <meta name="robots" content="noindex, follow">
 <meta name="theme-color" content="#F8D9DE">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Cozy Nook Craft Co.">
 <meta property="og:title" content="Served in Bloom Form | Cozy Nook Craft Co.">
-<meta property="og:description" content="Pick the shape and flower colors for your Served in Bloom serving board.">
+<meta property="og:description" content="Pick the shapes and flower colors for your Served in Bloom serving boards.">
 <meta property="og:url" content="https://cozynookcraftco.com/served-in-bloom-form.html">
 <meta property="og:image" content="https://cozynookcraftco.com/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -28,7 +28,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Served in Bloom Form | Cozy Nook Craft Co.">
-<meta name="twitter:description" content="Pick the shape and flower colors for your Served in Bloom serving board.">
+<meta name="twitter:description" content="Pick the shapes and flower colors for your Served in Bloom serving boards.">
 <meta name="twitter:image" content="https://cozynookcraftco.com/og-image.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -621,7 +621,7 @@
   </svg>
   <span class="eyebrow">Cozy Nook Craft Co.</span>
   <h1>Served in Bloom <span class="logo-accent">Form</span></h1>
-  <p>Pick your flower colors! Fill this out after you check out, so we can make your serving board just the way you&rsquo;d like it.</p>
+  <p>Pick your flower colors! Fill this out after you check out, so we can make each serving board just the way you&rsquo;d like it.</p>
 </div>
 
 <style>
@@ -643,6 +643,10 @@
   .bf-err{color:#A33B4E; margin:14px 0 0;}
   .bf-sizes label:has(input:checked){border-color:var(--rose-deep); background:var(--blush);}
   .bf-sizes label{line-height:1.35;} .bf-sizes input{flex:none;}
+  .sb-qty{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+  .bf select{width:100%; min-height:48px; font:inherit; font-size:16px; color:var(--ink); background:#fff; border:1px solid var(--line); border-radius:10px; padding:10px 14px;}
+  .bf select:focus-visible{outline:2px solid var(--rose-deep); outline-offset:1px;}
+  .sb-custom{margin-top:10px;} .sb-custom[hidden]{display:none;}
   .bf-done{text-align:center;} .bf-done h2{margin-bottom:10px;}
   @media (max-width:520px){ .bf{padding:26px 20px;} }
 </style>
@@ -654,20 +658,13 @@
       <div class="bf-field"><label class="bf-l" for="bfName">Name on your order</label><input type="text" id="bfName" name="name" autocomplete="name" maxlength="80" required></div>
       <div class="bf-field"><label class="bf-l" for="bfEmail">Email</label><input type="email" id="bfEmail" name="email" autocomplete="email" required></div>
       <div class="bf-field"><label class="bf-l" for="bfOrder">Order number <span class="bf-opt">(optional)</span></label><input type="text" id="bfOrder" name="order-number" maxlength="30"></div>
-      <fieldset class="bf-field"><legend>Which shape did you order?</legend>
-        <div class="bf-sizes">
-          <label><input type="radio" name="shape" value="Square" required><span>Square</span></label>
-          <label><input type="radio" name="shape" value="Circle" required><span>Circle</span></label>
+      <fieldset class="bf-field"><legend>How many of each shape did you order?</legend>
+        <div class="sb-qty">
+          <div><label class="bf-l" for="sbSquare">Square</label><select id="sbSquare" name="square-boards"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div>
+          <div><label class="bf-l" for="sbCircle">Circle</label><select id="sbCircle" name="circle-boards"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div>
         </div></fieldset>
-      <fieldset class="bf-field"><legend>Which flower colors would you like?</legend>
-        <div class="bf-sizes">
-          <label><input type="radio" name="flower-colors" value="Pinks &amp; reds" required><span>Pinks &amp; reds</span></label>
-          <label><input type="radio" name="flower-colors" value="Purples &amp; lavender" required><span>Purples &amp; lavender</span></label>
-          <label><input type="radio" name="flower-colors" value="Blues &amp; white" required><span>Blues &amp; white</span></label>
-          <label><input type="radio" name="flower-colors" value="Whites &amp; greens" required><span>Whites &amp; greens</span></label>
-          <label><input type="radio" name="flower-colors" value="Custom" required><span>Custom</span></label>
-        </div></fieldset>
-      <div class="bf-field" id="sbCustomWrap"><label class="bf-l" for="sbCustom">What colors would you like?</label><p class="bf-hint" id="sbCustomH">Tell us the colors you love, or what you&rsquo;re matching.</p><input type="text" id="sbCustom" name="custom-colors" aria-describedby="sbCustomH" maxlength="150"></div>
+      <div id="sbBoards" aria-live="polite"></div>
+      <input type="hidden" name="flower-colors" id="sbColors">
       <div class="bf-field"><label class="bf-l" for="bfNotes">Anything else? <span class="bf-opt">(optional)</span></label><textarea id="bfNotes" name="notes" maxlength="1000"></textarea></div>
       <button type="submit" class="bf-send" id="bfSend">Send my board choices</button>
       <p class="bf-err" id="bfErr" role="alert" hidden>That didn&rsquo;t go through. Please try again, or email your details to <a href="mailto:CozyNookCraftCo@yahoo.com?subject=Served%20in%20Bloom%20Form">CozyNookCraftCo@yahoo.com</a>.</p>
@@ -681,11 +678,39 @@
 <script>
 (function(){
   var f=document.getElementById('bearForm'), b=document.getElementById('bfSend'), err=document.getElementById('bfErr'), done=document.getElementById('bfDone');
-  function sync(){
-    var c=f.querySelector('input[name="flower-colors"]:checked'), o=!!c && c.value==='Custom', x=document.getElementById('sbCustom');
-    document.getElementById('sbCustomWrap').hidden=!o; x.disabled=!o; x.required=o;
+  var COLORS=['Pinks & reds','Purples & lavender','Blues & white','Whites & greens','Custom'];
+  var sq=document.getElementById('sbSquare'), ci=document.getElementById('sbCircle'), box=document.getElementById('sbBoards'), out=document.getElementById('sbColors');
+  function el(t,c,x){ var e=document.createElement(t); if(c) e.className=c; if(x) e.textContent=x; return e; }
+  function makeBoard(shape,i){
+    var id='sb'+shape+i, d=el('div','bf-field'), l=el('label','bf-l'), s=el('select'), w=el('div','sb-custom'), cl=el('label','bf-l','What colors would you like?'), x=el('input');
+    d.dataset.shape=shape; l.htmlFor=s.id=id; s.required=true;
+    var first=el('option','','Choose flower colors'); first.value=''; s.appendChild(first);
+    COLORS.forEach(function(c){ s.appendChild(el('option','',c)); });
+    x.type='text'; x.id=cl.htmlFor=id+'c'; x.maxLength=150; x.disabled=true; w.hidden=true;
+    w.appendChild(cl); w.appendChild(x);
+    d.appendChild(l); d.appendChild(s); d.appendChild(w); return d;
   }
-  f.addEventListener('change',sync); sync();
+  // One color picker per board; choices already made are kept when a quantity changes.
+  function setCount(shape,n){
+    var have=box.querySelectorAll('[data-shape="'+shape+'"]'), i;
+    for(i=have.length-1;i>=n;i--) have[i].remove();
+    for(i=have.length;i<n;i++){ var d=makeBoard(shape,i+1); if(shape==='Square') box.insertBefore(d,box.querySelector('[data-shape="Circle"]')); else box.appendChild(d); }
+    Array.prototype.forEach.call(box.querySelectorAll('[data-shape="'+shape+'"]'),function(d,k){ d.querySelector('label').textContent=shape+' board'+(n>1?' '+(k+1):'')+': flower colors'; });
+  }
+  var busy=false; // removing a box that is being typed in fires "change" again
+  function sync(){
+    if(busy) return; busy=true;
+    setCount('Square',+sq.value); setCount('Circle',+ci.value); busy=false;
+    sq.setCustomValidity(+sq.value+ +ci.value ? '' : 'Please choose how many boards you ordered.');
+    var lines=[];
+    Array.prototype.forEach.call(box.children,function(d){
+      var s=d.querySelector('select'), w=d.querySelector('.sb-custom'), x=w.querySelector('input'), o=s.value==='Custom';
+      w.hidden=!o; x.disabled=!o; x.required=o;
+      lines.push(d.querySelector('label').textContent.replace(': flower colors','')+': '+s.value+(o?' ('+x.value.trim()+')':''));
+    });
+    out.value=lines.join('; ');
+  }
+  f.addEventListener('change',sync); f.addEventListener('input',sync); sync();
   f.addEventListener('submit',function(e){
     e.preventDefault(); err.hidden=true; b.disabled=true; b.textContent='Sending…';
     fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()})
