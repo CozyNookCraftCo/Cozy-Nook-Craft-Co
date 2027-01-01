@@ -46,6 +46,7 @@
 
   .rm{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.rm div{border:1px dashed var(--line);border-radius:10px;padding:7px 6px;text-align:center;font-size:12.5px;line-height:1.3;color:var(--ink-soft)}.rm b{display:block;font-size:16px;font-weight:600}
   .rm .ready{border:1px solid var(--gold);background:#FFF6E6;color:var(--ink)}.rm .seen{border:1px solid var(--rose);background:var(--blush);color:var(--ink)}.rm .done{border:1px solid var(--rose-deep);background:#A9576B;color:#fff}
+  .pr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;border-top:1px solid var(--line);padding:14px 0}.pr p{margin:2px 0;overflow-wrap:anywhere}.pr.sent{opacity:.65}
   .g{border-top:1px solid var(--line);padding:14px 0}.gh{display:grid;grid-template-columns:minmax(120px,1fr) minmax(0,3fr) auto;gap:14px;align-items:center}.gh strong{font-size:18px;display:block;overflow-wrap:anywhere}
   .ed{background:var(--paper);border-radius:12px;padding:12px 14px;margin-top:12px}.er{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.2fr) minmax(0,1.2fr) auto;gap:8px 12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.er input,.er select{width:100%}
   @media (max-width:760px){.gh{grid-template-columns:1fr auto}.rm{grid-column:1/-1;order:3;grid-template-columns:1fr 1fr}.er{grid-template-columns:1fr}}
@@ -57,6 +58,7 @@
 <header><h1>Cozy Nook Inn <span>&hearts;</span> ledger</h1><div class="row"><a class="muted" href="/cozy-nook-inn.html" target="_blank">See the front desk</a><button class="ghost small" id="lockBtn">Lock</button></div></header>
 <main>
 <div class="panel"><h2>Add a guest</h2><form class="row" id="add"><div><label for="nn">First name</label><input id="nn" maxlength="30" required></div><div><label for="nr">Room</label><select id="nr"></select></div><div><label for="nb">Book inside (only you see this)</label><input id="nb" maxlength="80"></div><button type="submit">Add guest</button></form><p id="am" aria-live="polite"></p></div>
+<div class="panel" id="pz" hidden><h2>Prizes from The Heart of the Inn</h2><div id="pzl"></div></div>
 <div class="panel"><div class="stats"><div><div class="big" id="n1">0</div><div class="muted">guests</div></div><div><div class="big" id="n2">0</div><div class="muted">rooms unlocked</div></div><div><div class="big" id="n3">0</div><div class="muted">rooms visited</div></div><div><div class="big" id="n4">0</div><div class="muted">rooms finished</div></div></div>
 <div class="row" style="justify-content:space-between"><h2>Guests</h2><input id="q" type="search" aria-label="Find a guest" placeholder="Find a name or code"></div><div id="list"></div></div>
 <div class="panel"><h2>Latest activity</h2><table><tbody id="log"></tbody></table></div>
@@ -78,10 +80,19 @@
  function draw(){
   if(!$('nr').options.length)D.rooms.forEach(function(r){r.editions.forEach(function(v){var o=el('option','',r.room+' '+r.name+(r.editions.length>1?': '+v.label:''));o.value=r.room+'|'+v.id;$('nr').append(o)})});
   var all=[];D.guests.forEach(function(g){g.rooms.forEach(function(x){if(x.open)all.push(x)})});$('n1').textContent=D.guests.length;$('n2').textContent=all.length;$('n3').textContent=all.filter(function(x){return x.visits}).length;$('n4').textContent=all.filter(function(x){return x.done}).length;
+  var pz=D.guests.filter(function(g){return g.prize}).sort(function(a,b){return !!a.prize.sent-!!b.prize.sent||(a.prize.at<b.prize.at?1:-1)});$('pz').hidden=!pz.length;$('pzl').replaceChildren.apply($('pzl'),pz.map(prize));
   var q=$('q').value.trim().toLowerCase(),l=D.guests.filter(function(g){return !q||g.name.toLowerCase().indexOf(q)>-1||g.code.indexOf(q)>-1});
   $('list').replaceChildren.apply($('list'),l.length?l.map(card):[el('p','muted',D.guests.length?'No guest matches that.':'No guests yet. Add your first one above.')]);
-  $('log').replaceChildren.apply($('log'),D.log.length?D.log.map(function(e){var r=D.rooms.filter(function(x){return x.room===e.room})[0],t=el('tr');t.append(el('td','',e.name+(e.type==='checkin'?' checked in':(e.type==='visit'?' entered':' finished')+' Room '+e.room+(r?', '+r.name:''))),el('td','muted',when(e.at)));return t}):[el('tr')]);
+  $('log').replaceChildren.apply($('log'),D.log.length?D.log.map(function(e){var r=D.rooms.filter(function(x){return x.room===e.room})[0],t=el('tr');t.append(el('td','',e.type==='prize'?e.name+' chose a prize in The Heart of the Inn':e.room==='heart'?e.name+' found The Heart of the Inn':e.name+(e.type==='checkin'?' checked in':(e.type==='visit'?' entered':' finished')+' Room '+e.room+(r?', '+r.name:''))),el('td','muted',when(e.at)));return t}):[el('tr')]);
  }
+ function prize(g){
+  var p=g.prize,c=el('div','pr'+(p.sent?' sent':'')),w=el('div'),a=el('div','row'),m=el('p');w.append(el('strong','',g.name+' (passport '+g.passport+')'),el('p','',p.name));
+  p.answers.forEach(function(x){if(x.value)w.append(el('p','muted',x.label+': '+x.value))});
+  if(p.note)w.append(el('p','muted','Note: '+p.note));
+  var e=el('a','',p.email);e.href='mailto:'+encodeURIComponent(p.email).replace('%40','@');m.className='muted';m.append('Email: ',e);w.append(m,el('p','muted','Send to: '+p.sendTo+'. Shipping is free.'),el('p','muted','Chosen '+when(p.at)+(p.sent?'. Marked sent '+when(p.sent)+'.':'.')));
+  var b=el('button','small'+(p.sent?' ghost':''),p.sent?'Not sent yet':'Mark sent');b.onclick=function(){run('sent',{id:g.id,undo:!!p.sent},p.sent?'Moved back':'Marked sent')};a.append(b);
+  if(!p.sent){var r=el('button','ghost small',wipe==='p'+g.id?'Yes, clear their choice':'Let them choose again');r.onclick=function(){if(wipe!=='p'+g.id){wipe='p'+g.id;draw();return}wipe='';run('rechoose',{id:g.id},g.name+' can choose again')};a.append(r)}
+  c.append(w,a);return c}
  function card(g){
   var c=el('div','g'),h=el('div','gh'),w=el('div');w.append(el('strong','',g.name),el('span','muted','Code '+g.code+' · Passport '+g.passport));var rm=el('div','rm');g.rooms.forEach(function(x){var s=st(x),d=el('div',s[0]);d.append(el('b','',x.room),s[1]);rm.append(d)});
   var b=el('button','ghost small',open===g.id?'Close':'Manage');b.onclick=function(){open=open===g.id?'':g.id;wipe='';draw()};h.append(w,rm,b);c.append(h);if(open!==g.id)return c;

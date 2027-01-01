@@ -1,7 +1,7 @@
 // Innkeeper's ledger: POST /api/inn-admin (header x-admin-key: same password as the Cozy Hearts admin)
 import type { Config } from "@netlify/functions";
 import { env, json, safeEqual } from "../lib/hearts.mts";
-import { ROOMS, addEvent, allGuests, cleanName, eventsFor, freeCode, guestById, removeGuest, roomStates, saveGuest } from "../lib/inn.mts";
+import { HEART, PRIZES, ROOMS, SEND, addEvent, allGuests, cleanName, dropPrize, eventsFor, freeCode, getPrize, guestById, removeGuest, roomStates, saveGuest, savePrize } from "../lib/inn.mts";
 
 const roomRec = (room: string, edition: unknown, book: unknown) => {
   if (!ROOMS[room]) throw new Error("Unknown room");
@@ -38,6 +38,12 @@ export default async (req: Request) => {
       case "lock": { const g = await guestById(b.id); delete g.rooms[room]; await saveGuest(g); break; }
       case "done": { const g = await guestById(b.id); if (g.rooms[room]) await addEvent(g.id, "done", room); break; }
       case "code": { const g = await guestById(b.id); g.code = freeCode(await allGuests()); await saveGuest(g); break; }
+      case "sent": {
+        const g = await guestById(b.id), p = await getPrize(g.id);
+        if (p) await savePrize(g.id, { ...p, sent: b.undo ? null : new Date().toISOString() });
+        break;
+      }
+      case "rechoose": { const g = await guestById(b.id); await dropPrize(g.id); break; }
       case "remove": { const g = await guestById(b.id); await removeGuest(g.id); break; }
       default: return json({ error: "Unknown action" }, 400);
     }
@@ -46,7 +52,11 @@ export default async (req: Request) => {
     const rows = await Promise.all(guests.map(async g => {
       const evs = await eventsFor(g.id);
       for (const e of evs) log.push({ name: g.name, ...e });
-      return { id: g.id, name: g.name, code: g.code, passport: g.passport, since: g.since, rooms: roomStates(g, evs) };
+      const p = await getPrize(g.id);
+      const prize = p && { ...p, name: PRIZES[p.prize]?.name ?? p.prize, sendTo: SEND[p.send] ?? p.send,
+        answers: Object.entries(PRIZES[p.prize]?.fields ?? {}).map(([k, label]) => ({ label, value: p.details[k] || "" })) };
+      if (p) log.push({ name: g.name, type: "prize", room: HEART.room, at: p.at });
+      return { id: g.id, name: g.name, code: g.code, passport: g.passport, since: g.since, rooms: roomStates(g, evs), prize };
     }));
     log.sort((x, y) => (x.at < y.at ? 1 : -1));
     const rooms = Object.entries(ROOMS).map(([id, r]) => ({ room: id, name: r.name, editions: Object.entries(r.editions).map(([k, v]) => ({ id: k, label: v.label })) }));
