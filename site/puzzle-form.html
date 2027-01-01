@@ -659,7 +659,7 @@
           <label><input type="radio" name="ordered" value="Puzzle ($35)" required><span>Puzzle ($35)</span></label>
           <label><input type="radio" name="ordered" value="Deluxe book nook ($59)" required><span>Deluxe book nook ($59)</span></label>
         </div></fieldset>
-      <fieldset class="bf-field"><legend>Which theme would you like?</legend>
+      <fieldset class="bf-field" id="pzThemeWrap"><legend>Which theme would you like?</legend>
         <div class="bf-sizes">
           <label><input type="radio" name="theme" value="Animals" required><span>Animals</span></label>
           <label><input type="radio" name="theme" value="Fantasy" required><span>Fantasy</span></label>
@@ -693,7 +693,9 @@
 (function(){
   var f=document.getElementById('bearForm'), b=document.getElementById('bfSend'), err=document.getElementById('bfErr'), done=document.getElementById('bfDone');
   function sync(){
-    var s=f.querySelector('input[name="theme"]:checked'), o=!!s && s.value==='Other', x=document.getElementById('pzOther');
+    var w=f.querySelector('input[name="ordered"]:checked'), dx=!!w && w.value.indexOf('Deluxe')===0, t=document.getElementById('pzThemeWrap');
+    t.hidden=dx; t.disabled=dx;
+    var s=f.querySelector('input[name="theme"]:checked'), o=!dx && !!s && s.value==='Other', x=document.getElementById('pzOther');
     document.getElementById('pzOtherWrap').hidden=!o; x.disabled=!o; x.required=o;
   }
   f.addEventListener('change',sync); sync();
