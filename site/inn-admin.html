@@ -94,10 +94,10 @@
   if(!p.sent){var r=el('button','ghost small',wipe==='p'+g.id?'Yes, clear their choice':'Let them choose again');r.onclick=function(){if(wipe!=='p'+g.id){wipe='p'+g.id;draw();return}wipe='';run('rechoose',{id:g.id},g.name+' can choose again')};a.append(r)}
   c.append(w,a);return c}
  function card(g){
-  var c=el('div','g'),h=el('div','gh'),w=el('div');w.append(el('strong','',g.name),el('span','muted','Code '+g.code+' · Passport '+g.passport));var rm=el('div','rm');g.rooms.forEach(function(x){var s=st(x),d=el('div',s[0]);d.append(el('b','',x.room),s[1]);rm.append(d)});
+  var c=el('div','g'),h=el('div','gh'),w=el('div');w.append(el('strong','',g.name),el('span','muted','Code '+g.code+' · Passport '+g.passport));var rm=el('div','rm');g.rooms.filter(function(x){return x.open||!x.byRequest}).forEach(function(x){var s=st(x),d=el('div',s[0]);d.append(el('b','',x.room),s[1]);rm.append(d)});
   var b=el('button','ghost small',open===g.id?'Close':'Manage');b.onclick=function(){open=open===g.id?'':g.id;wipe='';draw()};h.append(w,rm,b);c.append(h);if(open!==g.id)return c;
   var e=el('div','ed');g.rooms.forEach(function(x){
-   var r=el('div','er'),n=el('div');n.append(el('strong','',x.room+' '+x.name),el('div','muted',!x.open?'Locked':x.visits?'First in '+when(x.first)+'. Last in '+when(x.last)+'.':'Unlocked '+day(x.unlocked)));
+   var r=el('div','er'),n=el('div');n.append(el('strong','',x.room+' '+x.name+(x.byRequest?' (by request)':'')),el('div','muted',!x.open?'Locked':x.visits?'First in '+when(x.first)+'. Last in '+when(x.last)+'.':'Unlocked '+day(x.unlocked)));
    var s=el('select');s.setAttribute('aria-label','Version of Room '+x.room);opts(s,x.room,x.edition);var k=el('input');k.placeholder='Book inside';k.maxLength=80;k.value=x.book;k.setAttribute('aria-label','Book for Room '+x.room);
    var a=el('div','row'),u=el('button','small',x.open?'Save':'Unlock');u.onclick=function(){run('unlock',{id:g.id,room:x.room,edition:s.value,book:k.value},x.open?'Saved':'Room '+x.room+' is unlocked for '+g.name)};a.append(u);
    if(x.open&&!x.done){var f=el('button','ghost small','Mark finished');f.onclick=function(){run('done',{id:g.id,room:x.room},'Stamped')};a.append(f)}

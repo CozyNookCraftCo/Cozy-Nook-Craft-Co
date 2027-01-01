@@ -56,7 +56,7 @@ export default async (req: Request) => {
       const prize = p && { ...p, name: PRIZES[p.prize]?.name ?? p.prize, sendTo: SEND[p.send] ?? p.send,
         answers: Object.entries(PRIZES[p.prize]?.fields ?? {}).map(([k, label]) => ({ label, value: p.details[k] || "" })) };
       if (p) log.push({ name: g.name, type: "prize", room: HEART.room, at: p.at });
-      return { id: g.id, name: g.name, code: g.code, passport: g.passport, since: g.since, rooms: roomStates(g, evs), prize };
+      return { id: g.id, name: g.name, code: g.code, passport: g.passport, since: g.since, rooms: roomStates(g, evs, true), prize };
     }));
     log.sort((x, y) => (x.at < y.at ? 1 : -1));
     const rooms = Object.entries(ROOMS).map(([id, r]) => ({ room: id, name: r.name, editions: Object.entries(r.editions).map(([k, v]) => ({ id: k, label: v.label })) }));

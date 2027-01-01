@@ -12,15 +12,18 @@ export type Guest = { id: string; name: string; code: string; passport: string; 
 export type Ev = { type: "checkin" | "visit" | "done"; room: string; at: string };
 
 // Every room, and the versions of it a guest can be given.
-export const ROOMS: Record<string, { name: string; editions: Record<string, { label: string; url: string }> }> = {
+// "byRequest" rooms are tucked away: not on the key rack and not needed for the last door,
+// but still there for a guest whose ledger page has one unlocked.
+export const ROOMS: Record<string, { name: string; byRequest?: boolean; editions: Record<string, { label: string; url: string }> }> = {
   "101": { name: "The Rose Suite", editions: {
     any: { label: "Any romance", url: "/inn/rose/" },
     spellshop: { label: "The Spellshop (chapter hunt)", url: "/inn/rose/stay-2.html" } } },
   "213": { name: "Do Not Disturb", editions: { any: { label: "Any thriller", url: "/inn/suite-213/" } } },
-  "333": { name: "The Enchanted Attic", editions: { any: { label: "Any fantasy", url: "/inn/attic/" } } },
+  "221": { name: "The Curious Teashop", editions: { any: { label: "Any cozy mystery", url: "/inn/suite-221/" } } },
   "404": { name: "The Stargazer Suite", editions: { any: { label: "Any sci-fi", url: "/inn/suite-404/" } } },
   "777": { name: "The Moonbound Suite", editions: { any: { label: "Any romantasy", url: "/inn/suite-777/" } } },
   "1313": { name: "The Locked Door", editions: { any: { label: "Any horror", url: "/inn/suite-1313/" } } },
+  "333": { name: "The Enchanted Attic", byRequest: true, editions: { any: { label: "Any fantasy (by request)", url: "/inn/attic/" } } },
 };
 
 // The secret last room. It only opens once every room above has been finished.
@@ -82,7 +85,7 @@ export function readPrize(b: any): Prize {
   return { prize: String(b.prize), details, email, send, note: say(b.note, 300), at: new Date().toISOString(), sent: null };
 }
 // Open once every room is finished, and it stays open for anyone who already chose a prize.
-export const heartOpen = (g: Guest, evs: Ev[], prize: Prize | null) => g.id === HOST || !!prize || Object.keys(ROOMS).every(r => evs.some(e => e.type === "done" && e.room === r));
+export const heartOpen = (g: Guest, evs: Ev[], prize: Prize | null) => g.id === HOST || !!prize || Object.keys(ROOMS).filter(r => !ROOMS[r].byRequest).every(r => evs.some(e => e.type === "done" && e.room === r));
 
 // The host passport: opens every room and version, for the owner to test with.
 // Its 4 numbers live only in the site's private settings (INN_HOST_CODE), never in this code.
@@ -93,11 +96,11 @@ function hostGuest(n: string, c: string): Guest | null {
   if (!/^\d{4}$/.test(code) || c !== code || n !== nameKey(env("INN_HOST_NAME") || "Sheri")) return null;
   const since = "2026-12-31T20:00:00.000Z";
   return { id: HOST, name: cleanName(env("INN_HOST_NAME") || "Sheri"), code, passport: "HOST", since,
-    rooms: Object.fromEntries(Object.keys(ROOMS).map(k => [k, { unlocked: since, edition: "any", book: "" }])) };
+    rooms: Object.fromEntries(Object.keys(ROOMS).filter(k => !ROOMS[k].byRequest).map(k => [k, { unlocked: since, edition: "any", book: "" }])) };
 }
-// Extra keys, so the host can open the other versions of a room too.
+// Extra keys, so the host can open the other versions of a room, and the by-request rooms, too.
 export const hostExtras = () => Object.entries(ROOMS).flatMap(([room, r]) => Object.entries(r.editions)
-  .filter(([k]) => k !== "any").map(([, v]) => ({ room, name: `${r.name}: ${v.label}`, open: true, visits: 0, done: null, url: v.url, extra: true })));
+  .filter(([k]) => k !== "any" || r.byRequest).map(([, v]) => ({ room, name: `${r.name}: ${v.label}`, open: true, visits: 0, done: null, url: v.url, extra: true })));
 
 // A guest needs both their first name and their 4 numbers.
 export async function findGuest(name: unknown, code: unknown): Promise<Guest | null> {
@@ -116,13 +119,13 @@ export function freeCode(guests: Guest[]) {
   throw new Error("Couldn't find a free code");
 }
 
-export function roomStates(g: Guest, evs: Ev[]) {
-  return Object.keys(ROOMS).map(room => {
+export function roomStates(g: Guest, evs: Ev[], all = false) {
+  return Object.keys(ROOMS).sort((a, b) => Number(a) - Number(b)).filter(room => !ROOMS[room].byRequest || all || g.rooms[room]).map(room => {
     const r = g.rooms[room], mine = evs.filter(e => e.room === room);
     const visits = mine.filter(e => e.type === "visit").map(e => e.at).sort();
     const done = mine.filter(e => e.type === "done").map(e => e.at).sort()[0] ?? null;
     return {
-      room, name: ROOMS[room].name, open: !!r, unlocked: r?.unlocked ?? null, edition: r?.edition ?? null, book: r?.book ?? "",
+      room, name: ROOMS[room].name, byRequest: !!ROOMS[room].byRequest, open: !!r, unlocked: r?.unlocked ?? null, edition: r?.edition ?? null, book: r?.book ?? "",
       visits: visits.length, first: visits[0] ?? null, last: visits[visits.length - 1] ?? null, done,
       url: r ? (ROOMS[room].editions[r.edition] ?? ROOMS[room].editions.any).url : null,
     };
