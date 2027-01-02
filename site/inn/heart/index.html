@@ -77,7 +77,7 @@ form{display:grid;gap:14px;margin-top:20px}form label{display:grid;gap:5px;font-
 <dialog id="hello" aria-labelledby="ht"><div class="card" id="in"><svg viewBox="0 0 64 60" aria-hidden="true"><path d="M32 57C10 41 2 29 2 18 2 9 9 3 17 3c7 0 12 4 15 10C35 7 40 3 47 3c8 0 15 6 15 15 0 11-8 23-30 39z" fill="#c8174a" stroke="#c9973f" stroke-width="3.5"/><circle cx="32" cy="25" r="5" fill="#f6dc9a"/><path d="M32 27v12M32 34h5M32 39h5" stroke="#f6dc9a" stroke-width="3.5"/></svg><h2 id="ht">Welcome, <span data-guest>friend</span>.</h2><p>You’ve finished every room, and there was one more door all along.</p><p>Six old friends are in here. Say hello to each one, and watch the big heart over the fireplace.</p><button class="main" id="go">Step inside</button></div></dialog>
 <dialog id="dlg" aria-labelledby="lt"><div id="sealed"><button id="seal" aria-label="Break the wax seal"><img src="envelope.webp" alt=""></button><p>One last letter, for you.</p><div class="row"><button class="main" id="brk">Break the seal</button></div></div>
 <article class="card" id="paper" hidden><h2 id="lt" tabindex="-1">The heart of the inn</h2>
-<p>Dear <span data-guest>friend</span>,</p><p>You’ve stayed in every room, opened every letter, and found your way here. Most people never see this one.</p><p>You’ve been looking for the heart of the inn. It was never a room. It’s you.</p><p>Our guests are the heartbeat of this place, and every light in these windows is on because of you.</p><p>Now, choose something from the shelf. You’ve earned it.</p><p class="sig">With all my heart,<br>The Innkeeper</p><div class="row"><button class="main" id="tos">Choose my prize</button><button id="cl">Stay a little longer</button></div></article></dialog>
+<p>Dear <span data-guest>friend</span>,</p><p>You’ve stayed in every room, opened every letter, and found your way here. Most people never see this one.</p><p>You’ve been looking for the heart of the inn. It was never a room. It’s you.</p><p>Our guests are the heartbeat of this place, and every light in these windows is on because of you.</p><p>Now, choose something from the shelf. You’ve earned it.</p><p class="sig">With all my heart,<br>The Keeper of the Keys</p><div class="row"><button class="main" id="tos">Choose my prize</button><button id="cl">Stay a little longer</button></div></article></dialog>
 <dialog id="shelf" aria-labelledby="st"><div class="card"><div id="pick"><h2 id="st">Choose your prize</h2><p class="sub">Pick one. It’s our gift to you, and shipping is free.</p><div class="pzs" id="pzs"></div>
 <form id="f" hidden novalidate><h2 id="fn" tabindex="-1" style="font-size:26px"></h2><div id="qs" style="display:grid;gap:14px"></div>
 <label for="em">Your email<input id="em" type="email" autocomplete="email" maxlength="120"><small>So we can send your tracking, or ask a question about your prize.</small></label>
@@ -145,7 +145,7 @@ function big(){
  if(!S.o){S.o=true;save();draw();fx(65,69,72,77,81,84);say('The heart opens. There’s a letter inside. Click it to pick it up.');return}
  $('sealed').hidden=S.r;$('paper').hidden=!S.r;$('dlg').showModal()}
 function shelf(k){
- if(!S.r){say('Those are the Innkeeper’s prizes. One of them will be yours. First, say hello to your old friends and open the heart.');fx(65);return}
+ if(!S.r){say('Those are the Keeper of the Keys’s prizes. One of them will be yours. First, say hello to your old friends and open the heart.');fx(65);return}
  if(S.p){thanks();return}
  $('pick').hidden=false;$('ty').hidden=true;if(!$('shelf').open)$('shelf').showModal();if(k)choose(k,true)}
 function choose(k,quiet){
@@ -154,7 +154,7 @@ function choose(k,quiet){
  $('f').hidden=false;$('f').scrollIntoView({behavior:'smooth',block:'nearest'});if(!quiet)$('fn').focus({preventScroll:true});fx(72,79)}
 $('pzs').innerHTML=Object.entries(P).map(([k,p])=>`<button type="button" data-p="${k}" aria-pressed="false"><img src="${p.i}" alt=""><b>${p.n}</b><span>${p.d}</span></button>`).join('');
 $('pzs').onclick=e=>{const b=e.target.closest('button');if(b)choose(b.dataset.p)};
-function thanks(){const p=P[S.p];$('pick').hidden=true;$('ty').hidden=false;$('tyi').src=p.i;$('tyt').textContent=SAMPLE?`You picked ${p.n}. This is a sample room, so nothing was sent.`:`You picked ${p.n}. The Innkeeper has it on her list, and she’ll make it with love. Shipping is on us.`;if(!$('shelf').open)$('shelf').showModal();$('tyh').focus()}
+function thanks(){const p=P[S.p];$('pick').hidden=true;$('ty').hidden=false;$('tyi').src=p.i;$('tyt').textContent=SAMPLE?`You picked ${p.n}. This is a sample room, so nothing was sent.`:`You picked ${p.n}. The Keeper of the Keys has it on her list, and she’ll make it with love. Shipping is on us.`;if(!$('shelf').open)$('shelf').showModal();$('tyh').focus()}
 $('f').onsubmit=async e=>{e.preventDefault();const d={};$('qs').querySelectorAll('input,select').forEach(x=>d[x.name]=x.value.trim());
  const q=P[cur].q[0];if(!d[q[0]]){$('er').textContent=Array.isArray(q[2])?'Please choose one: '+q[1]:'Please tell me the name to use.';$('qs').querySelector('input,select').focus();return}
  const em=$('em').value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){$('er').textContent='Please check your email address.';$('em').focus();return}

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="robots" content="noindex, nofollow">
-<title>Innkeeper's ledger</title>
+<title>The Keeper of the Keys' Guest Book</title>
 <link rel="icon" href="favicon.ico">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -53,9 +53,9 @@
 </style>
 </head>
 <body>
-<div id="login" class="panel"><h2>Innkeeper’s ledger</h2><form id="loginForm"><label for="pw">Admin password (the same one as Cozy Hearts)</label><input id="pw" type="password" autocomplete="current-password" style="width:100%" required><p><button type="submit">Open</button></p><p class="err" id="loginErr" aria-live="polite"></p></form></div>
+<div id="login" class="panel"><h2>The Keeper of the Keys’ Guest Book</h2><form id="loginForm"><label for="pw">Admin password (the same one as Cozy Hearts)</label><input id="pw" type="password" autocomplete="current-password" style="width:100%" required><p><button type="submit">Open</button></p><p class="err" id="loginErr" aria-live="polite"></p></form></div>
 <div id="app" hidden>
-<header><h1>Cozy Nook Inn <span>&hearts;</span> ledger</h1><div class="row"><a class="muted" href="/cozy-nook-inn.html" target="_blank">See the front desk</a><button class="ghost small" id="lockBtn">Lock</button></div></header>
+<header><h1>The Keeper of the Keys <span>&hearts;</span> Guest Book</h1><div class="row"><a class="muted" href="/cozy-nook-inn.html" target="_blank">See the front desk</a><button class="ghost small" id="lockBtn">Lock</button></div></header>
 <main>
 <div class="panel"><h2>Add a guest</h2><form class="row" id="add"><div><label for="nn">First name</label><input id="nn" maxlength="30" required></div><div><label for="nr">Room</label><select id="nr"></select></div><div><label for="nb">Book inside (only you see this)</label><input id="nb" maxlength="80"></div><button type="submit">Add guest</button></form><p id="am" aria-live="polite"></p></div>
 <div class="panel" id="pz" hidden><h2>Prizes from The Heart of the Inn</h2><div id="pzl"></div></div>
@@ -74,7 +74,7 @@
  $('loginForm').onsubmit=function(e){e.preventDefault();KEY=$('pw').value;$('loginErr').textContent='';api('list').then(function(){$('pw').value='';$('login').hidden=true;$('app').hidden=false}).catch(function(x){$('loginErr').textContent=x.message})};
  $('lockBtn').onclick=function(){KEY='';location.reload()};
  function opts(sel,room,cur){var r=D.rooms.filter(function(x){return x.room===room})[0];r.editions.forEach(function(v){var o=el('option','',v.label);o.value=v.id;o.selected=v.id===cur;sel.append(o)})}
- $('add').onsubmit=function(e){e.preventDefault();var p=$('nr').value.split('|'),n=$('nn').value;api('add',{name:n,room:p[0],edition:p[1],book:$('nb').value}).then(function(j){var g=j.guests[0];$('am').textContent=g.name+' is in the ledger. Their 4 numbers are '+g.code+'.';$('nn').value=$('nb').value=''}).catch(function(x){$('am').textContent=x.message})};
+ $('add').onsubmit=function(e){e.preventDefault();var p=$('nr').value.split('|'),n=$('nn').value;api('add',{name:n,room:p[0],edition:p[1],book:$('nb').value}).then(function(j){var g=j.guests[0];$('am').textContent=g.name+' is in the guest book. Their 4 numbers are '+g.code+'.';$('nn').value=$('nb').value=''}).catch(function(x){$('am').textContent=x.message})};
  $('q').oninput=function(){draw()};
  function st(x){return !x.open?['','Locked']:x.done?['done','Finished '+day(x.done)]:x.visits?['seen',x.visits+(x.visits===1?' visit':' visits')]:['ready','Not visited yet']}
  function draw(){

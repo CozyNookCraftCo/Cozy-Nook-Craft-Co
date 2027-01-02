@@ -1,4 +1,4 @@
-// Innkeeper's ledger: POST /api/inn-admin (header x-admin-key: same password as the Cozy Hearts admin)
+// The Keeper of the Keys' Guest Book: POST /api/inn-admin (header x-admin-key: same password as the Cozy Hearts admin)
 import type { Config } from "@netlify/functions";
 import { env, json, safeEqual } from "../lib/hearts.mts";
 import { HEART, PRIZES, ROOMS, SEND, addEvent, allGuests, cleanName, dropPrize, eventsFor, freeCode, getPrize, guestById, removeGuest, roomStates, saveGuest, savePrize } from "../lib/inn.mts";
