@@ -145,7 +145,7 @@ function big(){
  if(!S.o){S.o=true;save();draw();fx(65,69,72,77,81,84);say('The heart opens. There’s a letter inside. Click it to pick it up.');return}
  $('sealed').hidden=S.r;$('paper').hidden=!S.r;$('dlg').showModal()}
 function shelf(k){
- if(!S.r){say('Those are the Keeper of the Keys’s prizes. One of them will be yours. First, say hello to your old friends and open the heart.');fx(65);return}
+ if(!S.r){say('Those prizes are from the Keeper of the Keys. One of them will be yours. First, say hello to your old friends and open the heart.');fx(65);return}
  if(S.p){thanks();return}
  $('pick').hidden=false;$('ty').hidden=true;if(!$('shelf').open)$('shelf').showModal();if(k)choose(k,true)}
 function choose(k,quiet){
