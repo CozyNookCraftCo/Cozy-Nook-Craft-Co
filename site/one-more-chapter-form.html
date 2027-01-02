@@ -621,7 +621,7 @@
   </svg>
   <span class="eyebrow">Cozy Nook Craft Co.</span>
   <h1>Your Room Is <span class="logo-accent">Ready</span></h1>
-  <p>Thank you for booking Room for One More Chapter! Tell us who is checking in so we can make your Reader&rsquo;s Passport.</p>
+  <p>Thank you for booking Room for One More Chapter! Tell us who is checking in so we can get your stay ready.</p>
 </div>
 
 <style>
@@ -655,7 +655,12 @@
       <div class="bf-field"><label class="bf-l" for="bfName">Name on your order</label><input type="text" id="bfName" name="name" autocomplete="name" maxlength="80" required></div>
       <div class="bf-field"><label class="bf-l" for="bfEmail">Email</label><input type="email" id="bfEmail" name="email" autocomplete="email" required></div>
       <div class="bf-field"><label class="bf-l" for="bfOrder">Order number <span class="bf-opt">(optional)</span></label><input type="text" id="bfOrder" name="order-number" maxlength="30"></div>
-      <div class="bf-field"><label class="bf-l" for="omName">First name for the passport</label><p class="bf-hint" id="omNameH">If this is a gift, give us the reader&rsquo;s first name.</p><input type="text" id="omName" name="passport-first-name" aria-describedby="omNameH" maxlength="40" required></div>
+      <fieldset class="bf-field"><legend>Is this your first stay?</legend><div class="bf-sizes">
+          <label><input type="radio" name="stay" value="First stay (new passport)" required><span>Yes, I need a passport</span></label>
+          <label><input type="radio" name="stay" value="Return stay (has a passport)"><span>No, I have a passport</span></label>
+          </div></fieldset>
+      <div class="bf-field" id="omNoWrap" hidden><label class="bf-l" for="omNo">Your passport number</label><p class="bf-hint" id="omNoH">It looks like 0001 and is under your name inside your passport. This is not your private 4-number code.</p><input type="text" id="omNo" name="passport-number" aria-describedby="omNoH" inputmode="numeric" maxlength="10"></div>
+      <div class="bf-field"><label class="bf-l" for="omName">First name on the passport</label><p class="bf-hint" id="omNameH">If this is a gift, give us the reader&rsquo;s first name.</p><input type="text" id="omName" name="passport-first-name" aria-describedby="omNameH" maxlength="40" required></div>
       <fieldset class="bf-field"><legend>Which room did you order?</legend><div class="bf-sizes">
           <label><input type="radio" name="room" value="Romance (101, The Rose Suite)" required><span><strong>Romance</strong><br>Room 101, The Rose Suite</span></label>
           <label><input type="radio" name="room" value="Thriller (213, Do Not Disturb)"><span><strong>Thriller</strong><br>Room 213, Do Not Disturb</span></label>
@@ -679,6 +684,9 @@
 <script>
 (function(){
   var f=document.getElementById('bearForm'), b=document.getElementById('bfSend'), err=document.getElementById('bfErr'), done=document.getElementById('bfDone');
+  var w=document.getElementById('omNoWrap'), n=document.getElementById('omNo');
+  function sync(){ var c=f.querySelector('input[name="stay"]:checked'), on=!!c&&c.value.indexOf('Return')===0; w.hidden=!on; n.required=on; n.disabled=!on; }
+  f.addEventListener('change',sync); sync();
   f.addEventListener('submit',function(e){
     e.preventDefault(); err.hidden=true; b.disabled=true; b.textContent='Sending…';
     fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()})
