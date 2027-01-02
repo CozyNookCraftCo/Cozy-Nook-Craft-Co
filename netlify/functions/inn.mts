@@ -1,7 +1,7 @@
 // Passport check-in: POST /api/inn { name, code, action: "checkin" | "visit" | "done" | "heart" | "claim", room? }
 import type { Config } from "@netlify/functions";
 import { json } from "../lib/hearts.mts";
-import { HEART, HOST, addEvent, eventsFor, findGuest, getPrize, heartOpen, hostExtras, readPrize, roomStates, savePrize } from "../lib/inn.mts";
+import { HEART, HOST, addEvent, clearHostStamps, eventsFor, findGuest, getPrize, heartOpen, hostExtras, readPrize, roomStates, savePrize } from "../lib/inn.mts";
 
 export default async (req: Request) => {
   let b: any;
@@ -23,7 +23,10 @@ export default async (req: Request) => {
       if (g.id !== HOST) await savePrize(g.id, p);
       return json({ host: g.id === HOST, prize: p.prize, passport: g.passport });
     }
-    if (b.action === "visit" || b.action === "done") {
+    if (b.action === "restart") {
+      if (g.id !== HOST) return json({ error: "Only the Keeper of the Keys can do that." }, 403);
+      await clearHostStamps();
+    } else if (b.action === "visit" || b.action === "done") {
       const room = String(b.room);
       if (!g.rooms[room]) return json({ error: "That room is still locked." }, 403);
       const already = b.action === "done" && (await eventsFor(g.id)).some(e => e.type === "done" && e.room === room);

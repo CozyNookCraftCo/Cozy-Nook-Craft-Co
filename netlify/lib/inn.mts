@@ -69,6 +69,11 @@ export async function removeGuest(id: string) {
   await store().delete(`prize/${id}`);
   await store().delete(`guests/${id}`);
 }
+// Only for the host passport: takes its stamps out so every room can be tested from the start.
+export async function clearHostStamps() {
+  const { blobs } = await store().list({ prefix: `ev/${HOST}/` });
+  await Promise.all(blobs.map((b: any) => store().delete(b.key)));
+}
 export const getPrize = async (id: string) => ((await store().get(`prize/${id}`, { type: "json" })) ?? null) as Prize | null;
 export const savePrize = (id: string, p: Prize) => store().setJSON(`prize/${id}`, p);
 export const dropPrize = (id: string) => store().delete(`prize/${id}`);
