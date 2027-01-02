@@ -28,7 +28,7 @@ h1{font-size:clamp(32px,5vw,46px)}
 header div:last-child{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 </style>
 <header>
-  <div><h1><span data-guest>Your</span>’s Rose Suite</h1><p>Room 101 at the Cozy Nook Inn. Read a few chapters, then hunt for your next letter.</p></div>
+  <div><h1><span data-guest>Your</span>’s Rose Suite</h1><p>Room 101 at the Cozy Nook Inn. Click around the room to find each letter. It will tell you when to open it.</p></div>
   <div><button id="music" aria-pressed="false">Music: off</button><button class="main" id="clue">Ask for a clue</button></div>
 </header>
 
@@ -100,7 +100,7 @@ dialog::backdrop{background:#5b1e36b8}
 #sealed{display:grid;justify-items:center;gap:18px;text-align:center}
 #seal{width:min(460px,100%);aspect-ratio:64/44;border:0;border-radius:10px;padding:0;background:none}
 #seal svg{width:100%;height:100%;display:block}
-#sealed p{color:#fff;font-weight:700;font-size:18px}
+#sealed p{color:#fff;font-weight:800;font-size:26px;line-height:1.25}#tray .none{grid-column:1/-1;text-align:center;font-weight:700}#paper .lab{font-weight:800;font-size:16px;color:#a52f58;margin:0 0 6px}
 #paper{background:var(--cream);border:3px solid var(--gold);border-radius:10px;padding:clamp(22px,5vw,40px);max-height:calc(100dvh - 32px);overflow-y:auto;animation:rise .6s ease}
 @keyframes rise{from{transform:translateY(70px);opacity:0}}
 #paper h2{font-size:clamp(25px,5vw,32px);margin-bottom:16px;color:var(--rose)}
@@ -116,10 +116,10 @@ dialog::backdrop{background:#5b1e36b8}
 #paper{border:0;border-radius:3px;background:#fdf6ec;box-shadow:0 24px 50px #2a0a1890,inset 0 0 60px #d9b89a40}
 #tray svg{display:none}#tray button::before{content:"";width:74px;height:52px;background:url(envelope.webp) center/contain no-repeat}#tray :disabled::before{opacity:.3;filter:grayscale(.6)}
 </style>
-<dialog id="enter" aria-labelledby="et"><div id="in"><svg viewBox="0 0 130 180" aria-hidden="true"><path d="M8 176V60q0-56 57-56t57 56v116z" fill="url(#gd)"/><path d="M17 176V62q0-49 48-49t48 49v114z" fill="#ec86a1"/><path d="M29 96V64q0-38 36-38t36 38v32zM29 124h72v42H29z" fill="none" stroke="#fff8f4" stroke-width="3"/><text x="65" y="76" text-anchor="middle" font-family="Petit Formal Script,cursive" font-size="28" fill="#fff8f4">101</text><circle cx="65" cy="110" r="8" fill="#f6dc9a"/><path d="M65 106v8" stroke="#5b1e36" stroke-width="3"/></svg><h2 id="et"><span data-guest>friend</span>, your date is waiting.</h2><p>Your date left you ten letters, hidden along your story. Read a few chapters, come back, and hunt for the next one.</p><div class="row"><button class="main" id="go">Unlock with music</button><button id="quiet">Enter quietly</button></div></div></dialog>
+<dialog id="enter" aria-labelledby="et"><div id="in"><svg viewBox="0 0 130 180" aria-hidden="true"><path d="M8 176V60q0-56 57-56t57 56v116z" fill="url(#gd)"/><path d="M17 176V62q0-49 48-49t48 49v114z" fill="#ec86a1"/><path d="M29 96V64q0-38 36-38t36 38v32zM29 124h72v42H29z" fill="none" stroke="#fff8f4" stroke-width="3"/><text x="65" y="76" text-anchor="middle" font-family="Petit Formal Script,cursive" font-size="28" fill="#fff8f4">101</text><circle cx="65" cy="110" r="8" fill="#f6dc9a"/><path d="M65 106v8" stroke="#5b1e36" stroke-width="3"/></svg><h2 id="et"><span data-guest>friend</span>, your date is waiting.</h2><p>Your date left you ten letters, one at a time. Click around the room to find the first one. It will tell you when to open it.</p><div class="row"><button class="main" id="go">Unlock with music</button><button id="quiet">Enter quietly</button></div></div></dialog>
 <dialog id="dlg" aria-labelledby="ttl">
   <div id="sealed"><button id="seal" aria-label="Break the wax seal"><img src="envelope.webp" alt=""></button><p id="front"></p><div class="row"><button class="main" id="brk">Break the seal</button><button id="later">Save it for later</button></div></div>
-  <article id="paper" hidden><h2 id="ttl" tabindex="-1"></h2><div id="body"></div><button class="main" id="close">Tuck it away</button></article>
+  <article id="paper" hidden><p class="lab" id="lab"></p><h2 id="ttl" tabindex="-1"></h2><div id="body"></div><button class="main" id="close">Tuck it away</button></article>
 </dialog>
 
 <script>
@@ -128,9 +128,9 @@ const $=i=>document.getElementById(i);
 const P=(...a)=>a.map(t=>`<p>${t}</p>`).join('');
 const L={
  window:{t:'So, you’ve met',s:'The curtains slide open, and there is an envelope on the windowsill.',c:'The moon is out tonight, but somebody has closed the view.',
-  b:P('Dear '+INN.name+',','So, you’ve met. She has escaped a burning library with a boat full of books and a talking spider plant, and now she can’t light a fire to save her life. I like her already.','Here is how things work in the Rose Suite. Every few chapters, come back and look around. Your date will have left you something.','There’s also a neighbor who leaves food on doorsteps. We approve of him so far.','Warmly,<br>The Keeper of the Keys')},
+  b:P('Dear '+INN.name+',','So, you’ve met. One burning library, one boat full of books, and one spider plant with plenty to say. I like her already.','Here is how things work in the Rose Suite. Each letter tells you which chapter to read first. Then come back and look around. Your date will have left you something.','I won’t tell you what’s waiting on that island. But I would put the kettle on.','Warmly,<br>The Keeper of the Keys')},
  book:{t:'A note from your date',s:'Something slips out from behind the books.',c:'I keep quiet company beside the bed, but I have a lot to say about your date.',
-  b:P('Hello, '+INN.name+'.','I smell faintly of raspberries and old paper. I alphabetize my vegetables. I would like to be left alone, please, unless you’ve brought something baked.','<b>My red flag:</b> I’ll tell you I don’t need anyone.','<b>My green flag:</b> I don’t mean it.','I’m also not strictly legal. Let’s call it jam and leave it there.')},
+  b:P('Hello, '+INN.name+'.','I smell faintly of sea air and old paper. I alphabetize my vegetables. I would like to be left alone, please, unless you’ve brought something baked.','<b>My red flag:</b> I’ll tell you I don’t need anyone.','<b>My green flag:</b> I don’t mean it.','I’m also not strictly legal. Let’s call it an overdue library book and leave it there.')},
  roses:{t:'Open when you start falling for him',s:'There is an envelope tucked behind the roses.',c:'I have thorns and a sweet perfume. Look for a secret behind my bloom.',
   b:P('He builds the shelves. He fixes the chimney. He turns up with dinner and asks for nothing.','And he did try to ask her something important, you know. She missed it completely. Did you catch it?','I think love is often like that. It’s already in the kitchen, mending something, while we’re busy looking out of the window.','Look inside your package for the little keepsake wrapped in pink. Use it to mark the page where you knew.','Your date')},
  drawer:{t:'Open when there’s one chapter to go',s:'The drawer slides open. A letter is waiting inside.',c:'Try the place for ribbons and secrets, just below the mirror.',
@@ -148,9 +148,10 @@ const L={
  box:{t:'Open when you’ve finished me',s:'Click. The heart box opens.',c:'You have all nine letters now. Take your key to the heart at the foot of the bed.',
   b:P('Well, '+INN.name+'.','You came all this way with me, over the water and up the garden path, and you never once told on us. Thank you.','I hope I leave you a little braver about knocking on doors, and a little quicker to answer them. I hope your next jam sets.','And here’s a secret. There are more stories in this world, and the next one is called <i>The Enchanted Greenhouse</i>. Ask at the front desk. I hear there’s another room with your name on it.','Until your next stay,<br>Your date in Room 101')}
 };
-const keys=['window','book','tea','roses','pic','cat','mirror','pillow','drawer','box'],hid=keys.slice(0,9);
+const keys=['window','book','pillow','tea','roses','pic','cat','mirror','drawer','box'],hid=keys.slice(0,9);
 /* the chapter each letter waits for: change these numbers to spread the letters through a longer book */
-const CH=[4,8,12,16,20,24,28,32,35];
+const CH=[1,3,7,12,16,20,24,30,35];
+const after=k=>{const i=keys.indexOf(k);return i===9?'Open me after the last chapter':'Open me after Chapter '+CH[i]};
 const nope={window:'You peek behind the curtains. Just the moon tonight.',book:'You look between the books. Nothing tucked in there yet.',tea:'Only tea. It smells of roses.',roses:'You check behind the roses. Just petals.',pic:'You straighten the picture. Nothing behind it for now.',cat:'The cat opens one eye. Not yet, it seems to say.',mirror:'Only you in the mirror, looking lovely.',pillow:'You pat the pillow. Soft, and empty.',drawer:'The drawer is locked for now.'};
 const fun={
  clock:['It is always time for one more chapter here.'],
@@ -188,54 +189,49 @@ const key=c=>`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://w
 document.documentElement.style.setProperty('--k',key('#f0c25e'));
 $('petals').innerHTML=[40,150,270,360,480,600,690,800,900].map((x,i)=>`<g transform="translate(${x} 0)"><path class="petal" style="--t:${13+i*5%9}s;--d:-${i*4.3}s" d="M0 0C1-9 12-12 16-7 15 1 8 6 0 0z" fill="url(#pt)" opacity="${[.95,.8,.9][i%3]}"/></g>`).join('');
 
-const turn=()=>S.ch>0&&S.ch<10&&!has(hid[S.ch-1])?hid[S.ch-1]:'';
-function bar(){const b=$('next'),n=S.ch;let t='',l='';
- if(turn())t=`Letter ${n} is hidden somewhere in this room. Can you find it?`;
- else if(n<9){t=n?`Letter ${n} is yours. Read on through Chapter ${CH[n]}, then come back.`:`Read through Chapter ${CH[0]}, then come back to hunt for your first letter.`;l=`I finished Chapter ${CH[n]}`}
- else if(n===9){t='You found all nine. Finish your book, then come back for the last letter.';l='I finished the book'}
- else t=has('box')?'The end. Until your next stay, '+INN.name+'.':'The heart box is ready for you.';
- $('where').textContent=t;b.hidden=!l;b.textContent=l}
+// One letter at a time: the next one is only put in the room after the one before it has been read.
+const turn=()=>{const k=hid.find(x=>!S.f[x]);return k&&!has(k)?k:''},wait=()=>keys.find(k=>has(k)&&!S.f[k])||'',num=k=>keys.indexOf(k)+1;
+function bar(){const b=$('next'),t=turn(),w=wait();
+ $('where').textContent=w?`You found Letter ${num(w)}! It says: ${after(w)}.`:t?`Letter ${num(t)} is hidden somewhere in this room. Click around and find it!`:has('box')?'The end. Until your next stay, '+INN.name+'.':'That’s nine letters! The last one is somewhere with a heart.';
+ b.hidden=!w;b.textContent=w?`Open Letter ${num(w)}`:''}
 function draw(){
  bar();
- $('tray').innerHTML=keys.map((k,i)=>{const h=has(k);return `<button data-l="${k}" ${h?'':'disabled'}><small class="n">Letter ${i+1}</small>${h?L[k].t:i===9?'When you finish the book':i<S.ch?'Hiding in the room':'After Chapter '+CH[i]}${h&&!S.f[k]?'<small>Sealed</small>':''}</button>`}).join('');
+ const mine=keys.filter(has);$('tray').innerHTML=mine.length?mine.map(k=>`<button data-l="${k}"><small class="n">Letter ${num(k)}</small>${after(k)}<small>${S.f[k]?L[k].t:'Found, still sealed'}</small></button>`).join(''):'<p class="none">No letters yet. The first one is hiding in the room.</p>';
  hid.forEach(k=>{obj(k).classList.toggle('open',has(k)||open.has(k));obj(k).classList.toggle('read',has(k))});
  obj('box').classList.toggle('open',has('box')||open.has('box'));
 }
 function letter(k){
- cur=k;const r=S.f[k];$('front').textContent=`Letter ${keys.indexOf(k)+1}: ${L[k].t}`;$('ttl').textContent=L[k].t;$('body').innerHTML=L[k].b;
+ cur=k;const r=S.f[k];$('front').textContent=after(k);$('brk').textContent=k==='box'?'I finished the book. Open it!':`I read Chapter ${CH[num(k)-1]}. Open it!`;$('ttl').textContent=L[k].t;$('lab').textContent=after(k);$('body').innerHTML=L[k].b;
  const bs=$('body').querySelectorAll('.pick button');bs.forEach(b=>{b.setAttribute('aria-pressed',b.textContent===S.pick);b.onclick=()=>{S.pick=b.textContent;save();bs.forEach(x=>x.setAttribute('aria-pressed',x===b))}});
  $('sealed').hidden=!!r;$('paper').hidden=!r;$('dlg').showModal();
 }
 function touch(k){
  const o=obj(k);o.classList.remove('hint');
  if(fun[k]){const i=n[k]=(n[k]||0)+1;say(fun[k][(i-1)%fun[k].length]);fx(k==='clock'?91:84);if(k==='lamp')$('room').classList.toggle('dim');return}
- if(k==='box'){if(has('box')){letter('box');return}if(S.ch<10){say('Locked. This one opens when you finish your book.');return}const m=9-readN();if(m){say(`Open the ${m} sealed ${m===1?'letter':'letters'} below first, and the box will unlock.`);return}say(L.box.s);open.add('box');draw();fx(72,76,79,84,88);letter('box');return}
+ if(k==='box'){if(has('box')){letter('box');return}if(readN()<9){say('Locked. It is saving the very last letter for you.');return}say(L.box.s);open.add('box');draw();fx(72,76,79,84,88);letter('box');return}
  if(has(k)){say(S.f[k]?'You already found this one. It is with your letters below.':'You already took this envelope. It is below, still sealed.');return}
  if(open.has(k)){letter(k);return}
  if(k!==turn()){fx(72);say(nope[k]);return}
- open.add(k);draw();fx(79,84);say(L[k].s+' Click it to pick it up.');
+ open.add(k);draw();fx(79,84);say(L[k].s+' Click it to pick it up!');
 }
 document.querySelectorAll('.o').forEach(o=>{o.onclick=()=>touch(o.dataset.k);o.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();touch(o.dataset.k)}}});
 $('seal').onclick=$('brk').onclick=()=>{S.f[cur]=1;hinted='';save();if(cur==='box')INN.done('101');draw();fx(76,79,84);$('sealed').hidden=true;$('paper').hidden=false;$('ttl').focus()};
 $('later').onclick=()=>{S.f[cur]=0;hinted='';save();draw();$('dlg').close()};
 $('close').onclick=()=>$('dlg').close();
 $('dlg').addEventListener('close',()=>{
- if(!has(cur))return;if(!S.f[cur]){say('Saved, still sealed. It is waiting with your letters below.');return}
+ if(!has(cur))return;if(!S.f[cur]){say('Saved, still sealed. Happy reading! Come back and open it after you have read that far.');return}
  if(cur==='box'){say('Your stay is complete, '+INN.name+'. Your passport has been stamped.');return}
- say('Tucked away with your letters below. Happy reading, '+INN.name+'.')});
-$('next').onclick=()=>{S.ch++;hinted='';save();draw();fx(72,76,79);
- if(S.ch===10){say('You finished! Something at the foot of the bed just went click.');glow('box');return}
- const k=turn();if(!k){say(`You already have Letter ${S.ch}. Read on!`);return}
- hinted=k;say(`Letter ${S.ch} is out. Here is your clue: “${L[k].c}”`)};
+ say(readN()<9?'Tucked away with your letters below. Somebody has just hidden the next one. Click around!':'Tucked away. Did you hear something click at the foot of the bed?')});
+$('next').onclick=()=>{const k=wait();if(k)letter(k)};
 function glow(k){const o=obj(k);o.classList.remove('hint');void o.getBoundingClientRect();o.classList.add('hint');
  const r=o.getBoundingClientRect(),v=$('view'),w=v.getBoundingClientRect();v.scrollBy({left:r.left+r.width/2-w.left-w.width/2,behavior:'smooth'})}
 $('clue').onclick=()=>{
  const k=turn();
  if(k){if(open.has(k)){say('That envelope is right there. Click it to pick it up.');glow(k)}else if(hinted===k){hinted=k+'!';say(`Your clue again: “${L[k].c}” (Ask once more and I will show you.)`)}else if(hinted===k+'!'){say('Look closely. Something in the room is shimmering.');glow(k)}else{hinted=k;say(`“${L[k].c}”`)}return}
- if(S.ch===10){say(has('box')?'You have found everything. The cat is impressed.':'Try the heart at the foot of the bed.');if(!has('box'))glow('box');return}
- say(S.ch===9?'No more letters until you finish the book. You’re so close!':`Nothing is hidden right now. Read through Chapter ${CH[S.ch]} and the next letter will appear.`)};
+ const w=wait();if(w){say(`You already found Letter ${num(w)}. Open it when you have read that far, and the next one will be hidden for you.`);return}
+ if(has('box')){say('You have found everything. The cat is impressed.');return}say('Try the heart at the foot of the bed.');glow('box')};
 $('tray').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled)letter(b.dataset.l)};
-$('reset').onclick=()=>{S={f:{},pick:'',ch:0};open.clear();hinted='';n={};save();draw();$('room').classList.remove('dim');say('Welcome back. Your story starts over at Chapter 1.');$('clue').scrollIntoView({block:'center'})};
+$('reset').onclick=()=>{S={f:{},pick:'',ch:0};open.clear();hinted='';n={};save();draw();$('room').classList.remove('dim');say('Welcome back. The first letter is hidden in the room again.');$('clue').scrollIntoView({block:'center'})};
 $('go').onclick=()=>{start();$('enter').close();fx(72,76,79,84)};
 $('quiet').onclick=()=>$('enter').close();
 draw();$('enter').showModal();
