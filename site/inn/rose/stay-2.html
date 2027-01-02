@@ -100,7 +100,7 @@ dialog::backdrop{background:#5b1e36b8}
 #sealed{display:grid;justify-items:center;gap:18px;text-align:center}
 #seal{width:min(460px,100%);aspect-ratio:64/44;border:0;border-radius:10px;padding:0;background:none}
 #seal svg{width:100%;height:100%;display:block}
-#sealed p{color:#fff;font-weight:800;font-size:26px;line-height:1.25}#tray .none{grid-column:1/-1;text-align:center;font-weight:700}#paper .lab{font-weight:800;font-size:16px;color:#a52f58;margin:0 0 6px}
+#sealed p{color:#fff;font-weight:800;font-size:26px;line-height:1.25}#tray .none{grid-column:1/-1;text-align:center;font-weight:700}#paper #ps{margin:14px 0;opacity:1}#paper #ps:empty{display:none}#paper .lab{font-weight:800;font-size:16px;color:#a52f58;margin:0 0 6px}
 #paper{background:var(--cream);border:3px solid var(--gold);border-radius:10px;padding:clamp(22px,5vw,40px);max-height:calc(100dvh - 32px);overflow-y:auto;animation:rise .6s ease}
 @keyframes rise{from{transform:translateY(70px);opacity:0}}
 #paper h2{font-size:clamp(25px,5vw,32px);margin-bottom:16px;color:var(--rose)}
@@ -119,7 +119,7 @@ dialog::backdrop{background:#5b1e36b8}
 <dialog id="enter" aria-labelledby="et"><div id="in"><svg viewBox="0 0 130 180" aria-hidden="true"><path d="M8 176V60q0-56 57-56t57 56v116z" fill="url(#gd)"/><path d="M17 176V62q0-49 48-49t48 49v114z" fill="#ec86a1"/><path d="M29 96V64q0-38 36-38t36 38v32zM29 124h72v42H29z" fill="none" stroke="#fff8f4" stroke-width="3"/><text x="65" y="76" text-anchor="middle" font-family="Petit Formal Script,cursive" font-size="28" fill="#fff8f4">101</text><circle cx="65" cy="110" r="8" fill="#f6dc9a"/><path d="M65 106v8" stroke="#5b1e36" stroke-width="3"/></svg><h2 id="et"><span data-guest>friend</span>, your date is waiting.</h2><p>Your date left you ten letters, one at a time. Click around the room to find the first one. It will tell you when to open it.</p><div class="row"><button class="main" id="go">Unlock with music</button><button id="quiet">Enter quietly</button></div></div></dialog>
 <dialog id="dlg" aria-labelledby="ttl">
   <div id="sealed"><button id="seal" aria-label="Break the wax seal"><img src="envelope.webp" alt=""></button><p id="front"></p><div class="row"><button class="main" id="brk">Break the seal</button><button id="later">Save it for later</button></div></div>
-  <article id="paper" hidden><p class="lab" id="lab"></p><h2 id="ttl" tabindex="-1"></h2><div id="body"></div><button class="main" id="close">Tuck it away</button></article>
+  <article id="paper" hidden><p class="lab" id="lab"></p><h2 id="ttl" tabindex="-1"></h2><div id="body"></div><p class="lab" id="ps"></p><button class="main" id="close">Tuck it away</button></article>
 </dialog>
 
 <script>
@@ -152,6 +152,7 @@ const keys=['window','book','pillow','tea','roses','pic','cat','mirror','drawer'
 /* the chapter each letter waits for: change these numbers to spread the letters through a longer book */
 const CH=[1,3,7,12,16,20,24,30,35];
 const after=k=>{const i=keys.indexOf(k);return i===9?'Open me after the last chapter':'Open me after Chapter '+CH[i]};
+const back=k=>'Come back '+after(k).replace('Open me ','').replace('after Chapter','after you’ve read Chapter').replace('after the last','after you’ve read the last');
 const nope={window:'You peek behind the curtains. Just the moon tonight.',book:'You look between the books. Nothing tucked in there yet.',tea:'Only tea. It smells of roses.',roses:'You check behind the roses. Just petals.',pic:'You straighten the picture. Nothing behind it for now.',cat:'The cat opens one eye. Not yet, it seems to say.',mirror:'Only you in the mirror, looking lovely.',pillow:'You pat the pillow. Soft, and empty.',drawer:'The drawer is locked for now.'};
 const fun={
  clock:['It is always time for one more chapter here.'],
@@ -163,6 +164,11 @@ try{const s=JSON.parse(localStorage.getItem('rose-hunt:'+INN.id));if(s){
  if(s.f)keys.forEach(k=>{if(k in s.f)S.f[k]=s.f[k]?1:0});
  S.pick=String(s.pick||'');S.ch=Math.min(10,Math.max(0,s.ch|0))}}catch(e){}
 const save=()=>{try{localStorage.setItem('rose-hunt:'+INN.id,JSON.stringify(S))}catch(e){}};
+/* every stay hides the letters in a new order, and never starts in the same spot twice in a row */
+const mix=()=>{const a=[...hid];let p='';try{p=localStorage.getItem('last-rose-hunt')||''}catch(e){}do{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}}while(a[0]===p);try{localStorage.setItem('last-rose-hunt',a[0])}catch(e){}return a};
+try{const o=JSON.parse(localStorage.getItem('rose-hunt:'+INN.id)).o;if(Array.isArray(o)&&o.length===9&&hid.every(k=>o.includes(k)))S.o=o}catch(e){}
+if(!S.o){S.o=mix();save()}
+const at=spot=>hid[S.o.indexOf(spot)],spot=k=>S.o[hid.indexOf(k)]||k;
 const obj=k=>document.querySelector(`[data-k=${k}]`),say=t=>$('say').textContent=t;
 const has=k=>k in S.f,readN=()=>hid.filter(k=>S.f[k]).length;
 
@@ -192,26 +198,26 @@ $('petals').innerHTML=[40,150,270,360,480,600,690,800,900].map((x,i)=>`<g transf
 // One letter at a time: the next one is only put in the room after the one before it has been read.
 const turn=()=>{const k=hid.find(x=>!S.f[x]);return k&&!has(k)?k:''},wait=()=>keys.find(k=>has(k)&&!S.f[k])||'',num=k=>keys.indexOf(k)+1;
 function bar(){const b=$('next'),t=turn(),w=wait();
- $('where').textContent=w?`You found Letter ${num(w)}! It says: ${after(w)}.`:t?`Letter ${num(t)} is hidden somewhere in this room. Click around and find it!`:has('box')?'The end. Until your next stay, '+INN.name+'.':'That’s nine letters! The last one is somewhere with a heart.';
+ $('where').textContent=w?`You found Letter ${num(w)}! It says: ${after(w)}.`:t&&num(t)>1?`${back(t)}, then click around to find Letter ${num(t)}.`:t?'Letter 1 is hidden somewhere in this room. Click around and find it!':has('box')?'The end. Until your next stay, '+INN.name+'.':back('box')+'. Letter 10 is waiting somewhere with a heart.';
  b.hidden=!w;b.textContent=w?`Open Letter ${num(w)}`:''}
 function draw(){
  bar();
  const mine=keys.filter(has);$('tray').innerHTML=mine.length?mine.map(k=>`<button data-l="${k}"><small class="n">Letter ${num(k)}</small>${after(k)}<small>${S.f[k]?L[k].t:'Found, still sealed'}</small></button>`).join(''):'<p class="none">No letters yet. The first one is hiding in the room.</p>';
- hid.forEach(k=>{obj(k).classList.toggle('open',has(k)||open.has(k));obj(k).classList.toggle('read',has(k))});
+ hid.forEach(k=>{obj(k).classList.toggle('open',has(at(k))||open.has(k));obj(k).classList.toggle('read',has(at(k)))});
  obj('box').classList.toggle('open',has('box')||open.has('box'));
 }
 function letter(k){
  cur=k;const r=S.f[k];$('front').textContent=after(k);$('brk').textContent=k==='box'?'I finished the book. Open it!':`I read Chapter ${CH[num(k)-1]}. Open it!`;$('ttl').textContent=L[k].t;$('lab').textContent=after(k);$('body').innerHTML=L[k].b;
  const bs=$('body').querySelectorAll('.pick button');bs.forEach(b=>{b.setAttribute('aria-pressed',b.textContent===S.pick);b.onclick=()=>{S.pick=b.textContent;save();bs.forEach(x=>x.setAttribute('aria-pressed',x===b))}});
- $('sealed').hidden=!!r;$('paper').hidden=!r;$('dlg').showModal();
+ {const i=num(k);$('ps').textContent=i<10?`${back(keys[i])} to find Letter ${i+1}.`:''}$('sealed').hidden=!!r;$('paper').hidden=!r;$('dlg').showModal();
 }
 function touch(k){
  const o=obj(k);o.classList.remove('hint');
  if(fun[k]){const i=n[k]=(n[k]||0)+1;say(fun[k][(i-1)%fun[k].length]);fx(k==='clock'?91:84);if(k==='lamp')$('room').classList.toggle('dim');return}
  if(k==='box'){if(has('box')){letter('box');return}if(readN()<9){say('Locked. It is saving the very last letter for you.');return}say(L.box.s);open.add('box');draw();fx(72,76,79,84,88);letter('box');return}
- if(has(k)){say(S.f[k]?'You already found this one. It is with your letters below.':'You already took this envelope. It is below, still sealed.');return}
- if(open.has(k)){letter(k);return}
- if(k!==turn()){fx(72);say(nope[k]);return}
+ if(has(at(k))){say(S.f[at(k)]?'You already found this one. It is with your letters below.':'You already took this envelope. It is below, still sealed.');return}
+ if(open.has(k)){letter(at(k));return}
+ if(at(k)!==turn()){fx(72);say(nope[k]);return}
  open.add(k);draw();fx(79,84);say(L[k].s+' Click it to pick it up!');
 }
 document.querySelectorAll('.o').forEach(o=>{o.onclick=()=>touch(o.dataset.k);o.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();touch(o.dataset.k)}}});
@@ -221,17 +227,17 @@ $('close').onclick=()=>$('dlg').close();
 $('dlg').addEventListener('close',()=>{
  if(!has(cur))return;if(!S.f[cur]){say('Saved, still sealed. Happy reading! Come back and open it after you have read that far.');return}
  if(cur==='box'){say('Your stay is complete, '+INN.name+'. Your passport has been stamped.');return}
- say(readN()<9?'Tucked away with your letters below. Somebody has just hidden the next one. Click around!':'Tucked away. Did you hear something click at the foot of the bed?')});
+ say(readN()<9?`Happy reading! ${back(turn()||'box')}, then click around to find your next letter.`:`Happy reading! ${back('box')}. Something at the foot of the bed will be ready for you.`)});
 $('next').onclick=()=>{const k=wait();if(k)letter(k)};
 function glow(k){const o=obj(k);o.classList.remove('hint');void o.getBoundingClientRect();o.classList.add('hint');
  const r=o.getBoundingClientRect(),v=$('view'),w=v.getBoundingClientRect();v.scrollBy({left:r.left+r.width/2-w.left-w.width/2,behavior:'smooth'})}
 $('clue').onclick=()=>{
- const k=turn();
+ const k=turn()?spot(turn()):'';
  if(k){if(open.has(k)){say('That envelope is right there. Click it to pick it up.');glow(k)}else if(hinted===k){hinted=k+'!';say(`Your clue again: “${L[k].c}” (Ask once more and I will show you.)`)}else if(hinted===k+'!'){say('Look closely. Something in the room is shimmering.');glow(k)}else{hinted=k;say(`“${L[k].c}”`)}return}
  const w=wait();if(w){say(`You already found Letter ${num(w)}. Open it when you have read that far, and the next one will be hidden for you.`);return}
  if(has('box')){say('You have found everything. The cat is impressed.');return}say('Try the heart at the foot of the bed.');glow('box')};
 $('tray').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled)letter(b.dataset.l)};
-$('reset').onclick=()=>{S={f:{},pick:'',ch:0};open.clear();hinted='';n={};save();draw();$('room').classList.remove('dim');say('Welcome back. The first letter is hidden in the room again.');$('clue').scrollIntoView({block:'center'})};
+$('reset').onclick=()=>{S={f:{},pick:'',ch:0};S.o=mix();open.clear();hinted='';n={};save();draw();$('room').classList.remove('dim');say('Welcome back. The first letter is hidden in the room again.');$('clue').scrollIntoView({block:'center'})};
 $('go').onclick=()=>{start();$('enter').close();fx(72,76,79,84)};
 $('quiet').onclick=()=>$('enter').close();
 draw();$('enter').showModal();

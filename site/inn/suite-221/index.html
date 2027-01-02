@@ -38,7 +38,7 @@ dialog{border:0;padding:0;background:none;width:min(580px,calc(100vw - 24px));ma
 .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}#in,#bd{text-align:center;display:grid;gap:16px;justify-items:center}#in h2,#bd h2{font-size:clamp(28px,6vw,36px);color:var(--rose)}#in svg{width:104px}
 #sus{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;width:100%}#sus button{padding:6px 6px 0;background:#fff;border-radius:4px;border:1px solid #d9c3b4;box-shadow:0 6px 12px #5b3a3040}#sus button:nth-child(odd){transform:rotate(-2deg)}#sus button:nth-child(even){transform:rotate(2deg)}#sus img{width:100%;display:block}@media(max-width:480px){#sus{grid-template-columns:1fr 1fr;width:78%}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+#tray .none{grid-column:1/-1;text-align:center;font-weight:700;font-size:17px;margin:0 auto;max-width:60ch}#tray button b{font-weight:800}#sealed #front{font-size:26px;font-weight:800;line-height:1.25}#paper #ps{margin:14px 0;opacity:1}#paper #ps:empty{display:none}#paper .lab{font-weight:800;font-size:16px;margin:0 0 6px;opacity:.85}</style>
 </head>
 <body>
 <header><div><h1>The Curious Teashop</h1><p>Room 221 at the Cozy Nook Inn. Somebody took the last slice of cake.</p></div><div><button id="music" aria-pressed="false">Music: off</button><button class="main" id="clue">Ask for a clue</button></div></header>
@@ -61,24 +61,24 @@ dialog{border:0;padding:0;background:none;width:min(580px,calc(100vw - 24px));ma
 <p id="say" aria-live="polite">The bell over the door jingles. Have a good look around, detective.</p>
 <section id="found"><h2>Your case notes</h2><div id="tray"></div><div id="foot"><p><a href="/cozy-nook-inn.html" style="color:inherit;font-weight:700">&larr; Back to the front desk</a></p><button id="reset">Start the case over</button></div></section>
 
-<dialog id="enter" aria-labelledby="et"><div class="card" id="in"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M20 84h80l-6 14H26z" fill="#f3d9cf" stroke="#c9973f" stroke-width="3"/><path d="M34 80V44l52-14v50z" fill="#f2c98a"/><path d="M34 44l52-14 8 8-46 14z" fill="#fff6ee"/><path d="M34 60l52-8v8l-52 8z" fill="#c8234a"/><path d="M34 68l52-8v5l-52 8z" fill="#fff6ee"/><circle cx="62" cy="31" r="10" fill="#d52b45"/><path d="M58 21q4-6 9-5-1 6-9 5z" fill="#4f7a52"/></svg><h2 id="et">There was one slice left.</h2><p>Now there are none. Nine letters are hidden around the teashop, and the tenth is for whoever solves the case.</p><div class="row"><button class="main" id="go">Come in, with music</button><button id="quiet">Come in quietly</button></div></div></dialog>
+<dialog id="enter" aria-labelledby="et"><div class="card" id="in"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M20 84h80l-6 14H26z" fill="#f3d9cf" stroke="#c9973f" stroke-width="3"/><path d="M34 80V44l52-14v50z" fill="#f2c98a"/><path d="M34 44l52-14 8 8-46 14z" fill="#fff6ee"/><path d="M34 60l52-8v8l-52 8z" fill="#c8234a"/><path d="M34 68l52-8v5l-52 8z" fill="#fff6ee"/><circle cx="62" cy="31" r="10" fill="#d52b45"/><path d="M58 21q4-6 9-5-1 6-9 5z" fill="#4f7a52"/></svg><h2 id="et">There was one slice left.</h2><p>Now there are none. Letters are hidden around the teashop, one at a time. Click around to find the first. The last one is for whoever solves the case.</p><div class="row"><button class="main" id="go">Come in, with music</button><button id="quiet">Come in quietly</button></div></div></dialog>
 <dialog id="dlg" aria-labelledby="ttl"><div id="sealed"><button id="seal" aria-label="Break the wax seal"><img src="envelope.webp" alt=""></button><p id="front"></p><div class="row"><button class="main" id="brk">Break the seal</button><button id="later">Save it for later</button></div></div>
-<article class="card" id="paper" hidden><h2 id="ttl" tabindex="-1"></h2><div id="body"></div><button class="main" id="close">Add it to my notes</button></article></dialog>
+<article class="card" id="paper" hidden><p class="lab" id="lab"></p><h2 id="ttl" tabindex="-1"></h2><div id="body"></div><p class="lab" id="ps"></p><button class="main" id="close">Add it to my notes</button></article></dialog>
 <dialog id="board" aria-labelledby="bt"><div class="card" id="bd"><h2 id="bt">Who took the last slice?</h2><p id="bm" aria-live="polite">Choose carefully, detective. Everybody is watching, and so is the cat.</p><div id="sus"></div><button id="leave">Think about it some more</button></div></dialog>
 <script>
 {
 const $=i=>document.getElementById(i),P=(...a)=>a.map(t=>`<p>${t}</p>`).join('');
 const L={
- cake:{t:'Open before our first date',s:'You lift the glass dome. Crumbs, strawberries, and an envelope where a slice used to be.',c:'Start at the scene of the crime. It’s under glass.',b:P('Dear guest,','Welcome to the Curious Teashop. I wish we were meeting on a calmer day.','At a quarter past three this afternoon, the very last slice of strawberry cake vanished from under its dome. Nobody heard a thing.','Your date is wrapped and waiting. Before you begin, make something warm to drink and keep a notebook close. You’ll want to write down who is fibbing.','The Keeper of the Keys')},
+ cake:{t:'Now that you’ve met',s:'You lift the glass dome. Crumbs, strawberries, and an envelope where a slice used to be.',c:'Start at the scene of the crime. It’s under glass.',b:P('Dear guest,','Welcome to the Curious Teashop. I wish we were meeting on a calmer day.','At a quarter past three this afternoon, the very last slice of strawberry cake vanished from under its dome. Nobody heard a thing.','You’re one chapter in, so you’ve met some of the locals. Make something warm to drink and keep a notebook close. You’ll want to write down who is fibbing.','The Keeper of the Keys')},
  pot:{t:'A note from your date',s:'You lift the lid. Somebody has been steeping a letter.',c:'Something is brewing on the little table, and it isn’t tea.',b:P('I’m soft-hearted, I live in a very small town, and I know everybody’s business.','I’ll offer you a biscuit first. Then I’ll tell you who was found in the library.','<b>My red flag:</b> everyone I know is a suspect.','<b>My green flag:</b> I promise it all turns out right in the end.')},
  till:{t:'The receipt',s:'Ding! The drawer slides open. There’s no money in it, only this.',c:'Follow the money. Somebody rang something up.',b:P('<b>The Curious Teashop</b>','One pot of rose tea<br>Two cups<br>One slice, strawberry','<b>Paid in full, 3:14 p.m.</b>','So nobody stole it. Somebody bought it, one minute before it disappeared. Then why won’t they say so?')},
  tin:{t:'What Mrs. Plumley said',s:'One of the tins isn’t holding tea at all.',c:'Seven tins on the middle shelf. One of them is a fibber.',b:P('“I was next door from two until four, icing forty buns. You can ask the forty people who ate them.','And I’ll remind you who baked that cake, dear. I can have a slice whenever I please.”')},
  umb:{t:'What Dot said',s:'You lift the pink umbrella. An envelope was keeping dry underneath.',c:'It’s pouring out there. Where would you leave something you wanted to keep dry?',b:P('“I’d been out delivering the post since noon, in that rain. My boots were full of it.','If I’d gone anywhere near that cake, you’d have found puddles.”','<b>Note:</b> the floor by the counter was perfectly dry.')},
  clock:{t:'What Mr. Finch said',s:'The clock swings to one side. Somebody tucked a letter behind it.',c:'It stopped at the very minute the cake went missing. Look behind it.',b:P('“At a quarter past three, I was locked in the cellar of my own bookshop. The door sticks.','Dot heard me calling and let me out at half past.”','<b>Note:</b> Dot says this is true. She also says he was sitting on a crate, reading, and didn’t want to come out.')},
  cat:{t:'Biscuit’s statement',s:'Biscuit lifts one paw. He’s been sitting on it the whole time.',c:'There’s one witness who hasn’t said a word. He’s on the window seat.',b:P('<b>Question:</b> Did you see who took the cake?<br><b>Answer:</b> Blinked.','<b>Question:</b> Was it somebody from the village?<br><b>Answer:</b> Yawned.','<b>Question:</b> Is it somebody who’s here with us right now?<br><b>Answer:</b> Purred. Very loudly.')},
- window:{t:'Open when you need a break',s:'You pull back the gingham. Rain, rooftops, and an envelope on the sill.',c:'Somebody has closed the curtains on a perfectly good view.',b:P('Look up from the page for a minute.','Listen for rain. If there isn’t any, pretend. Stretch your shoulders. Fill your cup back up.','The mystery will keep. Your tea won’t.')},
- book:{t:'Open when you think you know',s:'The top book opens. There’s an envelope where the last chapter should be.',c:'Somebody was reading at that table. Check the top of the pile.',b:P('Before you accuse anyone, look at that receipt again.','<b>Two</b> cups. One slice. Whoever bought it wasn’t only hungry. They were expecting somebody.','They knew you were coming, and they knew it would be today. Now, who in this shop could possibly know that?','Go and look at the board.')},
- box:{t:'Open when you’ve finished me',b:P('All right. It was me.','I didn’t steal it. I paid for it, and I hid it, because I’d heard you were coming. I couldn’t let somebody else have the last slice on the day we finally met.','There are two cups, you see. One is yours.','You followed every crumb. You listened to everybody, even the cat. You didn’t give up in the middle, when nothing made sense. That’s a good detective, and it’s even better company.','Come back any time it rains. Biscuit says you may have his seat.','Your date in Room 221')}
+ window:{t:'For when you need a break',s:'You pull back the gingham. Rain, rooftops, and an envelope on the sill.',c:'Somebody has closed the curtains on a perfectly good view.',b:P('Look up from the page for a minute.','Listen for rain. If there isn’t any, pretend. Stretch your shoulders. Fill your cup back up.','The mystery will keep. Your tea won’t.')},
+ book:{t:'For when you think you know',s:'The top book opens. There’s an envelope where the last chapter should be.',c:'Somebody was reading at that table. Check the top of the pile.',b:P('Before you accuse anyone, look at that receipt again.','<b>Two</b> cups. One slice. Whoever bought it wasn’t only hungry. They were expecting somebody.','They knew you were coming, and they knew it would be today. Now, who in this shop could possibly know that?','Go and look at the board.')},
+ box:{t:'For when you’ve finished me',b:P('All right. It was me.','I didn’t steal it. I paid for it, and I hid it, because I’d heard you were coming. I couldn’t let somebody else have the last slice on the day we finally met.','There are two cups, you see. One is yours.','You followed every crumb. You listened to everybody, even the cat. You didn’t give up in the middle, when nothing made sense. That’s a good detective, and it’s even better company.','Come back any time it rains. Biscuit says you may have his seat.','Your date in Room 221')}
 };
 const W=[['Mrs. Plumley','Mrs. Plumley was icing buns in front of forty people. She’d like an apology, and she’d like it in writing.'],['Mr. Finch','Mr. Finch was locked in his cellar with a good book. He says it was the best afternoon he’s had in years.'],['Dot','Dot was soaked to the skin, and the floor by the counter was dry. It wasn’t her.'],['Your date','']];
 const ks=Object.keys(L),nine=ks.slice(0,9);
@@ -86,6 +86,11 @@ const fun={door:['The bell jingles. Nobody’s there. It was only the rain, tryi
 let S={f:{},won:false},open=new Set,cur='',hinted='',n={};
 try{const s=JSON.parse(localStorage.getItem('room-221:'+INN.id));if(s&&s.f){ks.forEach(k=>{if(k in s.f)S.f[k]=s.f[k]?1:0});S.won=!!s.won}}catch(e){}
 const save=()=>{try{localStorage.setItem('room-221:'+INN.id,JSON.stringify(S))}catch(e){}};
+/* every stay hides the letters in a new order, and never starts in the same spot twice in a row */
+const mix=()=>{const a=[...nine];let p='';try{p=localStorage.getItem('last-room-221')||''}catch(e){}do{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}}while(a[0]===p);try{localStorage.setItem('last-room-221',a[0])}catch(e){}return a};
+try{const o=JSON.parse(localStorage.getItem('room-221:'+INN.id)).o;if(Array.isArray(o)&&o.length===9&&nine.every(k=>o.includes(k)))S.o=o}catch(e){}
+if(!S.o){S.o=mix();save()}
+const at=spot=>nine[S.o.indexOf(spot)],spot=k=>S.o[nine.indexOf(k)]||k;
 const obj=k=>document.querySelector(`[data-k=${k}]`),say=t=>$('say').textContent=t,readN=()=>nine.filter(k=>S.f[k]).length,has=k=>k in S.f;
 
 /* music: an original tiptoe tune for plucked strings and clarinet, made live in the browser */
@@ -107,19 +112,25 @@ $('music').onclick=()=>on?stop():start();document.addEventListener('visibilitych
 const key=`url("data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#3c2a30" stroke-width="7"><path d="M4 4l22 22M10 10l-5 6M16 16l-5 6"/><circle cx="32" cy="32" r="7"/></g><g stroke="#f7cf73" stroke-width="3.6"><path d="M4 4l22 22M10 10l-5 6M16 16l-5 6"/><circle cx="32" cy="32" r="7"/></g></svg>')}") 3 3, pointer`;
 document.documentElement.style.setProperty('--k',key);
 
+// One letter at a time: the next one is only put in the room after the one before it has been read.
+const WHEN=['after Chapter 1','after Chapter 3','after Chapter 5','after Chapter 7','after Chapter 9','when you’re halfway through','when you’re three chapters past halfway','when you’re almost at the end','when you have one chapter to go','after the last chapter'];
+const num=k=>ks.indexOf(k)+1,after=k=>'Open me '+WHEN[num(k)-1],back=k=>'Come back '+WHEN[num(k)-1].replace('after Chapter','after you’ve read Chapter').replace('after the last','after you’ve read the last'),wait=()=>ks.find(k=>has(k)&&!S.f[k])||'';
+const turn=()=>{const k=nine.find(x=>!S.f[x]);return k&&!has(k)?k:''};let miss=0;
+const nothing=()=>{const w=wait();say(w?`Nothing new yet. Open Letter ${num(w)} first, and the next one will be hidden.`:['Nothing here this time. Keep looking!','Not here. Try somewhere else.','No letter here. You’re getting warmer. Maybe.'][miss++%3])};
 function draw(){
- $('tray').innerHTML=ks.map(k=>{const h=has(k);return `<button data-l="${k}" ${h?'':'disabled'}>${h?L[k].t:k==='box'?'Solve the case':'Still hidden'}${h&&!S.f[k]?'<small>Sealed</small>':''}</button>`}).join('');
- nine.forEach(k=>{obj(k).classList.toggle('open',has(k)||open.has(k));obj(k).classList.toggle('read',has(k))});
+ const w=wait(),t=turn();$('tray').innerHTML=`<p class="none">${w?`You found Letter ${num(w)}! It says: ${after(w)}. Tap it below when you’re ready.`:t&&num(t)>1?`${back(t)}, then click around to find Letter ${num(t)}.`:t?'Letter 1 is hidden somewhere in this room. Click around and find it!':has('box')?'You’ve read all ten letters. Come back to them any time.':back(ks[9])+'. The last one is for whoever solves the case. Try the case board.'}</p>`+ks.filter(has).map(k=>`<button data-l="${k}"><b>Letter ${num(k)}</b>${after(k)}<small>${S.f[k]?L[k].t:'Found, still sealed'}</small></button>`).join('');
+ nine.forEach(k=>{obj(k).classList.toggle('open',has(at(k))||open.has(k));obj(k).classList.toggle('read',has(at(k)))});
  obj('box').classList.toggle('open',S.won);obj('box').classList.toggle('read',!!S.f.box)}
-function letter(k){cur=k;const r=S.f[k];$('front').textContent=$('ttl').textContent=L[k].t;$('body').innerHTML=L[k].b;$('sealed').hidden=!!r;$('paper').hidden=!r;$('dlg').showModal()}
+function letter(k){cur=k;const r=S.f[k];$('ttl').textContent=L[k].t;$('front').textContent=$('lab').textContent=after(k);$('brk').textContent=['I read Chapter 1','I read Chapter 3','I read Chapter 5','I read Chapter 7','I read Chapter 9','I’m halfway','I’ve read that far','I’m almost there','One chapter to go','I finished the book'][num(k)-1]+'. Open it!';$('body').innerHTML=L[k].b;{const i=num(k);$('ps').textContent=i<10?`${back(ks[i])} to find Letter ${i+1}.`:''}$('sealed').hidden=!!r;$('paper').hidden=!r;$('dlg').showModal()}
 function touch(k){
  const o=obj(k);o.classList.remove('hint');
  if(fun[k]){const i=n[k]=(n[k]||0)+1;say(fun[k][(i-1)%2]);if(k==='door'){const b=$('bell');b.classList.remove('ding');void b.getBoundingClientRect();b.classList.add('ding');fx(96,100,96,100)}else fx(60);return}
  if(k==='box'){if(S.won){letter('box');return}const r=readN();
   if(r<9){say(`Four suspects and a lot of red string. You’ve read ${r} of the 9 letters, so it’s too soon to accuse anyone.`);fx(64,63);return}
   $('bm').textContent='Choose carefully, detective. Everybody is watching, and so is the cat.';$('board').showModal();return}
- if(has(k)){say(S.f[k]?'You’ve already searched here. The letter is in your case notes below.':'You already took this envelope. It’s in your case notes, still sealed.');return}
- if(open.has(k)){letter(k);return}
+ if(has(at(k))){say(S.f[at(k)]?'You’ve already searched here. The letter is in your case notes below.':'You already took this envelope. It’s in your case notes, still sealed.');return}
+ if(open.has(k)){letter(at(k));return}
+ if(at(k)!==turn()){nothing();return}
  open.add(k);draw();fx(72,76);if(k==='till')fx(96,103);say(L[k].s+' Click it to pick it up.')}
 $('sus').innerHTML=W.map((w,i)=>`<button data-i="${i}" aria-label="Accuse ${w[0]}"><img src="s${i+1}.webp" alt=""></button>`).join('');
 $('sus').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;if(i<3){fx(60,59,55);$('bm').textContent=W[i][1];return}
@@ -133,10 +144,11 @@ $('dlg').addEventListener('close',()=>{
  if(!has(cur))return;if(!S.f[cur]){say('Tucked into your case notes, still sealed.');return}
  if(S.f.box){say('Case closed. Help yourself to the other fork.');return}
  const hid=nine.filter(k=>!has(k)).length,un=9-hid-readN();
- say(hid?`${hid} more ${hid===1?'letter':'letters'} hidden in the teashop.`:un?`You have all nine. ${un} still sealed.`:'You’ve read all nine. Go to the case board and tell them who did it.')});
+ say(hid?`Happy reading! ${back(turn()||ks[9])}, then click around to find your next letter.`:'You’ve read all nine. Go to the case board and tell them who did it.')});
 function glow(k){const o=obj(k);o.classList.remove('hint');void o.getBoundingClientRect();o.classList.add('hint');const r=o.getBoundingClientRect(),v=$('view'),w=v.getBoundingClientRect();v.scrollBy({left:r.left+r.width/2-w.left-w.width/2,behavior:'smooth'})}
 $('clue').onclick=()=>{
- const k=nine.find(x=>!has(x));
+ const sl_=wait();if(sl_&&sl_!=='box'){say(`You already found Letter ${num(sl_)}. Open it when you’ve read that far, and the next one will be hidden.`);return}
+ const k=turn()?spot(turn()):'';
  if(k){if(open.has(k)){say('That envelope is right there. Click it to pick it up.');glow(k)}else if(hinted===k){say('Look closely. Something in the shop is glowing.');glow(k)}else{hinted=k;say(L[k].c+' (Ask again and I’ll show you.)')}return}
  if(readN()<9){say('Everything is found. Open the sealed letters in your case notes below.');return}
  if(S.f.box){say('Case closed. Biscuit has been paid in cream.');return}
@@ -144,7 +156,7 @@ $('clue').onclick=()=>{
  if(hinted==='box'){say('Who knew you were coming today? It’s the one without a face: your date.');glow('box');return}
  hinted='box';say('Three of them have an alibi. Look for the one who never gave a statement. (Ask again for the answer.)');glow('box')};
 $('tray').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled)letter(b.dataset.l)};
-$('reset').onclick=()=>{S={f:{},won:false};open.clear();hinted='';n={};save();draw();say('Fresh tablecloth, fresh case. Somebody took the last slice of cake.');$('clue').scrollIntoView({block:'center'})};
+$('reset').onclick=()=>{S={f:{},won:false};S.o=mix();open.clear();hinted='';n={};save();draw();say('Fresh tablecloth, fresh case. Somebody took the last slice of cake.');$('clue').scrollIntoView({block:'center'})};
 $('go').onclick=()=>{start();$('enter').close();fx(96,100,96)};$('quiet').onclick=()=>$('enter').close();
 draw();$('enter').showModal();
 }

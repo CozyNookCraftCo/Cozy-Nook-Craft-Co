@@ -103,11 +103,11 @@ dialog::backdrop{background:#07040aee}
 <style>#body p{font-size:19px}#in p.w{font-size:15px;color:var(--pink)}#paper button{color:#fff}#seal{aspect-ratio:auto}#seal img{width:100%;display:block;filter:drop-shadow(0 18px 22px #000a)}
 #paper{border:0;border-radius:3px;background:#eadbc2;box-shadow:0 24px 50px #000b,inset 0 0 70px #8a5a3a77}
 #tray svg{display:none}#tray button::before{content:"";width:74px;height:52px;background:url(envelope.webp) center/contain no-repeat}#tray :disabled::before{opacity:.28;filter:grayscale(.6)}
-</style>
-<dialog id="enter" aria-labelledby="et"><div id="in"><svg viewBox="0 0 130 170" aria-hidden="true"><path d="M6 4h118v164H6z" fill="#0b0609"/><path d="M17 14h96v154H17z" fill="#4a2c27"/><path d="M28 26h34v54H28zM68 26h34v54H68zM28 108h34v50H28zM68 108h34v50H68z" fill="#331d1c"/><text x="65" y="102" text-anchor="middle" font-family="Jolly Lodger,serif" font-size="26" fill="#e9c778">1313</text><circle cx="103" cy="96" r="6" fill="#e9c778"/><circle cx="103" cy="96" r="2" fill="#0b0609"/></svg><h2 id="et">This door was not here yesterday.</h2><p>Nine letters are hidden inside. The tenth is behind a door that something would like you to open.</p><p class="w">Contains jump scares and sudden loud sounds. No gore. You can switch the scares off any time.</p><div class="row"><button class="main" id="go">Enter if you dare</button><button id="soft">Enter without jump scares</button></div></div></dialog>
+#tray .none{grid-column:1/-1;text-align:center;font-weight:700;font-size:17px;margin:0 auto;max-width:60ch}#tray button b{font-weight:800}#sealed #front{font-size:26px;font-weight:800;line-height:1.25}#paper #ps{margin:14px 0;opacity:1}#paper #ps:empty{display:none}#paper .lab{font-weight:800;font-size:16px;margin:0 0 6px;opacity:.85}</style>
+<dialog id="enter" aria-labelledby="et"><div id="in"><svg viewBox="0 0 130 170" aria-hidden="true"><path d="M6 4h118v164H6z" fill="#0b0609"/><path d="M17 14h96v154H17z" fill="#4a2c27"/><path d="M28 26h34v54H28zM68 26h34v54H68zM28 108h34v50H28zM68 108h34v50H68z" fill="#331d1c"/><text x="65" y="102" text-anchor="middle" font-family="Jolly Lodger,serif" font-size="26" fill="#e9c778">1313</text><circle cx="103" cy="96" r="6" fill="#e9c778"/><circle cx="103" cy="96" r="2" fill="#0b0609"/></svg><h2 id="et">This door was not here yesterday.</h2><p>Letters are hidden inside, one at a time. Click around to find the first. The last is behind a door that something would like you to open.</p><p class="w">Contains jump scares and sudden loud sounds. No gore. You can switch the scares off any time.</p><div class="row"><button class="main" id="go">Enter if you dare</button><button id="soft">Enter without jump scares</button></div></div></dialog>
 <dialog id="dlg" aria-labelledby="ttl">
   <div id="sealed"><button id="seal" aria-label="Break the wax seal"><img src="envelope.webp" alt=""></button><p id="front"></p><div class="row"><button class="main" id="brk">Break the seal</button><button id="later">Save it for later</button></div></div>
-  <article id="paper" hidden><h2 id="ttl" tabindex="-1"></h2><div id="body"></div><button class="main" id="close">Put it down slowly</button></article>
+  <article id="paper" hidden><p class="lab" id="lab"></p><h2 id="ttl" tabindex="-1"></h2><div id="body"></div><p class="lab" id="ps"></p><button class="main" id="close">Put it down slowly</button></article>
 </dialog>
 
 <div id="boo" aria-hidden="true"><img src="boo.webp" alt=""></div>
@@ -115,22 +115,27 @@ dialog::backdrop{background:#07040aee}
 {
 const $=i=>document.getElementById(i),P=(...a)=>a.map(t=>`<p>${t}</p>`).join('');
 const L={
- spider:{t:'Open before our first date',s:'The spider lowers itself down, slowly. It has brought you something.',c:'Look up. Slowly. Somebody has been spinning all night.',b:P('Dear guest,','We don’t have a Room 1313. If you’re reading this, please describe it to us, because we would love to know what it looks like.','Before you begin your book, check the closet. Check under the bed. Leave one light on.','If something asks you to read out loud, be polite.','The Keeper of the Keys')},
+ spider:{t:'Now that you’ve met',s:'The spider lowers itself down, slowly. It has brought you something.',c:'Look up. Slowly. Somebody has been spinning all night.',b:P('Dear guest,','We don’t have a Room 1313. If you’re reading this, please describe it to us, because we would love to know what it looks like.','You’ve read the first chapter, so it knows you’re here. Check the closet. Check under the bed. Leave one light on.','If something asks you to read out loud, be polite.','The Keeper of the Keys')},
  raven:{t:'A note from your date',s:'The raven drops an envelope and pretends it didn’t.',c:'Something with feathers is minding your post.',b:P('You came. They usually don’t.','I’m quiet at first. I’ll let you get comfortable. Then I’ll make you wonder what that sound was.','<b>My red flag:</b> you’ll sleep with the lights on.','<b>My green flag:</b> I’ll never let you feel alone.','Not even when you are.')},
  fire:{t:'The house rules',s:'The fire spits out an envelope. It isn’t even warm.',c:'Some letters refuse to burn.',b:P('If the chair is rocking, somebody is using it.','If you hear your name, no you didn’t.','If the candles go out, stay still, and whatever you do, don’t look for the eyes.','If you must knock on the door, <b>knock three times. Never four.</b>')},
  chair:{t:'From the last guest',s:'You lift the blanket. The chair keeps rocking.',c:'It hasn’t stopped moving since you came in. Look under the blanket.',b:P('I only stayed for four letters, so I’ll be quick.','There’s a person in the painting over the fireplace. When I checked in, they were standing by the house.','They aren’t standing by the house anymore.','Go and look. Then read another letter, and look again.')},
- gram:{t:'Open when you hear something',s:'The record skips. An envelope slides out of the horn.',c:'It’s playing your song. Do you remember choosing it?',b:P('It’s the pipes.','Old buildings settle. Wood creaks. Wind gets in under the doors.','It’s just the pipes.','This room doesn’t have any pipes.')},
- window:{t:'Open when you need to stop for the night',s:'You pull the curtains open. There’s an envelope on the sill.',c:'It’s only a branch tapping. Go on, check.',b:P('Close me. It’s all right. I can wait.','Turn on a lamp. Put on something silly. Text a friend and tell them about the terrible book you’re reading.','Nothing in these pages can follow you out of them.','I did ask.')},
+ gram:{t:'For when you hear something',s:'The record skips. An envelope slides out of the horn.',c:'It’s playing your song. Do you remember choosing it?',b:P('It’s the pipes.','Old buildings settle. Wood creaks. Wind gets in under the doors.','It’s just the pipes.','This room doesn’t have any pipes.')},
+ window:{t:'For when you need to stop for the night',s:'You pull the curtains open. There’s an envelope on the sill.',c:'It’s only a branch tapping. Go on, check.',b:P('Close me. It’s all right. I can wait.','Turn on a lamp. Put on something silly. Text a friend and tell them about the terrible book you’re reading.','Nothing in these pages can follow you out of them.','I did ask.')},
  doll:{t:'A letter from the doll',s:'The doll was sitting on a letter. She is still smiling.',c:'She has been watching you this whole time. Ask her nicely.',b:P('i did not move.','you blinked.','i like your hair. i like your blanket. i like the place where you sleep.','can i come home with you? i am very small. i do not eat much.')},
- mirror:{t:'Open when you feel watched',s:'The sheet slides to the floor. An envelope is stuck to the glass.',c:'Why would anyone cover that up?',b:P('Turn around.','Nothing there? Good.','Now look at the mirror again, and count the people in the room.','Count again.')},
+ mirror:{t:'For when you feel watched',s:'The sheet slides to the floor. An envelope is stuck to the glass.',c:'Why would anyone cover that up?',b:P('Turn around.','Nothing there? Good.','Now look at the mirror again, and count the people in the room.','Count again.')},
  floor:{t:'Something scratched this',s:'The board lifts with a groan. Something has been keeping letters down here.',c:'One of the boards creaks more than the others. Mind your step.',b:P('please','i have been in here a long time. i only want to ask you one thing.','three knocks and i will know it is you.','three. and then wait.','four is rude.')},
- door:{t:'Open when you’ve finished me',b:P('You knocked. Three times, and then you waited. Do you know how long it’s been since anybody had manners?','I didn’t mean to frighten you. Well, I did, a little. It gets so quiet in 1313.','Here is the thing I wanted to ask. I love stories, but my hands go straight through the pages. Would you read to me sometimes?','You don’t have to do anything special. Just read out loud now and then, when the house is still.','I’ll be the draft by your shoulder. Leave a light on for me.','Your date in Room 1313')}
+ door:{t:'For when you’ve finished me',b:P('You knocked. Three times, and then you waited. Do you know how long it’s been since anybody had manners?','I didn’t mean to frighten you. Well, I did, a little. It gets so quiet in 1313.','Here is the thing I wanted to ask. I love stories, but my hands go straight through the pages. Would you read to me sometimes?','You don’t have to do anything special. Just read out loud now and then, when the house is still.','I’ll be the draft by your shoulder. Leave a light on for me.','Your date in Room 1313')}
 };
 const ks=Object.keys(L),hid=ks.slice(0,9);
 const fun={candles:['The candles go out. Don’t look for the eyes.','You light the candles. All of them. Quickly.']};
 let S={f:{},pick:'',door:false},open=new Set,cur='',hinted='',n={},scared={},scares=true,kn=0,kt=0;
 try{const s=JSON.parse(localStorage.getItem('room-1313:'+INN.id));if(s&&s.f){ks.forEach(k=>{if(k in s.f)S.f[k]=s.f[k]?1:0});S.door=!!s.door}}catch(e){}
 const save=()=>{try{localStorage.setItem('room-1313:'+INN.id,JSON.stringify(S))}catch(e){}};
+/* every stay hides the letters in a new order, and never starts in the same spot twice in a row */
+const mix=()=>{const a=[...hid];let p='';try{p=localStorage.getItem('last-room-1313')||''}catch(e){}do{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}}while(a[0]===p);try{localStorage.setItem('last-room-1313',a[0])}catch(e){}return a};
+try{const o=JSON.parse(localStorage.getItem('room-1313:'+INN.id)).o;if(Array.isArray(o)&&o.length===9&&hid.every(k=>o.includes(k)))S.o=o}catch(e){}
+if(!S.o){S.o=mix();save()}
+const at=spot=>hid[S.o.indexOf(spot)],spot=k=>S.o[hid.indexOf(k)]||k;
 const obj=k=>document.querySelector(`[data-k=${k}]`),say=t=>$('say').textContent=t,has=k=>k in S.f,readN=()=>hid.filter(k=>S.f[k]).length,room=$('room');
 
 let ac,out,on=false,timer,step=0,next=0;
@@ -167,16 +172,21 @@ function boo(id){if(!scares||scared[id]||calm.matches)return 0;scared[id]=1;shri
 function slam(){if(!scares||scared.window||calm.matches)return;scared.window=1;thud(.8);setTimeout(()=>thud(.8),160);re(room,'slam');re($('view'),'shake');say('Two hands hit the glass, and slide away. There’s an envelope on the sill.')}
 const sl=()=>{$('scares').textContent='Jump scares: '+(scares?'on':'off');$('scares').setAttribute('aria-pressed',scares)};
 $('scares').onclick=()=>{scares=!scares;sl()};
+// One letter at a time: the next one is only put in the room after the one before it has been read.
+const WHEN=['after Chapter 1','after Chapter 3','after Chapter 5','after Chapter 7','after Chapter 9','when you’re halfway through','when you’re three chapters past halfway','when you’re almost at the end','when you have one chapter to go','after the last chapter'];
+const num=k=>ks.indexOf(k)+1,after=k=>'Open me '+WHEN[num(k)-1],back=k=>'Come back '+WHEN[num(k)-1].replace('after Chapter','after you’ve read Chapter').replace('after the last','after you’ve read the last'),wait=()=>ks.find(k=>has(k)&&!S.f[k])||'';
+const turn=()=>{const k=hid.find(x=>!S.f[x]);return k&&!has(k)?k:''};let miss=0;
+const nothing=()=>{const w=wait();say(w?`Nothing new yet. Open Letter ${num(w)} first, and the next one will be hidden.`:['Nothing here this time. Keep looking!','Not here. Try somewhere else.','No letter here. You’re getting warmer. Maybe.'][miss++%3])};
 function draw(){
- $('tray').innerHTML=ks.map(k=>{const h=has(k);return `<button data-l="${k}" ${h?'':'disabled'}><svg viewBox="0 0 64 44" aria-hidden="true"><use href="#env"/></svg>${h?L[k].t:k==='door'?'Behind the locked door':'Still hidden'}${h&&!S.f[k]?'<small>Sealed</small>':''}</button>`}).join('');
- hid.forEach(k=>{obj(k).classList.toggle('open',has(k)||open.has(k));obj(k).classList.toggle('read',has(k))});
+ const w=wait(),t=turn();$('tray').innerHTML=`<p class="none">${w?`You found Letter ${num(w)}! It says: ${after(w)}. Tap it below when you’re ready.`:t&&num(t)>1?`${back(t)}, then click around to find Letter ${num(t)}.`:t?'Letter 1 is hidden somewhere in this room. Click around and find it!':has('door')?'You’ve read all ten letters. Come back to them any time.':back(ks[9])+'. The last one is behind the locked door. Remember the house rules.'}</p>`+ks.filter(has).map(k=>`<button data-l="${k}"><svg viewBox="0 0 64 44" aria-hidden="true"><use href="#env"/></svg><b>Letter ${num(k)}</b>${after(k)}<small>${S.f[k]?L[k].t:'Found, still sealed'}</small></button>`).join('');
+ hid.forEach(k=>{obj(k).classList.toggle('open',has(at(k))||open.has(k));obj(k).classList.toggle('read',has(at(k)))});
  obj('door').classList.toggle('open',S.door);obj('door').classList.toggle('read',has('door'));
  const r=readN(),z=.24+r*.29;$('fig').style.transform=`translate(${499.5-r*.5}px,${146.7+r*r*1.300}px) scale(${z})`;$('fig').style.opacity=r===9?0:1;
 }
 function letter(k){
- cur=k;const r=S.f[k];$('front').textContent=$('ttl').textContent=L[k].t;$('body').innerHTML=L[k].b;
+ cur=k;const r=S.f[k];$('ttl').textContent=L[k].t;$('front').textContent=$('lab').textContent=after(k);$('brk').textContent=['I read Chapter 1','I read Chapter 3','I read Chapter 5','I read Chapter 7','I read Chapter 9','I’m halfway','I’ve read that far','I’m almost there','One chapter to go','I finished the book'][num(k)-1]+'. Open it!';$('body').innerHTML=L[k].b;
  const bs=$('body').querySelectorAll('.pick button');bs.forEach(b=>{b.setAttribute('aria-pressed',b.textContent===S.pick);b.onclick=()=>{S.pick=b.textContent;save();bs.forEach(x=>x.setAttribute('aria-pressed',x===b))}});
- $('sealed').hidden=!!r;$('paper').hidden=!r;$('dlg').showModal();
+ {const i=num(k);$('ps').textContent=i<10?`${back(ks[i])} to find Letter ${i+1}.`:''}$('sealed').hidden=!!r;$('paper').hidden=!r;$('dlg').showModal();
 }
 
 const left=()=>{const m=9-readN();return `${m} more ${m===1?'letter':'letters'} to read.`};
@@ -195,8 +205,9 @@ function touch(k){
  if(k==='pic'){const r=readN();fx(39,45);say(r===9?'The painting is empty. There is only the house.':r>6?'They are right up against the canvas. You can see their eyes.':r>3?'They are halfway down the path. They weren’t before.':r?'Somebody is standing on the path. Were they that close before?':'An old house on a hill, with somebody standing by the door.');return}
  if(k==='candles'){const i=n[k]=(n[k]||0)+1;say(fun[k][(i-1)%2]);room.classList.toggle('dim');fx(40,34);if(room.classList.contains('dim'))setTimeout(()=>room.classList.contains('dim')&&!$('dlg').open&&boo('dark'),2600);return}
  if(k==='door'){if(S.door){letter('door');return}knock();return}
- if(has(k)){say(S.f[k]?'You already searched here. Do you really want to look again?':'You already took this envelope. It is below, still sealed.');return}
- if(open.has(k)){letter(k);return}
+ if(has(at(k))){say(S.f[at(k)]?'You already searched here. Do you really want to look again?':'You already took this envelope. It is below, still sealed.');return}
+ if(open.has(k)){letter(at(k));return}
+ if(at(k)!==turn()){nothing();return}
  open.add(k);draw();fx(51,57);say(L[k].s+' Click it to pick it up.');
  if(k==='mirror')setTimeout(()=>boo('mirror'),750);if(k==='window')setTimeout(slam,900);
 }
@@ -208,10 +219,11 @@ $('dlg').addEventListener('close',()=>{
  if(!has(cur))return;if(!S.f[cur]){say('Saved, still sealed. It is waiting below. Patiently.');return}
  if(S.f.door&&readN()===9){say('You may leave now. The door will be here if you ever want to read to someone.');return}
  const h=hid.filter(k=>!has(k)).length,u=9-h-readN();
- say(h?`${h} more ${h===1?'letter':'letters'} hidden here. Did something in the painting just move?`:u?`You have found all nine. ${u} still sealed.`:'The painting is empty. Something is waiting behind the locked door.')});
+ say(h?`Happy reading! ${back(turn()||ks[9])}, then click around to find your next letter.`:'The painting is empty. Something is waiting behind the locked door.')});
 function glow(o){o.classList.remove('hint');void o.getBoundingClientRect();o.classList.add('hint');const r=o.getBoundingClientRect(),v=$('view'),w=v.getBoundingClientRect();v.scrollBy({left:r.left+r.width/2-w.left-w.width/2,behavior:'smooth'})}
 $('clue').onclick=()=>{
- const k=hid.find(x=>!has(x));
+ const sl_=wait();if(sl_&&sl_!=='door'){say(`You already found Letter ${num(sl_)}. Open it when you’ve read that far, and the next one will be hidden.`);return}
+ const k=turn()?spot(turn()):'';
  if(k){if(open.has(k)){say('That envelope is right there. Click it to pick it up.');glow(obj(k))}else if(hinted===k){say('Look closely. Something in the room is flickering.');glow(obj(k))}else{hinted=k;say(L[k].c+' (Ask again and I will show you.)')}return}
  if(readN()<9){say('Everything is found. Open the sealed letters below, if you dare.');return}
  if(S.f.door){say('You have found everything. It would like a story now, please.');return}
@@ -219,7 +231,7 @@ $('clue').onclick=()=>{
  if(hinted==='door'){say('Click the door three times, then wait. Never four.');glow(obj('door'));return}
  hinted='door';say('The house rules tell you how to knock. (Ask again for more help.)')};
 $('tray').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled)letter(b.dataset.l)};
-$('reset').onclick=()=>{clearTimeout(kt);kn=0;S={f:{},pick:'',door:false};open.clear();hinted='';n={};scared={};save();draw();room.classList.remove('dim','slam');say('Everything is back where it was. Even the person in the painting.');$('clue').scrollIntoView({block:'center'})};
+$('reset').onclick=()=>{clearTimeout(kt);kn=0;S={f:{},pick:'',door:false};S.o=mix();open.clear();hinted='';n={};scared={};save();draw();room.classList.remove('dim','slam');say('Everything is back where it was. Even the person in the painting.');$('clue').scrollIntoView({block:'center'})};
 const mv=e=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(room.getScreenCTM().inverse());$('torch').setAttribute('cx',p.x);$('torch').setAttribute('cy',p.y)};
 room.addEventListener('pointermove',e=>room.classList.contains('dim')&&mv(e));room.addEventListener('pointerdown',mv);
 $('go').onclick=()=>{scares=true;sl();start();$('enter').close();thud(.4)};

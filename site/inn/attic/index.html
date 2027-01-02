@@ -121,11 +121,11 @@ dialog::backdrop{background:#14163acc}
 #seal{aspect-ratio:auto}#seal img{width:100%;display:block;filter:drop-shadow(0 18px 22px #0a0c2a90)}
 #paper{border:0;border-radius:3px;background:#fdf3e4;box-shadow:0 24px 50px #0a0c2aa0,inset 0 0 60px #d9b89a55}
 #tray svg{display:none}#tray button::before{content:"";width:74px;height:52px;background:url(envelope.webp) center/contain no-repeat}#tray :disabled::before{opacity:.3;filter:grayscale(.6)}
-</style>
-<dialog id="enter" aria-labelledby="et"><div id="in"><svg viewBox="0 0 130 170" aria-hidden="true"><path d="M6 166V68Q6 6 65 6t59 62v98z" fill="url(#gd)"/><path d="M17 166V70q0-52 48-52t48 52v96z" fill="#b8406c"/><path d="M41 166V26M65 166V18M89 166V26" stroke="#93305a" stroke-width="3"/><rect x="34" y="60" width="62" height="34" rx="8" fill="#fbe5a8"/><text x="65" y="85" text-anchor="middle" font-family="Berkshire Swash,serif" font-size="24" fill="#2d2450">333</text><circle cx="98" cy="118" r="7" fill="#fbe5a8"/></svg><h2 id="et">This attic isn’t on the map.</h2><p>Nine letters are hidden here. Read them all, learn the spell, and wake the tiny door.</p><div class="row"><button class="main" id="go">Unlock with music</button><button id="quiet">Enter quietly</button></div></div></dialog>
+#tray .none{grid-column:1/-1;text-align:center;font-weight:700;font-size:17px;margin:0 auto;max-width:60ch}#tray button b{font-weight:800}#sealed #front{font-size:26px;font-weight:800;line-height:1.25}#paper #ps{margin:14px 0;opacity:1}#paper #ps:empty{display:none}#paper .lab{font-weight:800;font-size:16px;margin:0 0 6px;opacity:.85}</style>
+<dialog id="enter" aria-labelledby="et"><div id="in"><svg viewBox="0 0 130 170" aria-hidden="true"><path d="M6 166V68Q6 6 65 6t59 62v98z" fill="url(#gd)"/><path d="M17 166V70q0-52 48-52t48 52v96z" fill="#b8406c"/><path d="M41 166V26M65 166V18M89 166V26" stroke="#93305a" stroke-width="3"/><rect x="34" y="60" width="62" height="34" rx="8" fill="#fbe5a8"/><text x="65" y="85" text-anchor="middle" font-family="Berkshire Swash,serif" font-size="24" fill="#2d2450">333</text><circle cx="98" cy="118" r="7" fill="#fbe5a8"/></svg><h2 id="et">This attic isn’t on the map.</h2><p>Letters are hidden here, one at a time. Click around to find the first. Read them all, learn the spell, and wake the tiny door.</p><div class="row"><button class="main" id="go">Unlock with music</button><button id="quiet">Enter quietly</button></div></div></dialog>
 <dialog id="dlg" aria-labelledby="ttl">
   <div id="sealed"><button id="seal" aria-label="Break the wax seal"><img src="envelope.webp" alt=""></button><p id="front"></p><div class="row"><button class="main" id="brk">Break the seal</button><button id="later">Save it for later</button></div></div>
-  <article id="paper" hidden><h2 id="ttl" tabindex="-1"></h2><div id="body"></div><button class="main" id="close">Tuck it away</button></article>
+  <article id="paper" hidden><p class="lab" id="lab"></p><h2 id="ttl" tabindex="-1"></h2><div id="body"></div><p class="lab" id="ps"></p><button class="main" id="close">Tuck it away</button></article>
 </dialog>
 
 <script>
@@ -133,19 +133,19 @@ dialog::backdrop{background:#14163acc}
 const $=i=>document.getElementById(i),P=(...a)=>a.map(t=>`<p>${t}</p>`).join('');
 const gifts=['Speak with dragons','Open any door','Step inside any book'];
 const L={
- chest:{t:'Open before our first date',s:'The chest creaks open. No gold, but something better.',c:'Pirates would look here first.',b:P('Dear traveler,','We don’t remember building this attic. One morning there was simply another staircase.','Your date is wrapped and waiting. Before you meet, light something that glows, pour something warm, and tell the ordinary world you’ll be back later.','Then turn the first page and step through.','The Keeper of the Keys')},
+ chest:{t:'Now that you’ve met',s:'The chest creaks open. No gold, but something better.',c:'Pirates would look here first.',b:P('Dear traveler,','We don’t remember building this attic. One morning there was simply another staircase.','You’ve read one chapter, so you’ve already stepped through. Light something that glows, pour something warm, and tell the ordinary world you’ll be back later.','Mind the dragon. It’s small, but it’s proud.','The Keeper of the Keys')},
  owl:{t:'A note from your date',s:'The owl shuffles over. It was sitting on your mail.',c:'Whooo has your mail? Look up.',b:P('Greetings, brave one.','I come with a map, a prophecy and at least one person who should not be trusted with a sword.','<b>My red flag:</b> I may ruin real life for you a little.','<b>My green flag:</b> I’ll take you somewhere you’ve never been, and I’ll always bring you home.')},
  tea:{t:'The rules of the attic',s:'The lid lifts itself off the teapot, very politely.',c:'Something is brewing, and it isn’t tea.',b:P('Do not feed the dragon after midnight. It is always after midnight.','If the candles go out, let the fireflies have their turn.','If a door appears that wasn’t there before, knock first.','If you hear music, you may dance.')},
  hat:{t:'The first half of a spell',s:'The hat floats up. No rabbit. Just a letter.',c:'Abracadabra. Look under something pointy.',b:P('Four sleeping stones guard the tiny door.','<b>Wake the moon before the others,<br>then the rose, as roses do.</b>','The rest of the spell flew off. Try looking somewhere with pages.')},
  book:{t:'The second half of a spell',s:'The pages flutter, and an envelope floats free.',c:'It hovers, it flutters, and it knows a few spells.',b:P('Found me. Now, where were we?','<b>Next the star, to light your way,<br>and last the leaf, to let you through.</b>','Say it softly. The door startles easily.')},
  shroom:{t:'A letter from the dragon',s:'Something was growing between the mushrooms.',c:'Look for the little garden that glows in the dark.',b:P('hello','i am small but i am very brave','i sleep on the rug so nobody steals the rug','if you are sad you can sit by me. i am warm. i make smoke that looks like hearts, but only by accident','do not tell the owl')},
- chair:{t:'Open when you believe in magic again',s:'You move the cushion, and there it is.',c:'Sit down a while. No, not on that.',b:P('There. Did you feel it? That little hum just behind your ribs?','You had it when you were small. You never lost it. You only put it somewhere safe.','The attic would like to give you a gift. Choose one.')+`<div class="pick">${gifts.map(x=>`<button aria-pressed="false">${x}</button>`).join('')}</div>`},
+ chair:{t:'For when you believe in magic again',s:'You move the cushion, and there it is.',c:'Sit down a while. No, not on that.',b:P('There. Did you feel it? That little hum just behind your ribs?','You had it when you were small. You never lost it. You only put it somewhere safe.','The attic would like to give you a gift. Choose one.')+`<div class="pick">${gifts.map(x=>`<button aria-pressed="false">${x}</button>`).join('')}</div>`},
  ball:{t:'What the crystal ball saw',s:'The mist clears, and there is an envelope behind the glass.',c:'It sees your future. It also sees your mail.',b:P('I see a long journey. You will take it sitting down.','I see a blanket, a warm cup, and a bedtime you will completely ignore.','I see someone you trusted in chapter two. Hmm. I’d rather not say.','I see that you are going to need more bookshelves.')},
- dragon:{t:'Open when you meet the villain',s:'The dragon opens one eye, sighs, and rolls off the envelope it was guarding.',c:'Every dragon guards a treasure. Even a very small one.',b:P('Ah. You’ve met.','Don’t be frightened. Villains are only ever as tall as the shadow they stand in front of.','Watch what they want. Watch what they’re afraid of. And notice who is standing a little too close to them.','If it gets too dark, borrow the dragon. It has been practicing its roar.')},
- door:{t:'Open when you’ve finished me',c:'',b:''}
+ dragon:{t:'For when you meet the villain',s:'The dragon opens one eye, sighs, and rolls off the envelope it was guarding.',c:'Every dragon guards a treasure. Even a very small one.',b:P('Ah. You’ve met.','Don’t be frightened. Villains are only ever as tall as the shadow they stand in front of.','Watch what they want. Watch what they’re afraid of. And notice who is standing a little too close to them.','If it gets too dark, borrow the dragon. It has been practicing its roar.')},
+ door:{t:'For when you’ve finished me',c:'',b:''}
 };
 const G={'Speak with dragons':'Your gift suits you. The dragon says you may visit whenever you like.','Open any door':'Your gift suits you. You’ve opened a door nobody else could find.','Step inside any book':'Your gift suits you. You’ve already used it once, on me.'};
-const end=()=>P('You woke the door. I knew you would.',G[S.pick]||'You left without choosing a gift. Go back to the armchair letter. It will wait for you.','Every story closes eventually, but nobody leaves this one empty-handed. Some of it goes home with you.','Keep the key to 333. The staircase may not be there tomorrow, but the key will always remember the way.','Until the next adventure,<br>Your date in Room 333');
+const end=()=>P('You woke the door. I knew you would.',G[S.pick]||'You left without choosing a gift. Go back to the letter about believing in magic. It will wait for you.','Every story closes eventually, but nobody leaves this one empty-handed. Some of it goes home with you.','Keep the key to 333. The staircase may not be there tomorrow, but the key will always remember the way.','Until the next adventure,<br>Your date in Room 333');
 const ks=Object.keys(L),hid=ks.slice(0,9);
 const fun={
  window:['A shooting star! Quick, make a wish.','The castle drifts by. Somebody waves.'],
@@ -156,6 +156,11 @@ const spell=['moon','rose','star','leaf'];
 let S={f:{},pick:'',door:false},open=new Set,cur='',hinted='',n={},cast=[];
 try{const s=JSON.parse(localStorage.getItem('room-333:'+INN.id));if(s&&s.f){ks.forEach(k=>{if(k in s.f)S.f[k]=s.f[k]?1:0});S.pick=gifts.includes(s.pick)?s.pick:'';S.door=!!s.door}}catch(e){}
 const save=()=>{try{localStorage.setItem('room-333:'+INN.id,JSON.stringify(S))}catch(e){}};
+/* every stay hides the letters in a new order, and never starts in the same spot twice in a row */
+const mix=()=>{const a=[...hid];let p='';try{p=localStorage.getItem('last-room-333')||''}catch(e){}do{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}}while(a[0]===p);try{localStorage.setItem('last-room-333',a[0])}catch(e){}return a};
+try{const o=JSON.parse(localStorage.getItem('room-333:'+INN.id)).o;if(Array.isArray(o)&&o.length===9&&hid.every(k=>o.includes(k)))S.o=o}catch(e){}
+if(!S.o){S.o=mix();save()}
+const at=spot=>hid[S.o.indexOf(spot)],spot=k=>S.o[hid.indexOf(k)]||k;
 const obj=k=>document.querySelector(`[data-k=${k}]`),say=t=>$('say').textContent=t,has=k=>k in S.f,readN=()=>hid.filter(k=>S.f[k]).length,room=$('room');
 
 $('stars').innerHTML=[[516,118],[512,88],[529,104],[545,80],[561,104],[578,88],[574,118],[555,118],[535,118]].map(([x,y],i)=>`<use class="star" href="#st" x="${x-8}" y="${y-8}" width="16" height="16"/>`).join('');
@@ -189,17 +194,22 @@ document.addEventListener('visibilitychange',()=>{if(on)document.hidden?ac.suspe
 const key=`url("data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#2d2450" stroke-width="7"><path d="M4 4l22 22M10 10l-5 6M16 16l-5 6"/><circle cx="32" cy="32" r="7"/></g><g stroke="#f7cf73" stroke-width="3.6"><path d="M4 4l22 22M10 10l-5 6M16 16l-5 6"/><circle cx="32" cy="32" r="7"/></g></svg>')}") 3 3, pointer`;
 document.documentElement.style.setProperty('--k',key);
 
+// One letter at a time: the next one is only put in the room after the one before it has been read.
+const WHEN=['after Chapter 1','after Chapter 3','after Chapter 5','after Chapter 7','after Chapter 9','when you’re halfway through','when you’re three chapters past halfway','when you’re almost at the end','when you have one chapter to go','after the last chapter'];
+const num=k=>ks.indexOf(k)+1,after=k=>'Open me '+WHEN[num(k)-1],back=k=>'Come back '+WHEN[num(k)-1].replace('after Chapter','after you’ve read Chapter').replace('after the last','after you’ve read the last'),wait=()=>ks.find(k=>has(k)&&!S.f[k])||'';
+const turn=()=>{const k=hid.find(x=>!S.f[x]);return k&&!has(k)?k:''};let miss=0;
+const nothing=()=>{const w=wait();say(w?`Nothing new yet. Open Letter ${num(w)} first, and the next one will be hidden.`:['Nothing here this time. Keep looking!','Not here. Try somewhere else.','No letter here. You’re getting warmer. Maybe.'][miss++%3])};
 function draw(){
- $('tray').innerHTML=ks.map(k=>{const h=has(k);return `<button data-l="${k}" ${h?'':'disabled'}><svg viewBox="0 0 64 44" aria-hidden="true"><use href="#env"/></svg>${h?L[k].t:k==='door'?'Behind the tiny door':'Still hidden'}${h&&!S.f[k]?'<small>Sealed</small>':''}</button>`}).join('');
- hid.forEach(k=>{obj(k).classList.toggle('open',has(k)||open.has(k));obj(k).classList.toggle('read',has(k))});
+ const w=wait(),t=turn();$('tray').innerHTML=`<p class="none">${w?`You found Letter ${num(w)}! It says: ${after(w)}. Tap it below when you’re ready.`:t&&num(t)>1?`${back(t)}, then click around to find Letter ${num(t)}.`:t?'Letter 1 is hidden somewhere in this room. Click around and find it!':has('door')?'You’ve read all ten letters. Come back to them any time.':back(ks[9])+'. The last one is behind the tiny door. Cast the spell.'}</p>`+ks.filter(has).map(k=>`<button data-l="${k}"><svg viewBox="0 0 64 44" aria-hidden="true"><use href="#env"/></svg><b>Letter ${num(k)}</b>${after(k)}<small>${S.f[k]?L[k].t:'Found, still sealed'}</small></button>`).join('');
+ hid.forEach(k=>{obj(k).classList.toggle('open',has(at(k))||open.has(k));obj(k).classList.toggle('read',has(at(k)))});
  obj('door').classList.toggle('open',S.door);obj('door').classList.toggle('read',has('door'));
  document.querySelectorAll('.star').forEach((s,i)=>s.classList.toggle('lit',i<readN()));room.classList.toggle('done',readN()===9);
  document.querySelectorAll('.hal').forEach(g=>g.classList.toggle('lit',S.door||cast.includes(g.dataset.h)));room.classList.toggle('wide',S.door);
 }
 function letter(k){
- cur=k;const r=S.f[k];$('front').textContent=$('ttl').textContent=L[k].t;$('body').innerHTML=k==='door'?end():L[k].b;
+ cur=k;const r=S.f[k];$('ttl').textContent=L[k].t;$('front').textContent=$('lab').textContent=after(k);$('brk').textContent=['I read Chapter 1','I read Chapter 3','I read Chapter 5','I read Chapter 7','I read Chapter 9','I’m halfway','I’ve read that far','I’m almost there','One chapter to go','I finished the book'][num(k)-1]+'. Open it!';$('body').innerHTML=k==='door'?end():L[k].b;
  const bs=$('body').querySelectorAll('.pick button');bs.forEach(b=>{b.setAttribute('aria-pressed',b.textContent===S.pick);b.onclick=()=>{S.pick=b.textContent;save();fx(86,90,93);bs.forEach(x=>x.setAttribute('aria-pressed',x===b))}});
- $('sealed').hidden=!!r;$('paper').hidden=!r;$('dlg').showModal();
+ {const i=num(k);$('ps').textContent=i<10?`${back(ks[i])} to find Letter ${i+1}.`:''}$('sealed').hidden=!!r;$('paper').hidden=!r;$('dlg').showModal();
 }
 const left=()=>{const m=9-readN();return `Read ${m} more ${m===1?'letter':'letters'} to learn the spell.`};
 function touch(k){
@@ -209,8 +219,9 @@ function touch(k){
   if(k==='window'){room.classList.remove('shoot');void room.getBoundingClientRect();room.classList.add('shoot');fx(98,95,93,90,86)}
   return}
  if(k==='door'){if(S.door){letter('door');return}fx(45);say(readN()<9?'The door is fast asleep. '+left():'The door is listening. Touch the four stones in the order of the spell.');return}
- if(has(k)){say(S.f[k]?'You already found this one. It is with your letters below.':'You already took this envelope. It is below, still sealed.');return}
- if(open.has(k)){letter(k);return}
+ if(has(at(k))){say(S.f[at(k)]?'You already found this one. It is with your letters below.':'You already took this envelope. It is below, still sealed.');return}
+ if(open.has(k)){letter(at(k));return}
+ if(at(k)!==turn()){nothing();return}
  open.add(k);draw();fx(78,81,86);say(L[k].s+' Click it to pick it up.');
 }
 function stone(k){
@@ -230,11 +241,12 @@ $('dlg').addEventListener('close',()=>{
  if(!has(cur))return;if(!S.f[cur]){say('Saved, still sealed. It is waiting with your letters below.');return}
  if(S.f.door&&readN()===9){say('Your adventure is complete. Come back and read your letters any time.');return}
  const h=hid.filter(k=>!has(k)).length,u=9-h-readN();
- say(h?`A star lights up in the window. ${h} more ${h===1?'letter':'letters'} to find.`:u?`You have found all nine. ${u} still sealed.`:'All nine stars are shining, and the tiny door is listening. Time to cast the spell.');
+ say(h?`Happy reading! ${back(turn()||ks[9])}, then click around to find your next letter.`:'All nine stars are shining, and the tiny door is listening. Time to cast the spell.');
 });
 function glow(o){o.classList.remove('hint');void o.getBoundingClientRect();o.classList.add('hint');const r=o.getBoundingClientRect(),v=$('view'),w=v.getBoundingClientRect();v.scrollBy({left:r.left+r.width/2-w.left-w.width/2,behavior:'smooth'})}
 $('clue').onclick=()=>{
- const k=hid.find(x=>!has(x));
+ const sl_=wait();if(sl_&&sl_!=='door'){say(`You already found Letter ${num(sl_)}. Open it when you’ve read that far, and the next one will be hidden.`);return}
+ const k=turn()?spot(turn()):'';
  if(k){if(open.has(k)){say('That envelope is right there. Click it to pick it up.');glow(obj(k))}else if(hinted===k){say('Look closely. Something in the room is shimmering.');glow(obj(k))}else{hinted=k;say(L[k].c+' (Ask again and I will show you.)')}return}
  if(readN()<9){say('Everything is found. Open the sealed letters below when you are ready.');return}
  if(S.f.door){say('You have found everything. The dragon is very proud of you.');return}
@@ -242,7 +254,7 @@ $('clue').onclick=()=>{
  if(hinted==='door'){const g=spell[cast.length];say(`Touch the ${g} stone next.`);{const h=document.querySelector(`[data-h=${g}]`);$('halos').classList.remove('hint');glow(obj('door'));h.classList.add('one');setTimeout(()=>h.classList.remove('one'),4000)};return}
  hinted='door';say('Two of your letters each hold half of a spell. Read them again, then touch the stones around the door. (Ask again for more help.)')};
 $('tray').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled)letter(b.dataset.l)};
-$('reset').onclick=()=>{S={f:{},pick:'',door:false};open.clear();hinted='';n={};cast=[];save();draw();room.classList.remove('dim');say('The staircase creaks. Everything is hidden again.');$('clue').scrollIntoView({block:'center'})};
+$('reset').onclick=()=>{S={f:{},pick:'',door:false};S.o=mix();open.clear();hinted='';n={};cast=[];save();draw();room.classList.remove('dim');say('The staircase creaks. Everything is hidden again.');$('clue').scrollIntoView({block:'center'})};
 $('go').onclick=()=>{start();$('enter').close();fx(74,78,81,86,90)};
 $('quiet').onclick=()=>$('enter').close();
 draw();$('enter').showModal();

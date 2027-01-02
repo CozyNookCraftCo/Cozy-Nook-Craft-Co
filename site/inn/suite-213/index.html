@@ -117,11 +117,11 @@ dialog::backdrop{background:#0a0308d9}
 #seal{aspect-ratio:auto}#seal img{width:100%;display:block;filter:drop-shadow(0 18px 22px #000a)}
 #paper{border:0;border-radius:3px;background:#f8ecdb;box-shadow:0 24px 50px #000b,inset 0 0 60px #b98a5a55}
 #tray svg{display:none}#tray button::before{content:"";width:74px;height:52px;background:url(envelope.webp) center/contain no-repeat}#tray :disabled::before{opacity:.28;filter:grayscale(.6)}
-</style>
-<dialog id="enter" aria-labelledby="et"><div id="in"><svg viewBox="0 0 130 180" aria-hidden="true"><path d="M8 4h114v172H8z" fill="#1b0911"/><path d="M17 13h96v163H17z" fill="#8f2347"/><path d="M29 26h72v52H29zM29 120h72v44H29z" fill="none" stroke="#d9a94f" stroke-width="3"/><text x="65" y="62" text-anchor="middle" font-family="Limelight,serif" font-size="28" fill="#f3d58d">213</text><circle cx="65" cy="99" r="8" fill="#d9a94f"/><path d="M65 95v8" stroke="#1b0911" stroke-width="3"/></svg><h2 id="et">Someone never checked out.</h2><p>Nine envelopes are hidden in this room. A tenth is locked away. Turn the key when you’re ready.</p><div class="row"><button class="main" id="go">Unlock with music</button><button id="quiet">Enter quietly</button></div></div></dialog>
+#tray .none{grid-column:1/-1;text-align:center;font-weight:700;font-size:17px;margin:0 auto;max-width:60ch}#tray button b{font-weight:800}#sealed #front{font-size:26px;font-weight:800;line-height:1.25}#paper #ps{margin:14px 0;opacity:1}#paper #ps:empty{display:none}#paper .lab{font-weight:800;font-size:16px;margin:0 0 6px;opacity:.85}</style>
+<dialog id="enter" aria-labelledby="et"><div id="in"><svg viewBox="0 0 130 180" aria-hidden="true"><path d="M8 4h114v172H8z" fill="#1b0911"/><path d="M17 13h96v163H17z" fill="#8f2347"/><path d="M29 26h72v52H29zM29 120h72v44H29z" fill="none" stroke="#d9a94f" stroke-width="3"/><text x="65" y="62" text-anchor="middle" font-family="Limelight,serif" font-size="28" fill="#f3d58d">213</text><circle cx="65" cy="99" r="8" fill="#d9a94f"/><path d="M65 95v8" stroke="#1b0911" stroke-width="3"/></svg><h2 id="et">Someone never checked out.</h2><p>Envelopes are hidden here, one at a time. Click around to find the first one. It will tell you when to open it.</p><div class="row"><button class="main" id="go">Unlock with music</button><button id="quiet">Enter quietly</button></div></div></dialog>
 <dialog id="dlg" aria-labelledby="ttl">
   <div id="sealed"><button id="seal" aria-label="Break the wax seal"><img src="envelope.webp" alt=""></button><p id="front"></p><div class="row"><button class="main" id="brk">Break the seal</button><button id="later">Save it for later</button></div></div>
-  <article id="paper" hidden><p class="time">2:13 a.m.</p><h2 id="ttl" tabindex="-1"></h2><div id="body"></div><button class="main" id="close">File it as evidence</button></article>
+  <article id="paper" hidden><p class="lab" id="lab"></p><p class="time">2:13 a.m.</p><h2 id="ttl" tabindex="-1"></h2><div id="body"></div><p class="lab" id="ps"></p><button class="main" id="close">File it as evidence</button></article>
 </dialog>
 <dialog id="lock" aria-labelledby="lt"><div id="safe"><h2 id="lt">A safe behind the painting</h2><p id="lm" aria-live="polite">Three numbers. Tap a dial to turn it.</p><div id="dials"></div><div class="row"><button class="main" id="try">Try the handle</button><button id="leave">Step away</button></div></div></dialog>
 
@@ -130,16 +130,16 @@ dialog::backdrop{background:#0a0308d9}
 const $=i=>document.getElementById(i),P=(...a)=>a.map(t=>`<p>${t}</p>`).join('');
 const who=['The night clerk','The woman in 212','The bookseller','Vivian herself'];
 const L={
- pillow:{t:'Open before our first date',s:'You lift the pillow. An envelope was under it the whole time.',c:'Someone wanted you to sleep on it.',b:P('Dear guest,','Welcome to Room 213. Lock the door. Good. Now check it.','Your date is wrapped and waiting. Before you begin, leave one light on and write down the name of the first character you don’t trust.','Keep that name somewhere safe. You may be embarrassed later.','The Keeper of the Keys')},
+ pillow:{t:'Now that you’ve met',s:'You lift the pillow. An envelope was under it the whole time.',c:'Someone wanted you to sleep on it.',b:P('Dear guest,','Welcome to Room 213. Lock the door. Good. Now check it.','One chapter in, and I expect you already have a feeling about somebody. Leave one light on, and write down the name of the first character you don’t trust.','Keep that name somewhere safe. You may be embarrassed later.','The Keeper of the Keys')},
  book:{t:'A note from your date',s:'Something slides up from between the books.',c:'One row of spines is keeping a secret. Look up.',b:P('I’m charming. Everyone says so. At least, everyone who’s still talking.','I’ll tell you the truth. Just not all of it, and not right away.','<b>My red flag:</b> I know what you did last chapter.','<b>My green flag:</b> you’ll never be bored.')},
  suitcase:{t:'The guest register',s:'The suitcase clicks open. It is empty, except for this.',c:'Packed, but never taken home.',b:P('A page torn from the front desk book:','<b>Guest:</b> Vivian Marlowe<br><b>Room:</b> 213<br><b>Luggage:</b> one suitcase, one book<br><b>Checked out:</b>','The last line is blank.')},
  coat:{t:'What the night clerk said',s:'There is an envelope in the coat pocket.',c:'It is still hanging where she left it. Try the pockets.',b:P('“Miss Marlowe took the lift up. I remember, because I looked at the clock.','I never left the desk. Not once. Ask anybody.','Although I suppose there was nobody there to ask.”')},
  clock:{t:'What the woman in 212 said',s:'The clock case swings open. The pendulum was hiding an envelope.',c:'Time has something to hide. Open it up.',b:P('“I heard typing through the wall. Tap, tap, tap. Then it stopped.','Then footsteps in the hall, very slow. They stopped outside 213.','I did not open my door. Would you?”')},
  window:{t:'What the bookseller said',s:'You pull back the curtains. Rain, rooftops, and an envelope on the sill.',c:'Listen to the rain, then let it be seen.',b:P('“She bought one book from me. She asked if it was any good.','I told her it was the sort of book that reads you back. She laughed. People always laugh.','I passed the front desk on my way out. There was nobody sitting at it.”')},
- drawer:{t:'Open when you trust someone',s:'The desk drawer slides open. Someone left this on purpose.',c:'Every good secret has a handle. Try the desk.',b:P('Don’t.','Go back three chapters and read what they said again. Slowly this time.','Then make yourself something warm to drink. You look pale.')},
+ drawer:{t:'For when you trust someone',s:'The desk drawer slides open. Someone left this on purpose.',c:'Every good secret has a handle. Try the desk.',b:P('Don’t.','Go back three chapters and read what they said again. Slowly this time.','Then make yourself something warm to drink. You look pale.')},
  rug:{t:'A page from Vivian’s diary',s:'You lift the corner of the rug. There is an envelope underneath.',c:'Swept away, but not very far. Look down.',b:P('I keep finding letters in this room. The desk, the coat, the clock.','They are all from different people, and yet they feel the same. I can’t work out why.','I think it is the time. Look at the time.')},
- type:{t:'Open when you know who did it',s:'The typewriter clacks once, by itself. An envelope rolls up.',c:'Tap, tap, tap. Something is still in the roller.',b:P('Oh, you’ve solved it? Go on. Who is behind all this?')+`<div class="pick">${who.map(x=>`<button aria-pressed="false">${x}</button>`).join('')}</div>`+P('Your answer has been noted. It will be used against you.')},
- box:{t:'Open when you’ve finished me',b:''}
+ type:{t:'For when you know who did it',s:'The typewriter clacks once, by itself. An envelope rolls up.',c:'Tap, tap, tap. Something is still in the roller.',b:P('Oh, you’ve solved it? Go on. Who is behind all this?')+`<div class="pick">${who.map(x=>`<button aria-pressed="false">${x}</button>`).join('')}</div>`+P('Your answer has been noted. It will be used against you.')},
+ box:{t:'For when you’ve finished me',b:''}
 };
 const reveal=()=>P(`${S.pick?`You said it was ${S.pick[0].toLowerCase()+S.pick.slice(1)}.`:'You never did name a suspect.'} That is exactly what I hoped.`,'Nobody is missing. There is no clerk, no bookseller, and nobody in 212.','Four different people, and every letter written at the very same minute? One typewriter, one room, one storyteller. You even brought me in with you.','It was me. I’m the book.','I did tell you not to believe a word I say.','You may take the key to 213. Sleep well. And do come back, because there’s another room down the hall, and it has been asking about you.')+P('Your date');
 const ks=Object.keys(L),nine=ks.slice(0,9);
@@ -152,6 +152,11 @@ const fun={
 let S={f:{},pick:'',safe:false},open=new Set,cur='',hinted='',n={},dial=[0,0,0];
 try{const s=JSON.parse(localStorage.getItem('room-213:'+INN.id));if(s&&s.f){ks.forEach(k=>{if(k in s.f)S.f[k]=s.f[k]?1:0});S.pick=who.includes(s.pick)?s.pick:'';S.safe=!!s.safe}}catch(e){}
 const save=()=>{try{localStorage.setItem('room-213:'+INN.id,JSON.stringify(S))}catch(e){}};
+/* every stay hides the letters in a new order, and never starts in the same spot twice in a row */
+const mix=()=>{const a=[...nine];let p='';try{p=localStorage.getItem('last-room-213')||''}catch(e){}do{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}}while(a[0]===p);try{localStorage.setItem('last-room-213',a[0])}catch(e){}return a};
+try{const o=JSON.parse(localStorage.getItem('room-213:'+INN.id)).o;if(Array.isArray(o)&&o.length===9&&nine.every(k=>o.includes(k)))S.o=o}catch(e){}
+if(!S.o){S.o=mix();save()}
+const at=spot=>nine[S.o.indexOf(spot)],spot=k=>S.o[nine.indexOf(k)]||k;
 const obj=k=>document.querySelector(`[data-k=${k}]`),say=t=>$('say').textContent=t,readN=()=>nine.filter(k=>S.f[k]).length;
 const has=k=>k in S.f;
 
@@ -181,12 +186,17 @@ const key=`url("data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.
 document.documentElement.style.setProperty('--k',key);
 {let d='';for(let y=-1;y<7;y++)for(let i=0;i<13;i++){const x=261+i*13,q=81+y*60+(i*37)%60;d+=`<path d="M${x} ${q}l-3 ${10+i*5%9}"/>`}$('drops').innerHTML=d}
 
+// One letter at a time: the next one is only put in the room after the one before it has been read.
+const WHEN=['after Chapter 1','after Chapter 3','after Chapter 5','after Chapter 7','after Chapter 9','when you’re halfway through','when you’re three chapters past halfway','when you’re almost at the end','when you have one chapter to go','after the last chapter'];
+const num=k=>ks.indexOf(k)+1,after=k=>'Open me '+WHEN[num(k)-1],back=k=>'Come back '+WHEN[num(k)-1].replace('after Chapter','after you’ve read Chapter').replace('after the last','after you’ve read the last'),wait=()=>ks.find(k=>has(k)&&!S.f[k])||'';
+const turn=()=>{const k=nine.find(x=>!S.f[x]);return k&&!has(k)?k:''};let miss=0;
+const nothing=()=>{const w=wait();say(w?`Nothing new yet. Open Letter ${num(w)} first, and the next one will be hidden.`:['Nothing here this time. Keep looking!','Not here. Try somewhere else.','No letter here. You’re getting warmer. Maybe.'][miss++%3])};
 function draw(){
- $('tray').innerHTML=ks.map(k=>{const h=has(k);return `<button data-l="${k}" ${h?'':'disabled'}><svg viewBox="0 0 64 44" aria-hidden="true"><use href="#env"/></svg>${h?L[k].t:k==='box'?'Locked away':'Still hidden'}${h&&!S.f[k]?'<small>Sealed</small>':''}</button>`}).join('');
- nine.forEach(k=>{obj(k).classList.toggle('open',has(k)||open.has(k));obj(k).classList.toggle('read',has(k))});
+ const w=wait(),t=turn();$('tray').innerHTML=`<p class="none">${w?`You found Letter ${num(w)}! It says: ${after(w)}. Tap it below when you’re ready.`:t&&num(t)>1?`${back(t)}, then click around to find Letter ${num(t)}.`:t?'Letter 1 is hidden somewhere in this room. Click around and find it!':has('box')?'You’ve read all ten letters. Come back to them any time.':back(ks[9])+'. The last one is locked away behind the painting.'}</p>`+ks.filter(has).map(k=>`<button data-l="${k}"><svg viewBox="0 0 64 44" aria-hidden="true"><use href="#env"/></svg><b>Letter ${num(k)}</b>${after(k)}<small>${S.f[k]?L[k].t:'Found, still sealed'}</small></button>`).join('');
+ nine.forEach(k=>{obj(k).classList.toggle('open',has(at(k))||open.has(k));obj(k).classList.toggle('read',has(at(k)))});
  obj('box').classList.toggle('open',open.has('box')||S.safe);obj('box').classList.toggle('cracked',S.safe);$('room').classList.toggle('wide',obj('window').classList.contains('open'));$('room').classList.toggle('clk',obj('clock').classList.contains('open'));
 }
-function letter(k){cur=k;const r=S.f[k];$('front').textContent=$('ttl').textContent=L[k].t;fill();$('sealed').hidden=!!r;$('paper').hidden=!r;$('dlg').showModal()}
+function letter(k){cur=k;const r=S.f[k];$('ttl').textContent=L[k].t;$('front').textContent=$('lab').textContent=after(k);$('brk').textContent=['I read Chapter 1','I read Chapter 3','I read Chapter 5','I read Chapter 7','I read Chapter 9','I’m halfway','I’ve read that far','I’m almost there','One chapter to go','I finished the book'][num(k)-1]+'. Open it!';fill();{const i=num(k);$('ps').textContent=i<10?`${back(ks[i])} to find Letter ${i+1}.`:''}$('sealed').hidden=!!r;$('paper').hidden=!r;$('dlg').showModal()}
 function fill(){$('body').innerHTML=cur==='box'?reveal():L[cur].b;const bs=$('body').querySelectorAll('.pick button');bs.forEach(b=>{b.setAttribute('aria-pressed',b.textContent===S.pick);b.onclick=()=>{S.pick=b.textContent;save();bs.forEach(x=>x.setAttribute('aria-pressed',x===b))}})}
 function touch(k){
  const o=obj(k);o.classList.remove('hint');
@@ -199,8 +209,9 @@ function touch(k){
   if(!open.has('box')){open.add('box');draw();fx([40,.6,'triangle']);say('The painting swings aside. There is a safe behind it. Click again to try the lock.');return}
   const r=readN();if(r<9){say(`The dial will not turn yet. You have read ${r} of the 9 letters.`);return}
   dials();$('lm').textContent='Three numbers. Tap a dial to turn it.';$('lock').showModal();return}
- if(has(k)){say(S.f[k]?'You already searched here. The letter is with your evidence below.':'You already took this envelope. It is below, still sealed.');return}
- if(open.has(k)){letter(k);return}
+ if(has(at(k))){say(S.f[at(k)]?'You already searched here. The letter is with your evidence below.':'You already took this envelope. It is below, still sealed.');return}
+ if(open.has(k)){letter(at(k));return}
+ if(at(k)!==turn()){nothing();return}
  open.add(k);draw();fx([69,.5],[75,.9]);say(L[k].s+' Click it to pick it up.');
 }
 document.querySelectorAll('.o').forEach(o=>{o.onclick=()=>touch(o.dataset.k);o.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();touch(o.dataset.k)}}});
@@ -211,13 +222,14 @@ $('dlg').addEventListener('close',()=>{
  if(!has(cur))return;if(!S.f[cur]){say('Tucked away, still sealed. It is waiting in your evidence below.');return}
  if(S.f.box){say('Case closed. You can reread the evidence any time.');return}
  const hid=nine.filter(k=>!has(k)).length,un=9-hid-readN();
- say(hid?`${hid} more ${hid===1?'envelope':'envelopes'} hidden in the room.`:un?`You have all nine. ${un} still sealed.`:'You have read all nine. The woman in the painting seems to be hiding something.')});
+ say(hid?`Happy reading! ${back(turn()||ks[9])}, then click around to find your next letter.`:'You have read all nine. The woman in the painting seems to be hiding something.')});
 function dials(){$('dials').innerHTML=dial.map((d,i)=>`<button aria-label="Dial ${i+1}, showing ${d}">${d}</button>`).join('');$('dials').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{dial[i]=(dial[i]+1)%10;b.textContent=dial[i];b.setAttribute('aria-label',`Dial ${i+1}, showing ${dial[i]}`);fx([90,.04,'square',.04])})}
 $('try').onclick=()=>{if(dial.join('')==='213'){S.safe=true;S.f.box=0;save();draw();$('lock').close();fx([57,.8],[64,.8],[69,.8],[76,1.6]);say('Click. The safe opens.');letter('box')}else{fx([40,.4,'square',.05],[39,.6,'square',.05]);$('lm').textContent='It doesn’t budge. What do all nine letters have in common?'}};
 $('leave').onclick=()=>$('lock').close();
 function glow(k){const o=obj(k);o.classList.remove('hint');void o.getBoundingClientRect();o.classList.add('hint');const r=o.getBoundingClientRect(),v=$('view'),w=v.getBoundingClientRect();v.scrollBy({left:r.left+r.width/2-w.left-w.width/2,behavior:'smooth'})}
 $('clue').onclick=()=>{
- const k=nine.find(x=>!has(x));
+ const sl_=wait();if(sl_&&sl_!=='box'){say(`You already found Letter ${num(sl_)}. Open it when you’ve read that far, and the next one will be hidden.`);return}
+ const k=turn()?spot(turn()):'';
  if(k){if(open.has(k)){say('That envelope is right there. Click it to pick it up.');glow(k)}else if(hinted===k){say('Look closely. Something in the room is flickering.');glow(k)}else{hinted=k;say(L[k].c+' (Ask again and I will show you.)')}return}
  if(readN()<9){say('Everything is found. Break the seals on the rest of your evidence below.');return}
  if(S.f.box){say('Case closed. The cat has been released without charge.');return}
@@ -225,7 +237,7 @@ $('clue').onclick=()=>{
  if(hinted==='box'){say('The letters were all written at 2:13. Try 2, 1, 3 on the safe.');glow('box');return}
  hinted='box';say('Look behind the painting. Every letter agrees on one thing, and the clock agrees too. (Ask again for the answer.)')};
 $('tray').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled)letter(b.dataset.l)};
-$('reset').onclick=()=>{S={f:{},pick:'',safe:false};open.clear();hinted='';n={};dial=[0,0,0];save();draw();$('room').classList.remove('dim');say('The room is just as you found it. Almost.');$('clue').scrollIntoView({block:'center'})};
+$('reset').onclick=()=>{S={f:{},pick:'',safe:false};S.o=mix();open.clear();hinted='';n={};dial=[0,0,0];save();draw();$('room').classList.remove('dim');say('The room is just as you found it. Almost.');$('clue').scrollIntoView({block:'center'})};
 const room=$('room');
 room.addEventListener('pointermove',e=>{if(!room.classList.contains('dim'))return;const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(room.getScreenCTM().inverse());$('torch').setAttribute('cx',p.x);$('torch').setAttribute('cy',p.y)});
 room.addEventListener('pointerdown',e=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(room.getScreenCTM().inverse());$('torch').setAttribute('cx',p.x);$('torch').setAttribute('cy',p.y)});

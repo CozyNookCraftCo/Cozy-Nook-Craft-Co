@@ -116,11 +116,11 @@ dialog::backdrop{background:#170a20d0}
 #slots,#tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:7px}#slots span{width:clamp(28px,8.500vw,46px);height:56px;display:grid;place-items:center;border-bottom:3px solid var(--gold);font:700 28px "Cinzel Decorative",Georgia,serif;color:#ffe3a3}
 #tiles{gap:5px}#tiles button{width:44px;height:52px;padding:0;border-radius:10px;font:700 25px "Cinzel Decorative",Georgia,serif}#tiles button:disabled{opacity:.25}
 #tray em{font:700 15px "Cinzel Decorative",Georgia,serif;color:#ffe3a3}
-</style>
-<dialog id="enter" aria-labelledby="et"><div id="in"><svg viewBox="0 0 130 170" aria-hidden="true"><path d="M6 166V68Q6 6 65 6t59 62v98z" fill="url(#gd)"/><path d="M17 166V70q0-52 48-52t48 52v96z" fill="#b8406c"/><path d="M41 166V26M65 166V18M89 166V26" stroke="#93305a" stroke-width="3"/><rect x="34" y="60" width="62" height="34" rx="8" fill="#fbe5a8"/><text x="65" y="85" text-anchor="middle" font-family="Cinzel Decorative,serif" font-size="21" fill="#2d2450">777</text><circle cx="98" cy="118" r="7" fill="#fbe5a8"/></svg><h2 id="et">You’ve been expected.</h2><p>Nine letters are hidden in the prince’s chamber. Each one gives you a letter of his secret name. Say it to the mirror, and he’ll answer.</p><div class="row"><button class="main" id="go">Unlock with music</button><button id="quiet">Enter quietly</button></div></div></dialog>
+#tray .none{grid-column:1/-1;text-align:center;font-weight:700;font-size:17px;margin:0 auto;max-width:60ch}#tray button b{font-weight:800}#sealed #front{font-size:26px;font-weight:800;line-height:1.25}#paper #ps{margin:14px 0;opacity:1}#paper #ps:empty{display:none}#paper .lab{font-weight:800;font-size:16px;margin:0 0 6px;opacity:.85}</style>
+<dialog id="enter" aria-labelledby="et"><div id="in"><svg viewBox="0 0 130 170" aria-hidden="true"><path d="M6 166V68Q6 6 65 6t59 62v98z" fill="url(#gd)"/><path d="M17 166V70q0-52 48-52t48 52v96z" fill="#b8406c"/><path d="M41 166V26M65 166V18M89 166V26" stroke="#93305a" stroke-width="3"/><rect x="34" y="60" width="62" height="34" rx="8" fill="#fbe5a8"/><text x="65" y="85" text-anchor="middle" font-family="Cinzel Decorative,serif" font-size="21" fill="#2d2450">777</text><circle cx="98" cy="118" r="7" fill="#fbe5a8"/></svg><h2 id="et">You’ve been expected.</h2><p>He hides his letters one at a time, and each gives you a piece of his secret name. Click around to find the first. It will tell you when to open it.</p><div class="row"><button class="main" id="go">Unlock with music</button><button id="quiet">Enter quietly</button></div></div></dialog>
 <dialog id="dlg" aria-labelledby="ttl">
   <div id="sealed"><button id="seal" aria-label="Break the wax seal"><img src="envelope.webp" alt=""></button><p id="front"></p><div class="row"><button class="main" id="brk">Break the seal</button><button id="later">Save it for later</button></div></div>
-  <article id="paper" hidden><h2 id="ttl" tabindex="-1"></h2><div id="body"></div><button class="main" id="close">Tuck it away</button></article>
+  <article id="paper" hidden><p class="lab" id="lab"></p><h2 id="ttl" tabindex="-1"></h2><div id="body"></div><p class="lab" id="ps"></p><button class="main" id="close">Tuck it away</button></article>
 </dialog>
 
 <dialog id="lock" aria-labelledby="lt"><div id="vow"><h2 id="lt">The mirror is listening</h2><p id="lm" aria-live="polite">Tap the golden letters to spell his secret name.</p><div id="slots"></div><div id="tiles"></div><div class="row"><button class="main" id="try">Say his name</button><button id="undo">Start again</button><button id="leave">Step away</button></div></div></dialog>
@@ -131,16 +131,16 @@ const $=i=>document.getElementById(i),P=(...a)=>a.map(t=>`<p>${t}</p>`).join('')
 const NAME='EVERTHORN',gifts=['A dance at midnight','A secret I’ve never told','The memory of this night'];
 const nth=['first','second','third','fourth','fifth','sixth','seventh','eighth','ninth'];
 const L={
- pillow:{t:'Open before our first date',s:'You lift the pillow. He knew you’d look there.',c:'Even in the fae court, somebody has to sleep.',b:P('Little mortal,','You’ve crossed the border between your world and mine. It looked like an ordinary doorway, I expect. They always do.','Your date is wrapped and waiting. Before you untie the ribbon, light something that glows and tell nobody where you’ve gone.','I’ve hidden nine letters here. Find them all, and you’ll have something no one else in this kingdom has.','Your host')},
- cloak:{t:'For the walk through the woods',s:'You open the cloak, and an envelope slips from the lining.',c:'It gets cold in the forest at night. He left you something to wear.',b:P('Wear it. The forest is colder than it looks, and I’d rather not spend the evening pretending I’m not worried.','I am not being kind. I simply dislike it when my guests freeze.','(It smells of cedar and rain. You’ll notice. You’ll pretend you didn’t.)')},
+ pillow:{t:'Now that you’ve met',s:'You lift the pillow. He knew you’d look there.',c:'Even in the fae court, somebody has to sleep.',b:P('Little mortal,','You’ve crossed the border between your world and mine. It looked like an ordinary doorway, I expect. They always do.','You’ve read one chapter already, so it’s too late to turn back. Light something that glows, and tell nobody where you’ve gone.','I’ll hide nine letters here, one at a time. Find them all, and you’ll have something no one else in this kingdom has.','Your host')},
+ cloak:{t:'For the walk through the woods',s:'You open the cloak, and an envelope slips from the lining.',c:'It gets cold in the forest at night. He left you something to wear.',b:P('Take my cloak. The forest is colder than it looks, and I’d rather not spend the evening pretending I’m not worried.','I am not being kind. I simply dislike it when my guests freeze.','(It smells of cedar and rain. You’ll notice. You’ll pretend you didn’t.)')},
  goblet:{t:'Do not drink this',s:'There’s an envelope behind the goblet. The wine is still warm.',c:'Never accept a drink from the fae. Checking behind it is fine.',b:P('One sip of faerie wine, and you’ll dance until sunrise and tell the truth all night.','So of course I drank it first, to be sure it was safe.','You have a very nice laugh. I’d like it noted that I was under the influence.')},
  map:{t:'The terms of our bargain',s:'A letter unrolls with the map. There’s fine print.',c:'X marks nothing at all. But somebody signed it.',b:P('<b>I, prince of the Moonbound Court, do offer:</b> safe passage, one horse, and my sword at your side.','<b>In return, you will owe me one thing.</b> Choose it carefully. The fae always collect.')+`<div class="pick">${gifts.map(x=>`<button aria-pressed="false">${x}</button>`).join('')}</div>`+P('We leave at moonrise. There is only one horse. I checked twice.')},
- sword:{t:'Open when he draws his sword for you',s:'The blade slides up an inch for you. It has never done that before.',c:'Only the worthy can move it. Go on, give it a try.',b:P('I’ve carried that blade for three hundred years, and I’ve only ever raised it for the crown.','Then someone spoke to you in a tone I didn’t care for.','I’d like to say I thought about it first.')},
+ sword:{t:'For when he draws his sword for you',s:'The blade slides up an inch for you. It has never done that before.',c:'Only the worthy can move it. Go on, give it a try.',b:P('I’ve carried that blade for three hundred years, and I’ve only ever raised it for the crown.','Then someone spoke to you in a tone I didn’t care for.','I’d like to say I thought about it first.')},
  fox:{t:'A note from the fox',s:'The fox stretches, yawns, and rolls off the envelope.',c:'Someone small has been keeping your mail warm.',b:P('i am very old and very wise and i am sleeping','he talks to me about you. it is every night. i would like to sleep','he practiced saying good morning. to a FOX','please kiss him so i can rest')},
- mask:{t:'Open at the masquerade',s:'The mask lifts, and there’s an envelope behind it.',c:'Everyone at the ball is hiding something. So is this.',b:P('Four hundred masks in that ballroom, and I found you in a heartbeat.','You asked how I knew. I said it was the shoes.','It wasn’t the shoes.','Save me the last dance. In fact, save me all of them.')},
- urn:{t:'Open when they almost kiss',s:'There’s an envelope tucked between the moonflowers.',c:'They only bloom at night, and only for company.',b:P('So close. And then somebody knocked. Somebody always knocks.','Breathe. Put me down for a moment, if you must. Walk around the room. Scream into a pillow. I’ll wait.','These flowers open only when two hearts in the room are beating too fast. I had to have them moved out of the library.')},
- crown:{t:'Open when he has to choose',s:'The crown floats up from its cushion. There’s a letter where it sat.',c:'Heavy is the head. Lighter is the cushion. Look there.',b:P('They told me I could have the kingdom or I could have you.','It’s a very old kingdom. It has excellent views. I was raised from birth to want nothing else.','I set the crown down on that cushion and I have not picked it up since.','You have eight pieces of my name now, and this is the ninth. In my world, a name is the only thing worth stealing. <b>Put the letters in order, and say it to the mirror.</b>')},
- mirror:{t:'Open when you’ve finished me',c:'',b:''}
+ mask:{t:'At the masquerade',s:'The mask lifts, and there’s an envelope behind it.',c:'Everyone at the ball is hiding something. So is this.',b:P('Four hundred masks in that ballroom, and I found you in a heartbeat.','You asked how I knew. I said it was the shoes.','It wasn’t the shoes.','Save me the last dance. In fact, save me all of them.')},
+ urn:{t:'For when they almost kiss',s:'There’s an envelope tucked between the moonflowers.',c:'They only bloom at night, and only for company.',b:P('So close. And then somebody knocked. Somebody always knocks.','Breathe. Put me down for a moment, if you must. Walk around the room. Scream into a pillow. I’ll wait.','These flowers open only when two hearts in the room are beating too fast. I had to have them moved out of the library.')},
+ crown:{t:'For when he has to choose',s:'The crown floats up from its cushion. There’s a letter where it sat.',c:'Heavy is the head. Lighter is the cushion. Look there.',b:P('They told me I could have the kingdom or I could have you.','It’s a very old kingdom. It has excellent views. I was raised from birth to want nothing else.','I set the crown down on that cushion and I have not picked it up since.','You have eight pieces of my name now, and this is the ninth. In my world, a name is the only thing worth stealing. <b>Put the letters in order, and say it to the mirror.</b>')},
+ mirror:{t:'For when you’ve finished me',c:'',b:''}
 };
 const G={'A dance at midnight':'You still owe me a dance at midnight. I’ve been practicing with the fox.','A secret I’ve never told':'You owe me a secret. I’ll trade you one of mine first: I left the gate open on purpose.','The memory of this night':'You offered me the memory of this night. Keep it. I’ve changed my mind. I want you to have it, too.'};
 const end=()=>P('You said my name, and every candle in the palace went out.','Nobody has spoken it in three hundred years. You could have asked me for anything.',G[S.pick]||'You never did choose what you’d owe me. Go back and look at the bargain. I’m very patient. I’m also immortal.','They’ll tell you the story is over. They said that about the kingdom, too. There’s always another door, and I’ll always leave it open.','Take the key to 777. If the moon looks especially full some night, that’s me, showing off.','Yours, by name and by choice,<br>Everthorn');
@@ -154,6 +154,11 @@ const order=[2,6,4,8,1,5,0,7,3];
 let S={f:{},pick:'',open:false},open=new Set,cur='',hinted='',n={},said=[];
 try{const s=JSON.parse(localStorage.getItem('room-777:'+INN.id));if(s&&s.f){ks.forEach(k=>{if(k in s.f)S.f[k]=s.f[k]?1:0});S.pick=gifts.includes(s.pick)?s.pick:'';S.open=!!s.open}}catch(e){}
 const save=()=>{try{localStorage.setItem('room-777:'+INN.id,JSON.stringify(S))}catch(e){}};
+/* every stay hides the letters in a new order, and never starts in the same spot twice in a row */
+const mix=()=>{const a=[...hid];let p='';try{p=localStorage.getItem('last-room-777')||''}catch(e){}do{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}}while(a[0]===p);try{localStorage.setItem('last-room-777',a[0])}catch(e){}return a};
+try{const o=JSON.parse(localStorage.getItem('room-777:'+INN.id)).o;if(Array.isArray(o)&&o.length===9&&hid.every(k=>o.includes(k)))S.o=o}catch(e){}
+if(!S.o){S.o=mix();save()}
+const at=spot=>hid[S.o.indexOf(spot)],spot=k=>S.o[hid.indexOf(k)]||k;
 const obj=k=>document.querySelector(`[data-k=${k}]`),say=t=>$('say').textContent=t,has=k=>k in S.f,readN=()=>hid.filter(k=>S.f[k]).length,room=$('room');
 
 {
@@ -183,15 +188,20 @@ document.addEventListener('visibilitychange',()=>{if(on)document.hidden?ac.suspe
 const key=`url("data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#2d2450" stroke-width="7"><path d="M4 4l22 22M10 10l-5 6M16 16l-5 6"/><circle cx="32" cy="32" r="7"/></g><g stroke="#f7cf73" stroke-width="3.6"><path d="M4 4l22 22M10 10l-5 6M16 16l-5 6"/><circle cx="32" cy="32" r="7"/></g></svg>')}") 3 3, pointer`;
 document.documentElement.style.setProperty('--k',key);
 
+// One letter at a time: the next one is only put in the room after the one before it has been read.
+const WHEN=['after Chapter 1','after Chapter 3','after Chapter 5','after Chapter 7','after Chapter 9','when you’re halfway through','when you’re three chapters past halfway','when you’re almost at the end','when you have one chapter to go','after the last chapter'];
+const num=k=>ks.indexOf(k)+1,after=k=>'Open me '+WHEN[num(k)-1],back=k=>'Come back '+WHEN[num(k)-1].replace('after Chapter','after you’ve read Chapter').replace('after the last','after you’ve read the last'),wait=()=>ks.find(k=>has(k)&&!S.f[k])||'';
+const turn=()=>{const k=hid.find(x=>!S.f[x]);return k&&!has(k)?k:''};let miss=0;
+const nothing=()=>{const w=wait();say(w?`Nothing new yet. Open Letter ${num(w)} first, and the next one will be hidden.`:['Nothing here this time. Keep looking!','Not here. Try somewhere else.','No letter here. You’re getting warmer. Maybe.'][miss++%3])};
 function draw(){
- $('tray').innerHTML=ks.map(k=>{const h=has(k);return `<button data-l="${k}" ${h?'':'disabled'}><svg viewBox="0 0 64 44" aria-hidden="true"><use href="#env"/></svg>${h?L[k].t:k==='mirror'?'Behind the mirror':'Still hidden'}${h&&!S.f[k]?'<small>Sealed</small>':''}${S.f[k]&&k!=='mirror'?`<em>${NAME[ks.indexOf(k)]}</em>`:''}</button>`}).join('');
- hid.forEach(k=>{obj(k).classList.toggle('open',has(k)||open.has(k));obj(k).classList.toggle('read',has(k))});
+ const w=wait(),t=turn();$('tray').innerHTML=`<p class="none">${w?`You found Letter ${num(w)}! It says: ${after(w)}. Tap it below when you’re ready.`:t&&num(t)>1?`${back(t)}, then click around to find Letter ${num(t)}.`:t?'Letter 1 is hidden somewhere in this room. Click around and find it!':has('mirror')?'You’ve read all ten letters. Come back to them any time.':back(ks[9])+'. The last one is behind the mirror. Say his name.'}</p>`+ks.filter(has).map(k=>`<button data-l="${k}"><svg viewBox="0 0 64 44" aria-hidden="true"><use href="#env"/></svg><b>Letter ${num(k)}</b>${after(k)}<small>${S.f[k]?L[k].t:'Found, still sealed'}</small>${S.f[k]&&k!=='mirror'?`<em>${NAME[ks.indexOf(k)]}</em>`:''}</button>`).join('');
+ hid.forEach(k=>{obj(k).classList.toggle('open',has(at(k))||open.has(k));obj(k).classList.toggle('read',has(at(k)))});
  obj('mirror').classList.toggle('open',S.open);obj('mirror').classList.toggle('read',has('mirror'));room.classList.toggle('wide',S.open);
 }
 function letter(k){
- cur=k;const r=S.f[k];$('front').textContent=$('ttl').textContent=L[k].t;$('body').innerHTML=k==='mirror'?end():L[k].b;
+ cur=k;const r=S.f[k];$('ttl').textContent=L[k].t;$('front').textContent=$('lab').textContent=after(k);$('brk').textContent=['I read Chapter 1','I read Chapter 3','I read Chapter 5','I read Chapter 7','I read Chapter 9','I’m halfway','I’ve read that far','I’m almost there','One chapter to go','I finished the book'][num(k)-1]+'. Open it!';$('body').innerHTML=k==='mirror'?end():L[k].b;
  const bs=$('body').querySelectorAll('.pick button');bs.forEach(b=>{b.setAttribute('aria-pressed',b.textContent===S.pick);b.onclick=()=>{S.pick=b.textContent;save();fx(86,90,93);bs.forEach(x=>x.setAttribute('aria-pressed',x===b))}});
- $('sealed').hidden=!!r;$('paper').hidden=!r;$('dlg').showModal();
+ {const i=num(k);$('ps').textContent=i<10?`${back(ks[i])} to find Letter ${i+1}.`:''}$('sealed').hidden=!!r;$('paper').hidden=!r;$('dlg').showModal();
 }
 const left=()=>{const m=9-readN();return `Read ${m} more ${m===1?'letter':'letters'} to learn his name.`};
 function touch(k){
@@ -201,8 +211,9 @@ function touch(k){
   if(k==='window'){room.classList.remove('shoot');void room.getBoundingClientRect();room.classList.add('shoot');fx(83,86,90)}
   return}
  if(k==='mirror'){if(S.open){letter('mirror');return}fx(45);if(readN()<9){say('Mist swirls in the glass. The mirror only answers to his name. '+left());return}spellit();$('lm').textContent='Tap the golden letters to spell his secret name.';$('lock').showModal();return}
- if(has(k)){say(S.f[k]?'You already found this one. It is with your letters below.':'You already took this envelope. It is below, still sealed.');return}
- if(open.has(k)){letter(k);return}
+ if(has(at(k))){say(S.f[at(k)]?'You already found this one. It is with your letters below.':'You already took this envelope. It is below, still sealed.');return}
+ if(open.has(k)){letter(at(k));return}
+ if(at(k)!==turn()){nothing();return}
  open.add(k);draw();fx(78,81,86);say(L[k].s+' Click it to pick it up.');
 }
 function spellit(){
@@ -222,18 +233,19 @@ $('dlg').addEventListener('close',()=>{
  if(!has(cur))return;if(!S.f[cur]){say('Saved, still sealed. It is waiting with your letters below.');return}
  if(S.f.mirror&&readN()===9){say('Your stay is complete. Come back and read his letters any time.');return}
  const h=hid.filter(k=>!has(k)).length,u=9-h-readN();
- say(h?`Another piece of his name is yours. ${h} more ${h===1?'letter':'letters'} to find.`:u?`You have found all nine. ${u} still sealed.`:'You have every letter of his name. Go and say it to the mirror.');
+ say(h?`Happy reading! ${back(turn()||ks[9])}, then click around to find your next letter.`:'You have every letter of his name. Go and say it to the mirror.');
 });
 function glow(o){o.classList.remove('hint');void o.getBoundingClientRect();o.classList.add('hint');const r=o.getBoundingClientRect(),v=$('view'),w=v.getBoundingClientRect();v.scrollBy({left:r.left+r.width/2-w.left-w.width/2,behavior:'smooth'})}
 $('clue').onclick=()=>{
- const k=hid.find(x=>!has(x));
+ const sl_=wait();if(sl_&&sl_!=='mirror'){say(`You already found Letter ${num(sl_)}. Open it when you’ve read that far, and the next one will be hidden.`);return}
+ const k=turn()?spot(turn()):'';
  if(k){if(open.has(k)){say('That envelope is right there. Click it to pick it up.');glow(obj(k))}else if(hinted===k){say('Look closely. Something in the room is shimmering.');glow(obj(k))}else{hinted=k;say(L[k].c+' (Ask again and I will show you.)')}return}
  if(readN()<9){say('Everything is found. Open the sealed letters below when you are ready.');return}
  if(S.f.mirror){say('You have found everything. The fox is finally getting some sleep.');return}
  if(hinted==='mirror'){say('His name is Everthorn. Click the mirror and spell it.');glow(obj('mirror'));return}
  hinted='mirror';say('Each letter tells you its place in his name, from first to ninth. Your letters below are already in order. (Ask again for the answer.)')};
 $('tray').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled)letter(b.dataset.l)};
-$('reset').onclick=()=>{S={f:{},pick:'',open:false};open.clear();hinted='';n={};said=[];save();draw();room.classList.remove('dim');say('The moon rises again. Everything is hidden once more.');$('clue').scrollIntoView({block:'center'})};
+$('reset').onclick=()=>{S={f:{},pick:'',open:false};S.o=mix();open.clear();hinted='';n={};said=[];save();draw();room.classList.remove('dim');say('The moon rises again. Everything is hidden once more.');$('clue').scrollIntoView({block:'center'})};
 $('go').onclick=()=>{start();$('enter').close();fx(74,78,81,86,90)};
 $('quiet').onclick=()=>$('enter').close();
 draw();$('enter').showModal();

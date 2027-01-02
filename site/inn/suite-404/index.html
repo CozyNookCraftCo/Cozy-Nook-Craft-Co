@@ -126,11 +126,11 @@ dialog::backdrop{background:#0d0720d4}
 #slots,#tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:7px}#slots span{width:clamp(28px,8.500vw,46px);height:56px;display:grid;place-items:center;border-bottom:3px solid var(--gold);font:700 28px Righteous,system-ui,sans-serif;color:#ffe3a3}
 #tiles{gap:5px}#tiles button{width:44px;height:52px;padding:0;border-radius:10px;font:700 25px Righteous,system-ui,sans-serif}#tiles button:disabled{opacity:.25}
 #tray em{font:700 15px Righteous,system-ui,sans-serif;color:#ffe3a3}
-</style>
-<dialog id="enter" aria-labelledby="et"><div id="in"><svg viewBox="0 0 130 170" aria-hidden="true"><path d="M6 166V68Q6 6 65 6t59 62v98z" fill="url(#gd)"/><path d="M17 166V70q0-52 48-52t48 52v96z" fill="#b8406c"/><path d="M41 166V26M65 166V18M89 166V26" stroke="#93305a" stroke-width="3"/><rect x="34" y="60" width="62" height="34" rx="8" fill="#fbe5a8"/><text x="65" y="85" text-anchor="middle" font-family="Righteous,sans-serif" font-size="21" fill="#2d2450">404</text><circle cx="98" cy="118" r="7" fill="#fbe5a8"/></svg><h2 id="et">Room not found. Lucky you.</h2><p>This cabin isn’t on any map. Someone has been sending messages here anyway. Find all nine, then tune in the last one.</p><div class="row"><button class="main" id="go">Unlock with music</button><button id="quiet">Enter quietly</button></div></div></dialog>
+#tray .none{grid-column:1/-1;text-align:center;font-weight:700;font-size:17px;margin:0 auto;max-width:60ch}#tray button b{font-weight:800}#sealed #front{font-size:26px;font-weight:800;line-height:1.25}#paper #ps{margin:14px 0;opacity:1}#paper #ps:empty{display:none}#paper .lab{font-weight:800;font-size:16px;margin:0 0 6px;opacity:.85}</style>
+<dialog id="enter" aria-labelledby="et"><div id="in"><svg viewBox="0 0 130 170" aria-hidden="true"><path d="M6 166V68Q6 6 65 6t59 62v98z" fill="url(#gd)"/><path d="M17 166V70q0-52 48-52t48 52v96z" fill="#b8406c"/><path d="M41 166V26M65 166V18M89 166V26" stroke="#93305a" stroke-width="3"/><rect x="34" y="60" width="62" height="34" rx="8" fill="#fbe5a8"/><text x="65" y="85" text-anchor="middle" font-family="Righteous,sans-serif" font-size="21" fill="#2d2450">404</text><circle cx="98" cy="118" r="7" fill="#fbe5a8"/></svg><h2 id="et">Room not found. Lucky you.</h2><p>This cabin isn’t on any map. Someone has been sending messages here anyway. They arrive one at a time. Click around to find the first. It will tell you when to open it.</p><div class="row"><button class="main" id="go">Unlock with music</button><button id="quiet">Enter quietly</button></div></div></dialog>
 <dialog id="dlg" aria-labelledby="ttl">
   <div id="sealed"><button id="seal" aria-label="Break the wax seal"><img src="envelope.webp" alt=""></button><p id="front"></p><div class="row"><button class="main" id="brk">Break the seal</button><button id="later">Save it for later</button></div></div>
-  <article id="paper" hidden><h2 id="ttl" tabindex="-1"></h2><div id="body"></div><button class="main" id="close">Tuck it away</button></article>
+  <article id="paper" hidden><p class="lab" id="lab"></p><h2 id="ttl" tabindex="-1"></h2><div id="body"></div><p class="lab" id="ps"></p><button class="main" id="close">Tuck it away</button></article>
 </dialog>
 
 <dialog id="lock" aria-labelledby="lt"><div id="vow"><h2 id="lt">A signal, very faint</h2><p id="lm" aria-live="polite">Move the sliders until your pink wave matches the blue one.</p><svg id="wave" viewBox="0 0 440 150" role="img" aria-label="Two signal waves"><path d="M0 75h440M110 0v150M220 0v150M330 0v150" stroke="#3a2a68"/><path id="wa" fill="none" stroke="#6fe3ff" stroke-width="7" opacity=".55"/><path id="wb" fill="none" stroke="#ff86b4" stroke-width="3"/></svg><label>Pitch<input type="range" min="0" max="9" step="1" id="t0"><output id="t0o"></output></label><label>Static<input type="range" min="0" max="9" step="1" id="t1"><output id="t1o"></output></label><label>Strength<input type="range" min="0" max="9" step="1" id="t2"><output id="t2o"></output></label><div class="row"><button class="main" id="try">Lock the signal</button><button id="leave">Step away</button></div></div></dialog>
@@ -140,16 +140,16 @@ dialog::backdrop{background:#0d0720d4}
 const $=i=>document.getElementById(i),P=(...a)=>a.map(t=>`<p>${t}</p>`).join('');
 const gifts=['The one with the rings','The little blue one','Nowhere. I like it here.'];
 const L={
- pillow:{t:'Open before our first date',s:'You move the pillow. There’s a transmission printed on real paper.',c:'Even astronauts need a nap. Check where somebody rested her head.',b:P('Hello, traveler.','You’ve just boarded a ship that isn’t on any chart. Good. Nobody can call you here.','Your date is wrapped and waiting in the cargo bay. Before you launch, dim the lights and find something warm to drink. The machine makes excellent cocoa.','I’ve sent nine messages to this cabin. I hope at least one of them gets to you in time.')},
+ pillow:{t:'Now that you’ve met',s:'You move the pillow. There’s a transmission printed on real paper.',c:'Even astronauts need a nap. Check where somebody rested her head.',b:P('Hello, traveler.','You’ve just boarded a ship that isn’t on any chart. Good. Nobody can call you here.','One chapter down, so the launch went well. Dim the lights and find something warm to drink. The machine makes excellent cocoa.','I’ve sent nine messages to this cabin. I hope at least one of them gets to you in time.')},
  suit:{t:'For your first spacewalk',s:'The visor slides up. Nobody’s inside. The glove, however, is holding your mail.',c:'It’s standing very still for somebody so well dressed.',b:P('<b>Check your oxygen.</b> You’ll forget to breathe around page sixty.','<b>Check your tether.</b> You’re going to want to float off with one of the characters. You know which one.','<b>Check the heart on the chest.</b> It’s only a patch, but I sewed it on for luck.')},
  cocoa:{t:'How you take your cocoa',s:'Ding! One cocoa, and one letter, slightly warm.',c:'Something in here is always hot, sweet and ready to serve.',b:P('Extra marshmallows. Too hot at first, and then you forget about it until it’s cold.','I’m not spying. I just know.','The machine will ask if you want another. Say yes. It’s going to be a long night, and a good one.')},
  console:{t:'If you can read this, I’m getting closer',s:'The panel hums, and a message prints itself.',c:'So many buttons. One of them has been trying to get your attention.',b:P('There’s a tenth message. It keeps breaking up, and I don’t think it’s the distance.','Three controls bring a signal in: <b>pitch, static and strength.</b>','Every signal has an address. You already know this one. <b>You walked right through it to get here.</b>')},
- hatch:{t:'Open when you want to run away',s:'The little door swings open. Someone stored a letter instead of supplies.',c:'Small, round, and locked with a wheel. Have a look up high.',b:P('Fuel is full. The course is up to you. Where should we go?')+`<div class="pick">${gifts.map(x=>`<button aria-pressed="false">${x}</button>`).join('')}</div>`+P('I’d follow you to any of them. I sort of already have.')},
+ hatch:{t:'For when you want to run away',s:'The little door swings open. Someone stored a letter instead of supplies.',c:'Small, round, and locked with a wheel. Have a look up high.',b:P('Fuel is full. The course is up to you. Where should we go?')+`<div class="pick">${gifts.map(x=>`<button aria-pressed="false">${x}</button>`).join('')}</div>`+P('I’d follow you to any of them. I sort of already have.')},
  plant:{t:'The last garden for a million miles',s:'The glass lifts, and there’s a letter among the flowers.',c:'The only thing on this ship that needs watering.',b:P('They said nothing would grow out here. So somebody planted it anyway, and talked to it every night.','That’s most of what love is, I think. Showing up with a watering can when nobody’s sure it will work.','Please water it before you go. It likes being told about your book.')},
- cat:{t:'Open when you’ve lost all sense of gravity',s:'The cat drifts to one side. It was napping on your letter. In mid-air.',c:'Look up. Someone has given up on beds altogether.',b:P('You’ve been reading for hours, haven’t you? Your tea is floating. Your feet are, too.','I won’t tell anyone.','(The cat would like it known that it has always been able to do this.)')},
+ cat:{t:'For when you’ve lost all sense of gravity',s:'The cat drifts to one side. It was napping on your letter. In mid-air.',c:'Look up. Someone has given up on beds altogether.',b:P('You’ve been reading for hours, haven’t you? Your tea is floating. Your feet are, too.','I won’t tell anyone.','(The cat would like it known that it has always been able to do this.)')},
  robot:{t:'Error report',s:'A little door pops open. Beep. He’s been saving this for you.',c:'He’s small, polite, and keeps things close to his heart.',b:P('BEEP. I SEARCHED FOR THE SENDER. RESULT: <b>404, ROOM NOT FOUND.</b>','I SEARCHED AGAIN. SAME ANSWER. <b>FOUR. ZERO. FOUR.</b> I THINK THE ERROR IS THE ADDRESS.','ALSO: YOUR HEART RATE WENT UP IN CHAPTER NINE. I WAS NOT WORRIED. I ONLY CHECKED SIX TIMES.')},
  disco:{t:'A note from Disco',s:'Disco spins, points both fingers at you, and moonwalks off your envelope.',c:'Find the one crew member who never stops moving.',b:P('GREETINGS! i am DISCO. i am green. i am the best dancer on this ship and also on nine planets','i do not know how to read but the robot does the voices','my favorite part is when they hold hands. i screamed. the cat floated away','when the story is too sad you come stand on my floor and we dance till it is not')},
- holo:{t:'Open when you’ve finished me',c:'',b:''}
+ holo:{t:'For when you’ve finished me',c:'',b:''}
 };
 const G={'The one with the rings':'We did go to the one with the rings, by the way. You were right about the view.','The little blue one':'We did go to the little blue one, by the way. It was raining. You loved it.','Nowhere. I like it here.':'You never did want to go anywhere. We stayed right here, and it was perfect.'};
 const end=()=>P('There you are. I can hear you perfectly now.','You’ve been wondering who I am. Who else would know about the marshmallows? Who else would know which character you’d float off with?','It’s me. I’m you, one book from now.',G[S.pick]||'You never told me where to go. It’s all right. I already know what you’ll pick.','I remember sitting where you’re sitting. I didn’t want it to end, either. So I’m sending this back to say that it doesn’t. You get to keep all of it.','Hang on to the key to 404. There’s a whole hallway of other rooms, and I won’t spoil a thing.','See you soon,<br>You<br><br>P.S. Disco says hi.');
@@ -162,6 +162,11 @@ const grooves=['Disco does the robot. The robot is flattered.','Disco adds a spi
 let S={f:{},pick:'',open:false},open=new Set,cur='',hinted='',n={},dance=0;
 try{const s=JSON.parse(localStorage.getItem('room-404:'+INN.id));if(s&&s.f){ks.forEach(k=>{if(k in s.f)S.f[k]=s.f[k]?1:0});S.pick=gifts.includes(s.pick)?s.pick:'';S.open=!!s.open}}catch(e){}
 const save=()=>{try{localStorage.setItem('room-404:'+INN.id,JSON.stringify(S))}catch(e){}};
+/* every stay hides the letters in a new order, and never starts in the same spot twice in a row */
+const mix=()=>{const a=[...hid];let p='';try{p=localStorage.getItem('last-room-404')||''}catch(e){}do{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}}while(a[0]===p);try{localStorage.setItem('last-room-404',a[0])}catch(e){}return a};
+try{const o=JSON.parse(localStorage.getItem('room-404:'+INN.id)).o;if(Array.isArray(o)&&o.length===9&&hid.every(k=>o.includes(k)))S.o=o}catch(e){}
+if(!S.o){S.o=mix();save()}
+const at=spot=>hid[S.o.indexOf(spot)],spot=k=>S.o[hid.indexOf(k)]||k;
 const obj=k=>document.querySelector(`[data-k=${k}]`),say=t=>$('say').textContent=t,has=k=>k in S.f,readN=()=>hid.filter(k=>S.f[k]).length,room=$('room');
 
 {
@@ -195,15 +200,20 @@ document.addEventListener('visibilitychange',()=>{if(on)document.hidden?ac.suspe
 const key=`url("data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#2d2450" stroke-width="7"><path d="M4 4l22 22M10 10l-5 6M16 16l-5 6"/><circle cx="32" cy="32" r="7"/></g><g stroke="#f7cf73" stroke-width="3.6"><path d="M4 4l22 22M10 10l-5 6M16 16l-5 6"/><circle cx="32" cy="32" r="7"/></g></svg>')}") 3 3, pointer`;
 document.documentElement.style.setProperty('--k',key);
 
+// One letter at a time: the next one is only put in the room after the one before it has been read.
+const WHEN=['after Chapter 1','after Chapter 3','after Chapter 5','after Chapter 7','after Chapter 9','when you’re halfway through','when you’re three chapters past halfway','when you’re almost at the end','when you have one chapter to go','after the last chapter'];
+const num=k=>ks.indexOf(k)+1,after=k=>'Open me '+WHEN[num(k)-1],back=k=>'Come back '+WHEN[num(k)-1].replace('after Chapter','after you’ve read Chapter').replace('after the last','after you’ve read the last'),wait=()=>ks.find(k=>has(k)&&!S.f[k])||'';
+const turn=()=>{const k=hid.find(x=>!S.f[x]);return k&&!has(k)?k:''};let miss=0;
+const nothing=()=>{const w=wait();say(w?`Nothing new yet. Open Letter ${num(w)} first, and the next one will be hidden.`:['Nothing here this time. Keep looking!','Not here. Try somewhere else.','No letter here. You’re getting warmer. Maybe.'][miss++%3])};
 function draw(){
- $('tray').innerHTML=ks.map(k=>{const h=has(k);return `<button data-l="${k}" ${h?'':'disabled'}><svg viewBox="0 0 64 44" aria-hidden="true"><use href="#env"/></svg>${h?L[k].t:k==='holo'?'Signal too weak':'Still hidden'}${h&&!S.f[k]?'<small>Sealed</small>':''}</button>`}).join('');
- hid.forEach(k=>{obj(k).classList.toggle('open',has(k)||open.has(k));obj(k).classList.toggle('read',has(k))});
+ const w=wait(),t=turn();$('tray').innerHTML=`<p class="none">${w?`You found Letter ${num(w)}! It says: ${after(w)}. Tap it below when you’re ready.`:t&&num(t)>1?`${back(t)}, then click around to find Letter ${num(t)}.`:t?'Letter 1 is hidden somewhere in this room. Click around and find it!':has('holo')?'You’ve read all ten letters. Come back to them any time.':back(ks[9])+'. The last one is waiting for a stronger signal. Try the round table.'}</p>`+ks.filter(has).map(k=>`<button data-l="${k}"><svg viewBox="0 0 64 44" aria-hidden="true"><use href="#env"/></svg><b>Letter ${num(k)}</b>${after(k)}<small>${S.f[k]?L[k].t:'Found, still sealed'}</small></button>`).join('');
+ hid.forEach(k=>{obj(k).classList.toggle('open',has(at(k))||open.has(k));obj(k).classList.toggle('read',has(at(k)))});
  obj('holo').classList.toggle('open',S.open);obj('holo').classList.toggle('read',has('holo'));room.classList.toggle('wide',S.open);
 }
 function letter(k){
- cur=k;const r=S.f[k];$('front').textContent=$('ttl').textContent=L[k].t;$('body').innerHTML=k==='holo'?end():L[k].b;
+ cur=k;const r=S.f[k];$('ttl').textContent=L[k].t;$('front').textContent=$('lab').textContent=after(k);$('brk').textContent=['I read Chapter 1','I read Chapter 3','I read Chapter 5','I read Chapter 7','I read Chapter 9','I’m halfway','I’ve read that far','I’m almost there','One chapter to go','I finished the book'][num(k)-1]+'. Open it!';$('body').innerHTML=k==='holo'?end():L[k].b;
  const bs=$('body').querySelectorAll('.pick button');bs.forEach(b=>{b.setAttribute('aria-pressed',b.textContent===S.pick);b.onclick=()=>{S.pick=b.textContent;save();fx(86,90,93);bs.forEach(x=>x.setAttribute('aria-pressed',x===b))}});
- $('sealed').hidden=!!r;$('paper').hidden=!r;$('dlg').showModal();
+ {const i=num(k);$('ps').textContent=i<10?`${back(ks[i])} to find Letter ${i+1}.`:''}$('sealed').hidden=!!r;$('paper').hidden=!r;$('dlg').showModal();
 }
 const left=()=>{const m=9-readN();return `Read ${m} more ${m===1?'letter':'letters'} to boost the signal.`};
 function touch(k){
@@ -213,9 +223,10 @@ function touch(k){
   if(k==='window'){room.classList.remove('shoot');void room.getBoundingClientRect();room.classList.add('shoot');clearTimeout(wt);wt=setTimeout(()=>room.classList.remove('shoot'),3200);fx(52,59,64,71,76,83)}
   return}
  if(k==='holo'){if(S.open){letter('holo');return}fx(45);if(readN()<9){say('The projector flickers. The signal is too weak. '+left());return}drawWave();$('lm').textContent='Move the sliders until your pink wave matches the blue one.';$('lock').showModal();return}
- if(k==='disco'){groove();if(has(k)){say(grooves[dance++%grooves.length]);return}}
- if(has(k)){say(S.f[k]?'You already found this one. It is with your letters below.':'You already took this envelope. It is below, still sealed.');return}
- if(open.has(k)){letter(k);return}
+ if(k==='disco'){groove();if(has(at(k))){say(grooves[dance++%grooves.length]);return}}
+ if(has(at(k))){say(S.f[at(k)]?'You already found this one. It is with your letters below.':'You already took this envelope. It is below, still sealed.');return}
+ if(open.has(k)){letter(at(k));return}
+ if(at(k)!==turn()){nothing();return}
  open.add(k);draw();fx(78,81,86);say(L[k].s+' Click it to pick it up.');
 }
 let gt,wt;
@@ -236,18 +247,19 @@ $('dlg').addEventListener('close',()=>{
  if(!has(cur))return;if(!S.f[cur]){say('Saved, still sealed. It is waiting with your letters below.');return}
  if(S.f.holo&&readN()===9){say('Your voyage is complete. Come back and read your messages any time.');return}
  const h=hid.filter(k=>!has(k)).length,u=9-h-readN();
- say(h?`Message received. ${h} more ${h===1?'letter':'letters'} to find.`:u?`You have found all nine. ${u} still sealed.`:'All nine messages received. The table in the middle is picking something up.');
+ say(h?`Happy reading! ${back(turn()||ks[9])}, then click around to find your next letter.`:'All nine messages received. The table in the middle is picking something up.');
 });
 function glow(o){o.classList.remove('hint');void o.getBoundingClientRect();o.classList.add('hint');const r=o.getBoundingClientRect(),v=$('view'),w=v.getBoundingClientRect();v.scrollBy({left:r.left+r.width/2-w.left-w.width/2,behavior:'smooth'})}
 $('clue').onclick=()=>{
- const k=hid.find(x=>!has(x));
+ const sl_=wait();if(sl_&&sl_!=='holo'){say(`You already found Letter ${num(sl_)}. Open it when you’ve read that far, and the next one will be hidden.`);return}
+ const k=turn()?spot(turn()):'';
  if(k){if(open.has(k)){say('That envelope is right there. Click it to pick it up.');glow(obj(k))}else if(hinted===k){say('Look closely. Something in the room is shimmering.');glow(obj(k))}else{hinted=k;say(L[k].c+' (Ask again and I will show you.)')}return}
  if(readN()<9){say('Everything is found. Open the sealed letters below when you are ready.');return}
  if(S.f.holo){say('You have found everything. Disco is throwing you a party.');return}
  if(hinted==='holo'){say('Click the round table, then set the sliders to 4, 0 and 4. It’s your room number.');glow(obj('holo'));return}
  hinted='holo';say('Read the messages from the control panel and the robot again. The signal’s address is on your door. (Ask again for the answer.)')};
 $('tray').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled)letter(b.dataset.l)};
-$('reset').onclick=()=>{S={f:{},pick:'',open:false};open.clear();hinted='';n={};[8,7,1].forEach((v,i)=>T[i].value=v);save();draw();room.classList.remove('dim');say('The ship resets. Everything is hidden once more.');$('clue').scrollIntoView({block:'center'})};
+$('reset').onclick=()=>{S={f:{},pick:'',open:false};S.o=mix();open.clear();hinted='';n={};[8,7,1].forEach((v,i)=>T[i].value=v);save();draw();room.classList.remove('dim');say('The ship resets. Everything is hidden once more.');$('clue').scrollIntoView({block:'center'})};
 $('go').onclick=()=>{start();$('enter').close();fx(74,78,81,86,90)};
 $('quiet').onclick=()=>$('enter').close();
 draw();$('enter').showModal();
